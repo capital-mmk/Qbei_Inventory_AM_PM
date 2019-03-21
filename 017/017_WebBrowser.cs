@@ -293,7 +293,6 @@ namespace _17インターマックス
                                 }
                                 else
                                 {
-
                                     entity.qtyStatus = qty.Contains("有り") || qty.Contains("あり") ? "good" : qty.Contains("わずか") || qty.Contains("僅か") ? "small" : qty.Contains("欠品中") || qty.Contains("完売") || qty.Contains("終了") ? "empty" : qty.Contains("予約受付中") || qty.Contains("予約") || qty.Contains("取寄") || qty.Contains("入荷待ち") ? "inquiry" : "invalid status code";
                                     if (stockDatePath == "")
                                     {
