@@ -369,8 +369,6 @@ namespace _013_mizutani
                 chrome.Quit();
                 Environment.Exit(0);
             }
-        }
-        
+        }        
     }
 }
-
