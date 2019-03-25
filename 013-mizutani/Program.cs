@@ -184,7 +184,8 @@ namespace _013_mizutani
                         IJavaScriptExecutor js = (IJavaScriptExecutor)chrome;
                         js.ExecuteScript("document.getElementById('gvSyohin_ctl02_syohincode').value='" + orderCode + "';");
                         js.ExecuteScript("javascript:setTimeout(__doPostBack('gvSyohin$ctl02$syohincode',''), 0);");
-                        System.Threading.Thread.Sleep(1500);
+                        //System.Threading.Thread.Sleep(1500);
+                        System.Threading.Thread.Sleep(1200);
 
                         entity = new Qbei_Entity();
                         string color = string.Empty;
