@@ -349,14 +349,13 @@ namespace _013_mizutani
                         fun.Qbei_ErrorInsert(13, fun.GetSiteName("013"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "013");
                         fun.WriteLog(ex, "013-", entity.janCode, entity.orderCode);                        
                     }
-                }
-                
+                }                
                 qe.site = 13;
                 qe.flag = 2;
                 qe.starttime = string.Empty;
                 qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
                 fun.ChangeFlag(qe);
-                chrome.Dispose();
+                //chrome.Dispose();
                 chrome.Quit();
                 Environment.Exit(0);
             }
