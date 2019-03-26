@@ -125,9 +125,12 @@ namespace _037_Chrome
                     Thread.Sleep(2000);
                     progress_value = int.Parse(chrome.FindElement(By.Id("export-progress")).GetAttribute("value"));
                 }
-                
-                if(chrome.FindElement(By.Id("file-download-block")).Displayed)
-                	chrome.FindElement(By.XPath("/html/body/div[1]/div[1]/div/div/article/section/section/table/tbody/tr[2]/td/div[2]/a")).Click();
+
+                if (chrome.FindElement(By.Id("file-download-block")).Displayed)
+                {
+                    chrome.FindElement(By.XPath("/html/body/div[1]/div[1]/div/div/article/section/section/table/tbody/tr[2]/td/div[2]/a")).Click();
+                    Thread.Sleep(3000);
+                }
 
                 if (string.IsNullOrEmpty(strParam))
                 {
