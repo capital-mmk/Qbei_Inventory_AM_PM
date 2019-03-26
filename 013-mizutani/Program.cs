@@ -179,13 +179,17 @@ namespace _013_mizutani
                     try
                     {
                         fun.ClearMemory();
-
                         orderCode = dt013.Rows[i]["発注コード"].ToString().Trim();
                         IJavaScriptExecutor js = (IJavaScriptExecutor)chrome;
-                        js.ExecuteScript("document.getElementById('gvSyohin_ctl02_syohincode').value='" + orderCode + "';");
-                        js.ExecuteScript("javascript:setTimeout(__doPostBack('gvSyohin$ctl02$syohincode',''), 0);");
-                        //System.Threading.Thread.Sleep(1500);
-                        System.Threading.Thread.Sleep(1200);
+
+                        string tmpOrderCode = string.Empty;
+                        while (string.IsNullOrEmpty(tmpOrderCode))
+                        {
+                            js.ExecuteScript("document.getElementById('gvSyohin_ctl02_syohincode').value='" + orderCode + "';");
+                            js.ExecuteScript("javascript:setTimeout(__doPostBack('gvSyohin$ctl02$syohincode',''), 0);");
+                            System.Threading.Thread.Sleep(1000);
+                            tmpOrderCode = chrome.FindElement(By.Id("gvSyohin_ctl02_syohincode")).GetAttribute("value");
+                        }                       
 
                         entity = new Qbei_Entity();
                         string color = string.Empty;
@@ -226,11 +230,18 @@ namespace _013_mizutani
                             {
                                 if (chrome.FindElement(By.Id("gvSyohin_ctl02_syohincode")).GetAttribute("value").Equals(entity.orderCode))
                                 {
+                                    entity.price = chrome.FindElement(By.Id("gvSyohin_ctl02_hanbaikakakuzeibetu")).Text;
+                                    while (string.IsNullOrEmpty(entity.price))
+                                    {
+                                        System.Threading.Thread.Sleep(200);
+                                        entity.price = chrome.FindElement(By.Id("gvSyohin_ctl02_hanbaikakakuzeibetu")).Text;
+                                    }
+
                                     qty = chrome.FindElement(By.Id("gvSyohin_ctl02_zaikojokyo")).Text;
 
                                     entity.qtyStatus = qty.Equals("○") ? "good" : qty.Equals("▲") ? "small" : qty.Equals("×") || qty.Equals("☆") ? "empty" : qty.Equals("★") || qty.Equals("？") ? "inquiry" : "unknown status";
 
-                                    entity.price = chrome.FindElement(By.Id("gvSyohin_ctl02_hanbaikakakuzeibetu")).Text;
+                                    //entity.price = chrome.FindElement(By.Id("gvSyohin_ctl02_hanbaikakakuzeibetu")).Text;
                                     entity.price = entity.price.Replace("￥", string.Empty).Replace(",", string.Empty).Replace("円", string.Empty);
 
                                     node = chrome.FindElement(By.Id("gvSyohin_ctl02_nyukayotei")).Text;
