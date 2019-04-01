@@ -14,6 +14,7 @@ using OpenQA.Selenium;
 using System.Windows.Forms;
 using QbeiAgencies_DL;
 using QbeiAgencies_Common;
+using System.Text.RegularExpressions;
 
 namespace Common
 {
@@ -39,6 +40,7 @@ namespace Common
             System.IO.StringWriter writer = new System.IO.StringWriter();
             dt.WriteXml(writer, XmlWriteMode.WriteSchema, false);
             string result = writer.ToString();
+            result = Regex.Replace(result, @"&#(x?)([A-Fa-f0-9]+);", "");
             return result;
         }
 
