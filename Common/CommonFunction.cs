@@ -1269,7 +1269,7 @@ namespace Common
                             cmd.Parameters.AddWithValue("@siteCd", strShopId);
                             cmd.Parameters.AddWithValue("@condition", xml);
                             cmd.Parameters.AddWithValue("@description", strDescription);
-                            cmd.Parameters.AddWithValue("@ErrorType", 2);
+                            cmd.Parameters.AddWithValue("@ErrorType", 3);
                             cmd.CommandTimeout = 600;
                             cmd.Connection.Open();
                             cmd.ExecuteNonQuery();
