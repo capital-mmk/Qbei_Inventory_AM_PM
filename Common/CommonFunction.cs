@@ -424,18 +424,22 @@ namespace Common
                 DataTable dtOrder = Qbei_OrderSelect(strSiteCd);
                 dtData = dtCsv.Copy();
                 //Retrieve Once a Week Data from CSV
-                var data = dtData.AsEnumerable().Where(r => (r.Field<string>("在庫情報").Equals("empty") && (r.Field<string>("入荷予定") == null || r.Field<string>("入荷予定").Equals("2100-01-01") || r.Field<string>("入荷予定").Equals("2100-02-01"))) || (r.Field<string>("在庫情報").Equals("inquiry") && (r.Field<string>("入荷予定") == null || !r.Field<string>("入荷予定").Equals("2100-01-10"))));
+                var data = dtData.AsEnumerable().Where(r => (r.Field<string>("在庫情報").Equals("empty") && 
+                                                                (r.Field<string>("入荷予定") == null || 
+                                                                 r.Field<string>("入荷予定").Equals("2100-01-01") || 
+                                                                 r.Field<string>("入荷予定").Equals("2100-02-01"))
+                                                            ) || 
+                                                            (r.Field<string>("在庫情報").Equals("inquiry") && 
+                                                                (r.Field<string>("入荷予定") == null ||
+                                                                 !(r.Field<string>("入荷予定").Equals("2100-01-01") && string.IsNullOrEmpty(r.Field<string>("purchaserURL"))) ||
+                                                                 !r.Field<string>("入荷予定").Equals("2100-01-10"))
+                                                            )
+                                                      );
                 dtOnceaWeek = data.Any() ? data.CopyToDataTable() : null;
-                //var notexistdata = dtData.AsEnumerable().Where(r => !dtOnceaWeek.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード")));
-                //dtData = notexistdata.Any() ? notexistdata.CopyToDataTable() : null;
-                if (dtOnceaWeek == null)
-                {
-                    dtData = null;
-                }
-                else
+                if (dtOnceaWeek != null)
                 {
                     var notexistdata = dtData.AsEnumerable().Where(r => !dtOnceaWeek.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード")));
-                    dtData = notexistdata.Any() ? notexistdata.CopyToDataTable() : null;
+                    if (notexistdata.Any()) dtData = notexistdata.CopyToDataTable();
                 }
                 if (dtOrder.Rows.Count > 0)
                 {
@@ -493,8 +497,8 @@ namespace Common
                 }
                 if (dtData != null)
                 {
-                    dtData.AsEnumerable().OrderBy(x => x["メーカー情報日"]).ThenBy(x => x["JANコード"]).ToList()
-                                         .ForEach(r => r["発注コード"] = r.Field<string>("発注コード").Trim());
+                    dtData = dtData.AsEnumerable().OrderBy(x => x["メーカー情報日"]).ThenBy(x => x["JANコード"]).CopyToDataTable();
+                    dtData.AsEnumerable().ToList().ForEach(r => r["発注コード"] = r.Field<string>("発注コード").Trim());
                 }
             }
             catch
@@ -1184,7 +1188,7 @@ namespace Common
         /// <returns>except remove data</returns>
         public DataTable GetRerunData(string strShopId)
         {
-        	DataColumn dc = new DataColumn("SiteName");
+            DataColumn dc = new DataColumn("SiteName");
             string xml;
             Connection con;
             SqlConnection sqlcon;
@@ -1196,7 +1200,7 @@ namespace Common
             DataTable dtBlankUrl = new DataTable();
             string strDescription = string.Empty;
             int siteID = int.Parse(strShopId);
-            
+
             try
             {
                 dtCsv = ReadCsv(strShopId);
@@ -1215,10 +1219,10 @@ namespace Common
                     {
                         //Set Site Name
                         dc.DefaultValue = GetSiteName(strShopId);
-                        
+
                         //sort
-                        dtCsv = dtCsv.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).ThenBy(x => x.Field<string>("JANコード")).CopyToDataTable();                                                                                  
-                        
+                        dtCsv = dtCsv.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).ThenBy(x => x.Field<string>("JANコード")).CopyToDataTable();
+
                         //Remove Blank Url from Site 36
                         if (strShopId.Equals("036"))
                         {
@@ -1260,6 +1264,8 @@ namespace Common
                                 dtCsv = null;
 
                             strDescription = "Order Code Not Found";
+                            dc = new DataColumn("SiteName");
+                            dc.DefaultValue = GetSiteName(strShopId);
                             dtNull.Columns.Add(dc);
                             xml = DataTableToXml(dtNull);
                             con = new Connection();
@@ -1305,7 +1311,7 @@ namespace Common
                                 cmd.Connection.Close();
                             }
                         }
-                    }                    
+                    }
                     //return dtCsv;
                 }
             }
@@ -1320,7 +1326,7 @@ namespace Common
                 {
                     GetTotalCount(strShopId);
                     StopApplication(siteID);
-                }                
+                }
             }
 
             return dtCsv;
