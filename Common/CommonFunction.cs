@@ -1250,53 +1250,27 @@ namespace Common
                             }
                             //return dtCsv;
                         }
-                        var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");
-                        //Insert Null Order Code
-                        if (temp.Any())
-                        {
-                            dtNull = temp.CopyToDataTable();
-                            var data = dtCsv.AsEnumerable().Where(r => !dtNull.AsEnumerable().Any(y => (r.Field<string>("JANコード") == y.Field<string>("JANコード") && r.Field<string>("発注コード") == y.Field<string>("発注コード"))));
-                            if (data.Any())
-                            {
-                                dtCsv = data.CopyToDataTable();
-                            }
-                            else
-                                dtCsv = null;
 
-                            strDescription = "Order Code Not Found";
-                            dc = new DataColumn("SiteName");
-                            dc.DefaultValue = GetSiteName(strShopId);
-                            dtNull.Columns.Add(dc);
-                            xml = DataTableToXml(dtNull);
-                            con = new Connection();
-                            sqlcon = con.GetConnection();
-                            cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.AddWithValue("@siteCd", strShopId);
-                            cmd.Parameters.AddWithValue("@condition", xml);
-                            cmd.Parameters.AddWithValue("@description", strDescription);
-                            cmd.Parameters.AddWithValue("@ErrorType", 3);
-                            cmd.CommandTimeout = 600;
-                            cmd.Connection.Open();
-                            cmd.ExecuteNonQuery();
-                            cmd.Connection.Close();
-                        }
-                        if (dtCsv != null)
+                        if (!strShopId.Equals("036"))
                         {
-                            //Order Code Trim
-                            dtCsv.AsEnumerable().ToList().ForEach(y => y["発注コード"] = y.Field<string>("発注コード").Trim());
-                            //Insert Japananese Text Order Code
-                            var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
-                            if (notintegerdata.Any())
+                            var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");
+                            //Insert Null Order Code
+                            if (temp.Any())
                             {
+                                dtNull = temp.CopyToDataTable();
+                                var data = dtCsv.AsEnumerable().Where(r => !dtNull.AsEnumerable().Any(y => (r.Field<string>("JANコード") == y.Field<string>("JANコード") && r.Field<string>("発注コード") == y.Field<string>("発注コード"))));
+                                if (data.Any())
+                                {
+                                    dtCsv = data.CopyToDataTable();
+                                }
+                                else
+                                    dtCsv = null;
+
+                                strDescription = "Order Code Not Found";
                                 dc = new DataColumn("SiteName");
                                 dc.DefaultValue = GetSiteName(strShopId);
-                                dtNotInteger = notintegerdata.CopyToDataTable();
-                                var integerdata = dtCsv.AsEnumerable().Where(r => !dtNotInteger.AsEnumerable().Any(z => (r.Field<string>("JANコード").Equals(z.Field<string>("JANコード")) && r.Field<string>("発注コード").Equals(z.Field<string>("発注コード")))));
-                                dtCsv = integerdata.Any() ? integerdata.CopyToDataTable() : null;
-                                strDescription = "Item doesn't Exists!";
-                                dtNotInteger.Columns.Add(dc);
-                                xml = DataTableToXml(dtNotInteger);
+                                dtNull.Columns.Add(dc);
+                                xml = DataTableToXml(dtNull);
                                 con = new Connection();
                                 sqlcon = con.GetConnection();
                                 cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
@@ -1304,11 +1278,44 @@ namespace Common
                                 cmd.Parameters.AddWithValue("@siteCd", strShopId);
                                 cmd.Parameters.AddWithValue("@condition", xml);
                                 cmd.Parameters.AddWithValue("@description", strDescription);
-                                cmd.Parameters.AddWithValue("@ErrorType", 2);
+                                cmd.Parameters.AddWithValue("@ErrorType", 3);
                                 cmd.CommandTimeout = 600;
                                 cmd.Connection.Open();
                                 cmd.ExecuteNonQuery();
                                 cmd.Connection.Close();
+                            }
+                        }
+                        if (dtCsv != null)
+                        {
+                            //Order Code Trim
+                            dtCsv.AsEnumerable().ToList().ForEach(y => y["発注コード"] = y.Field<string>("発注コード").Trim());
+                            if (!strShopId.Equals("036"))
+                            {
+                                //Insert Japananese Text Order Code
+                                var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
+                                if (notintegerdata.Any())
+                                {
+                                    dc = new DataColumn("SiteName");
+                                    dc.DefaultValue = GetSiteName(strShopId);
+                                    dtNotInteger = notintegerdata.CopyToDataTable();
+                                    var integerdata = dtCsv.AsEnumerable().Where(r => !dtNotInteger.AsEnumerable().Any(z => (r.Field<string>("JANコード").Equals(z.Field<string>("JANコード")) && r.Field<string>("発注コード").Equals(z.Field<string>("発注コード")))));
+                                    dtCsv = integerdata.Any() ? integerdata.CopyToDataTable() : null;
+                                    strDescription = "Item doesn't Exists!";
+                                    dtNotInteger.Columns.Add(dc);
+                                    xml = DataTableToXml(dtNotInteger);
+                                    con = new Connection();
+                                    sqlcon = con.GetConnection();
+                                    cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
+                                    cmd.CommandType = CommandType.StoredProcedure;
+                                    cmd.Parameters.AddWithValue("@siteCd", strShopId);
+                                    cmd.Parameters.AddWithValue("@condition", xml);
+                                    cmd.Parameters.AddWithValue("@description", strDescription);
+                                    cmd.Parameters.AddWithValue("@ErrorType", 2);
+                                    cmd.CommandTimeout = 600;
+                                    cmd.Connection.Open();
+                                    cmd.ExecuteNonQuery();
+                                    cmd.Connection.Close();
+                                }
                             }
                         }
                     }
