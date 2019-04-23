@@ -293,20 +293,25 @@ namespace _24東_アズマ_
                             entity.qtyStatus = "good";
                             dateexists = qtyStatus.Replace("○", string.Empty).Replace("◎", string.Empty);
                         }
-                        else if (qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット"))
-                        {
-                            entity.qtyStatus = "small";
-                            dateexists = qtyStatus.Replace("△", string.Empty).Replace("台|個|ロット", string.Empty);
-                        }
-                        else if (qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中"))
+                        else if (qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット") || qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中"))
                         {
                             entity.qtyStatus = "empty";
-                            dateexists = qtyStatus.Replace("×", string.Empty).Replace("入荷予定", string.Empty).Replace("予約受付中", string.Empty);
                         }
                         else
                         {
                             entity.qtyStatus = "unknown status";
                         }
+                        //else if (qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット"))
+                        //{
+                        //    entity.qtyStatus = "small";
+                        //    dateexists = qtyStatus.Replace("△", string.Empty).Replace("台|個|ロット", string.Empty);
+                        //}
+                        //else if (qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中"))
+                        //{
+                        //    entity.qtyStatus = "empty";
+                        //    dateexists = qtyStatus.Replace("×", string.Empty).Replace("入荷予定", string.Empty).Replace("予約受付中", string.Empty);
+                        //}
+                      
 
                         if (dateexists != "")
                         {
@@ -314,7 +319,8 @@ namespace _24東_アズマ_
                         }
                         else
                         {
-                            entity.stockDate = qtyStatus.Equals("◎") || qtyStatus.Equals("○") || qtyStatus.Equals("△") || qtyStatus.Equals("台|個|ロット") ? "2100-01-01" : qtyStatus.Equals("×") || qtyStatus.Equals("予約受付中") || qtyStatus.Equals("入荷予定") ? "2100-02-01" : "unknown date";
+                            entity.stockDate = qtyStatus.Equals("○") || qtyStatus.Equals("◎") ? "2100-01-01" : qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット") || qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中") ? "2100-02-01" : "unknown date";      
+                          //  entity.stockDate = qtyStatus.Equals("◎") || qtyStatus.Equals("○") || qtyStatus.Equals("△") || qtyStatus.Equals("台|個|ロット") ? "2100-01-01" : qtyStatus.Equals("×") || qtyStatus.Equals("予約受付中") || qtyStatus.Equals("入荷予定") ? "2100-02-01" : "unknown date";
                         }
 
                         if (entity.stockDate.Contains("2月"))
