@@ -324,8 +324,15 @@ namespace _38フタバ
                         {
                             //6-7月予定
                             if (entity.stockDate.Contains("-"))
+                            {
                                 entity.stockDate = entity.stockDate.Remove(0, entity.stockDate.IndexOf("-"));
-                            entity.stockDate = new DateTime(DateTime.Now.Year, int.Parse(Regex.Replace(entity.stockDate, "[^0-9]+", string.Empty)), 30).ToString("yyyy-MM-dd");
+                                entity.stockDate = new DateTime(DateTime.Now.Year, int.Parse(Regex.Replace(entity.stockDate, "[^0-9]+", string.Empty)), 30).ToString("yyyy-MM-dd");
+                            }
+                            else if (entity.stockDate.Contains("～"))
+                            {
+                                entity.stockDate = "2100-01-01";
+                            }
+
                         }
                         //2018-05-15 End
                         else if (entity.stockDate.Contains("/中旬頃予定"))
