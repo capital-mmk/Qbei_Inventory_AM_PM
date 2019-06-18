@@ -303,6 +303,10 @@ namespace _36PRインターナショナル
                                             {
                                                 entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("初旬頃入荷予定", "10").Replace("初旬頃予定", "10");
                                             }
+                                            else if (entity.stockDate.Contains("中旬"))
+                                            {
+                                                entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("中旬頃入荷予定", "20").Replace("中旬頃予定", "20");
+                                            }
                                             else
                                             {
                                                 entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("頃入荷予定", "30").Replace("頃入金予定", "30").Replace("末", "");
