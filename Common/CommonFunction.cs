@@ -204,7 +204,7 @@ namespace Common
                             dtTemp = runData.Any() ? runData.CopyToDataTable() : null;
                         }
                     }
-                    //
+                    
                     dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");
                     if (dr.Count() > 0)
                     {
@@ -242,7 +242,10 @@ namespace Common
                             //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
                             var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
                             //2018-05-07 End
-                            if (notInteger.Any())
+                            //2018-08-29 Start
+                            var notInteger2 = dtNotNull.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
+                            //2018-08-29 End
+                            if (notInteger2.Any())
                             {
                                 //2018-05-07 Start
                                 //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
@@ -586,6 +589,8 @@ namespace Common
                 case "059": return "(株)ジェイピースポーツグループ";
                 case "916": return "(株)あさひ";
                 case "914": return "（株）イノセントデザインワークス";
+                //2019/07/24 Add
+                case "124": return "ミズタニ";
                 default: return "unknwon site";
             }
 
@@ -1287,7 +1292,10 @@ namespace Common
                             {
                                 //Insert Japananese Text Order Code
                                 var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
-                                if (notintegerdata.Any())
+                                //2018-08-29 Start
+                                var notintegerdata2 = notintegerdata.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
+                                //2018-08-29 End
+                                if (notintegerdata2.Any())
                                 {
                                     dc = new DataColumn("SiteName");
                                     dc.DefaultValue = GetSiteName(strShopId);
