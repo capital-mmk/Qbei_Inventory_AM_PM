@@ -30,7 +30,7 @@ namespace _014_chrome
         [STAThread]
         static void Main(string[] args)
         {
-             args = new string[] { "0" };
+            
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
