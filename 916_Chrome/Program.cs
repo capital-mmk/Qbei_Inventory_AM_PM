@@ -29,7 +29,8 @@ namespace _916_Chrome
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
-                StartRun();
+                //StartRun();
+                testflag();
             }
             else
                 testflag();
