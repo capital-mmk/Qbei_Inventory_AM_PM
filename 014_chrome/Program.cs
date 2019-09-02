@@ -131,8 +131,8 @@ namespace _014_chrome
                     //2019-08-09 Start
                     //chrome.Navigate().GoToUrl("https://iwaishokai.net/search");
                     Thread.Sleep(2000);
-                    //chrome.FindElement(By.XPath("//*[@id='listForm']/div[5]/div/label/input")).Click();
-                    //chrome.FindElement(By.XPath("//*[@id='listForm']/div[7]/div[2]/button[1]")).Click();
+                    chrome.FindElement(By.XPath("//*[@id='listForm']/div[5]/div/label/input")).Click();
+                    chrome.FindElement(By.XPath("//*[@id='listForm']/div[7]/div[2]/button[1]")).Click();
                     //2019-08-09 End
                     fun.WriteLog("Navigation to Download Url success------", "014-");
                     Thread.Sleep(5000);
