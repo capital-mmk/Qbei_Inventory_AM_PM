@@ -26,10 +26,11 @@ namespace _916_Chrome
         public static string st = string.Empty;
         static void Main(string[] args)
         {
+
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
-                //StartRun();
+               
                 testflag();
             }
             else
