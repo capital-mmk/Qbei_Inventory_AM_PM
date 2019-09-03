@@ -24,8 +24,7 @@ namespace _037_Chrome
         DataTable dtGroupData = new DataTable();
         static string strParam = string.Empty;
         static void Main(string[] args)
-        {
-            
+        {           
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
