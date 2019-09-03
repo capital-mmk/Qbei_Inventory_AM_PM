@@ -28,7 +28,7 @@ namespace _037_Chrome
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
-                //startRun();
+                
                 testFlag();
             }
             else
