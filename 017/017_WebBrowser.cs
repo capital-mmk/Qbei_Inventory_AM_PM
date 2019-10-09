@@ -288,8 +288,34 @@ namespace _17インターマックス
 
                                 if (qty.Contains("予定"))
                                 {
-                                    entity.qtyStatus = "inquiry";
-                                    entity.stockDate = "2100-01-01";
+                                    string day = string.Empty;
+
+                                    string y = string.Empty;
+
+                                    if (qty.Contains("上旬入荷"))
+                                    {
+                                        if (qty.Contains("月"))
+                                        {
+                                            day = "10";
+                                            string[] ao = qty.Split('～');
+                                            string a1 = ao[1].ToString();
+                                            string[] a2 = a1.Split('月');
+                                            string month = a2[0].ToString();
+                                            entity.qtyStatus = "inquiry";
+                                            DateTime dt = Convert.ToDateTime(year + "-" + month + "-" + day);
+                                            string currentdate = fun.getCurrentDate();
+                                            if (dt <= Convert.ToDateTime(currentdate))
+                                            {
+                                                dt = dt.AddYears(1);
+                                            }
+                                            entity.stockDate = dt.ToString("yyyy-MM-dd");
+                                        }
+                                    }
+                                    else
+                                    {
+                                        entity.qtyStatus = "inquiry";
+                                        entity.stockDate = "2100-01-01";
+                                    }
                                 }
                                 else
                                 {
