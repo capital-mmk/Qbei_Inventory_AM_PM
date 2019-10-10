@@ -34,6 +34,12 @@ namespace Common
         int ddr;
         DataTable dtOrder = new DataTable();
 
+
+        /// <summary>
+        /// Convert DataTable from Xml format string
+        /// </summary>
+        /// <param name="dt">DataTable for Xml.</param>
+        /// <returns>xml format string form DataTable dt.</returns>
         public String DataTableToXml(DataTable dt)
         {
             dt.TableName = "test";
@@ -44,11 +50,22 @@ namespace Common
             return result;
         }
 
+        /// <summary>
+        /// ShopID setURL.
+        /// </summary>
+        /// <param name="shopID">Insert to setURl of Shop ID.</param>
         public void setURL(string shopID)
         {
             createConfig(shopID);
         }
 
+        /// <summary>
+        /// Check  createconfig.
+        /// </summary>
+        /// <param name="shopID">Insert to Config of ShopID.</param>
+        ///<remark>
+        ///Check to Database connection string at App.config.
+        ///</remark>
         private static void createConfig(string shopID)
         {
             Configuration config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
@@ -62,6 +79,14 @@ namespace Common
             config.Save(ConfigurationSaveMode.Modified);
         }
 
+        /// <summary>
+        /// updateSetting.
+        /// </summary>
+        /// <param name="key">Insert to AppSettings Setting of key.</param>
+        /// <param name="value">Insert to AppSettings Setting of value.</param>
+        /// <remark>
+        /// Do not Use of Qbei_Inventory at now.
+        /// </remark>
         public static void UpdateSetting(string key, string value)
         {
             Configuration configuration = ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.None);
@@ -71,6 +96,16 @@ namespace Common
             ConfigurationManager.RefreshSection("appSettings");
         }
 
+        /// <summary>
+        /// Add Config.
+        /// </summary>
+        /// <param name="config">Insert to Appsetting of config.</param>
+        /// <param name="key">Insert to AppSettings Setting of key.</param>
+        /// <param name="value">Insert to AppSettings Setting of value.</param>
+        /// <remark>
+        /// Check at config appsetting of key.
+        /// Do not Use of Qbei_Inventory at now.
+        /// </remark>
         private static void AddtoConfig(Configuration config, string key, string value)
         {
             if (config.AppSettings.Settings[key] == null)
@@ -79,6 +114,18 @@ namespace Common
                 config.AppSettings.Settings[key].Value = value;
         }
 
+        /// <summary>
+        /// Add config(user).
+        /// </summary>
+        /// <param name="config">Insert to Appsetting of config.</param>
+        /// <param name="shopID">Insert to shopID.</param>
+        /// <param name="url">Insert to shop for url.</param>
+        /// <param name="user">Insert to user.</param>
+        /// <param name="password">Insert to password.</param>
+        /// <remark>
+        /// Check at config appsetting of User.
+        /// Do not Use of Qbei_Inventory at now.
+        /// </remark>
         private static void AddtoConfig(Configuration config, string shopID, string url, string user, string password)
         {
             if (config.AppSettings.Settings["url" + shopID] == null)
@@ -96,6 +143,9 @@ namespace Common
             config.AppSettings.Settings["password" + shopID].Value = password;
         }
 
+        /// <summary>
+        /// Create of Directory.
+        /// </summary>
         public void CreateFileAndFolder()
         {
             CreateDirectory(@"C:\Qbei_Log");
@@ -108,11 +158,22 @@ namespace Common
             CreateDirectory(@"C:\Qbei_Log\016_Excel\");
         }
 
+        /// <summary>
+        /// Writetolog of message.
+        /// </summary>
+        /// <param name="message"> Message for Write Log.</param>
         public void WritetoLog(string message)
         {
             File.AppendAllText(logFilepath, Environment.NewLine + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") + " " + message);
         }
-        
+
+        /// <summary>
+        /// GetDatatable of shopID.
+        /// </summary>
+        /// <param name="shopID">To insert of shopID. </param>
+        /// <remark>
+        ///Check to CSV File of Data and Insert to Data at Table.
+        /// </remark>
         public DataTable GetDatatable(string shopID)
         {
             DataTable dtResult = new DataTable();
@@ -210,6 +271,9 @@ namespace Common
                     {
                         if (!shopID.Equals("036"))
                         {
+                            /// <remark>
+                            /// Save Data into Qbei_ErrorLog
+                            /// </remark>
                             DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード='-' OR 発注コード= '--'").CopyToDataTable();
                             dtBlankOrder.Columns.Add(dc);
                             int col = dtBlankOrder.Rows.Count;
@@ -248,6 +312,9 @@ namespace Common
                             //2018-08-29 End
                             if (notInteger.Any())
                             {
+                                /// <remark>
+                                /// Save Data into Qbei_ErrorLog
+                                /// </remark>
                                 //2018-05-07 Start
                                 //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
                                 dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
@@ -319,9 +386,16 @@ namespace Common
             }
             else return null;
         }
-        
+
+        /// <summary>
+        /// StopApplication of site.
+        /// </summary>
+        /// <param name="siteID">Insert to siteid for Site.</param>
         public void StopApplication(int siteID)
-        {            
+        {
+            /// <remark>
+            /// Change to flag of siteid.
+            /// </remark>
             Qbeisetting_Entity qe = new Qbeisetting_Entity();
             qe.site = siteID;
             qe.flag = 2;
@@ -331,8 +405,16 @@ namespace Common
             Application.Exit();
             Environment.Exit(0);
         }
+
+        /// <summary>
+        /// GetTotalCount of shopID.
+        /// </summary>
+        /// <param name="shopID">Insert to shopID for Totalcount.</param>
         public void GetTotalCount(string shopID)
         {
+            /// <remark>
+            /// Update to TotalCount at site_setting Table.
+            /// </remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("TotalCount_Update", sqlcon);
@@ -344,11 +426,21 @@ namespace Common
             cmd.Connection.Close();
 
         }
+
+        /// <summary>
+        /// Old Code.
+        /// </summary>
+        /// <param name="dtResult">Check to Data at Data Table.</param>
+        /// <param name="shopID">Insert to shopID for Sitecode.</param>
+        /// <returns>Insert to Error data at Datable.</returns>
         public DataTable DeleteOldCode(DataTable dtResult, int shopID)
         {
             DataTable dtOrder;
             if (!dtResult.Equals(null))
             {
+                /// <remark>
+                /// Insert Data into Qbei_ErrorLog
+                /// </remark>
                 DataColumn dc = new DataColumn("SiteName");
                 DataTable dtoldcode = dtResult.AsEnumerable().Where(x => (x.Field<string>("発注コード").Contains("|"))).CopyToDataTable();
                 int col = dtoldcode.Rows.Count;
@@ -374,7 +466,12 @@ namespace Common
             }
             else return null;
         }
-        
+
+        /// <summary>
+        /// Selete to Order Data.
+        /// </summary>
+        /// <param name="strSiteCode">Insert to sitecode.</param>
+        /// <returns>Select to order Data from Sitecode.</returns>
         public DataTable Qbei_OrderSelect(string strSiteCode)
         {
 
@@ -399,7 +496,12 @@ namespace Common
                 cmd.Connection.Close();
             }
         }
-        
+
+        /// <summary>
+        /// Check to GetBrandCode.
+        /// </summary>
+        /// <param name="dtCsv">Check to CSV DataTable.</param>
+        /// <returns>Check to Datatable of Brandcode("00349") for shopID("053").</returns>
         public DataTable GetBrandCode(DataTable dtCsv)
         {
             try
@@ -413,6 +515,15 @@ namespace Common
                 return null;
             }
         }
+
+        /// <summary>
+        /// GetOrderData of Once a Week.
+        /// </summary>
+        /// <param name="dtCsv">Check to CSV DataTable.</param>
+        /// <param name="strPurchaseUrl">Insert to PruchaseUrl of site.</param>
+        /// <param name="strSiteCd">Insert to SiteCode of site.</param>
+        /// <param name="strPost">Insert to Post of site.</param>
+        /// <returns>Check to Onceaweek csae at DataTable.</returns>
         public DataTable GetOrderData(DataTable dtCsv, string strPurchaseUrl, string strSiteCd, string strPost)
         {
             Qbei_Entity objEntity;
@@ -473,9 +584,12 @@ namespace Common
                 {
                     var exist = dtOnceaWeek.AsEnumerable().Where(x => dtOrder.AsEnumerable().Any(y => x.Field<string>("JANコード") == y.Field<string>("jancode")));
                     if (exist.Any())
-                    {
+                    {                        
                         foreach (DataRow dr in exist.CopyToDataTable().Rows)
                         {
+                            /// <remark>
+                            /// Insert Data into Qbei_ErrorLog.
+                            /// </remark>
                             objEntity = new Qbei_Entity();
                             objEntity.siteID = int.Parse(strSiteCd);
                             objEntity.sitecode = strSiteCd;
@@ -486,9 +600,12 @@ namespace Common
                     }
                     var notexist = dtOnceaWeek.AsEnumerable().Where(x => !dtOrder.AsEnumerable().Any(y => x.Field<string>("JANコード") == y.Field<string>("jancode")));
                     if (notexist.Any())
-                    {
+                    {                       
                         foreach (DataRow dr in notexist.CopyToDataTable().Rows)
                         {
+                            /// <remark>
+                            /// Insert Data into Qbei_ErrorLog.
+                            /// </remark>
                             objEntity = new Qbei_Entity();
                             objEntity.siteID = int.Parse(strSiteCd);
                             objEntity.sitecode = strSiteCd;
@@ -521,8 +638,15 @@ namespace Common
             return dtData;
         }
 
+        /// <summary>
+        ///  Insert to Order Date.
+        /// </summary>
+        /// <param name="entity">Insert to Common Variable.</param>
         public void Qbei_OrderDataInsert(Qbei_Entity entity)
         {
+            ///<remark>
+            ///Insert to Order Data at Qbei_OrderData Table.
+            ///</remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("Qbei_OrderDataInsert", sqlcon);
@@ -535,8 +659,17 @@ namespace Common
             cmd.ExecuteNonQuery();
             cmd.Connection.Close();
         }
+
+        /// <summary>
+        /// Delete to Order Data.
+        /// </summary>
+        /// <param name="intSiteparam">Insert to site for Order Delete of Data.</param>
+        /// <param name="dtCond">Insert to data at Table.</param>
         public void Qbei_OrderDataDelete(int intSiteparam, DataTable dtCond)
         {
+            /// <remark>
+            /// Delete to Order Data at Qbei_OrderData Table.
+            /// </remark>
             string xml = string.Empty;
 
             Connection con = new Connection();
@@ -554,6 +687,10 @@ namespace Common
             cmd.ExecuteNonQuery();
             cmd.Connection.Close();
         }
+
+        /// <summary>
+        /// All GetSiteName.
+        /// </summary>
         public string GetSiteName(string shopID)
         {
             switch (shopID)
@@ -596,8 +733,18 @@ namespace Common
             }
 
         }
+
+        /// <summary>
+        /// Download CSV of Site.
+        /// </summary>
+        /// <param name="path">Insert to File of path.</param>
+        /// <param name="columns">Insert to colum name.</param>
+        /// <returns>Check of Download CSV.</returns>
         public DataTable GetDatatableFromDownloadPath(string path, string[] columns)
         {
+            ///<remark>
+            ///Check to Data of Downbload CSV from Site.
+            ///</remark>
             CachedCsvReader csv;
             DataTable dtResult = new DataTable(); ;
             string[] filelist = Directory.GetFiles(path);
@@ -642,8 +789,21 @@ namespace Common
             else return null;
         }
 
+        /// <summary>
+        /// Insert to Qbei Table.
+        /// </summary>
+        /// <param name="stockDate">Insert to stockdate of Qbei data.</param>
+        /// <param name="qtyStatus">Insert to quantity of Qbei data.</param>
+        /// <param name="site">Insert to siteID of  Qbei data.</param>
+        /// <param name="janCode">Insert to janCode of  Qbei data.</param>
+        /// <param name="partNo">Insert to partNo of  Qbei data.</param>
+        /// <param name="makerDate">Insert to makerDate at  Qbei data.</param>
+        /// <param name="reflectDate">Insert to reflectDate at  Qbei data.</param>
         public void Qbei_Insert(string stockDate, string qtyStatus, string site, string janCode, string partNo, string makerDate, string reflectDate)
         {
+            ///<remark>
+            ///Insert to Mall(Night) of Data at Qbei Table. 
+            ///</remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("Qbei_Insert", sqlcon);
@@ -661,8 +821,18 @@ namespace Common
             cmd.Connection.Close();
         }
 
+        /// <summary>
+        /// Insert to XML data at Qbei Table.
+        /// </summary>
+        /// <param name="dtCsv">Check to CSV DataTable.</param>
+        /// <param name="dtItem">Insert to CSV of Data for DataTable </param>
+        /// <param name="name">Store Prodducer Name</param>
+        /// <param name="strRerun">Insert to "".</param>
         public void Qbei_Insert_XML(DataTable dtCsv, DataTable dtItem, string name, string strRerun = "")
         {
+            ///<remark>
+            ///Insert to Mall of XML Data at Qbei Table. 
+            ///</remark>
             string xmlCsv = DataTableToXml(dtCsv);
 
             string xmlItem = DataTableToXml(dtItem);
@@ -680,8 +850,22 @@ namespace Common
             cmd.Connection.Close();
         }
 
+        /// <summary>
+        ///Insert to Qbei Error Table.
+        /// </summary>
+        /// <param name="site">Insert to site of Error Data.</param>
+        /// <param name="sitename">Insert to sitename of Error Data.</param>
+        /// <param name="description">Insert to description of Error Data.</param>
+        /// <param name="janCode">Insert to janCode of Error Data.</param>
+        /// <param name="orderCode">Insert to orderCode of Error Data.</param>
+        /// <param name="errortype">Insert to errortype of Error Data.</param>
+        /// <param name="Date">Insert to Date of Error Data.</param>
+        /// <param name="sitecode">Insert to sitecode of Error Data.</param>
         public void Qbei_ErrorInsert(int site, string sitename, string description, string janCode, string orderCode, int errortype, string Date, string sitecode)
         {
+            /// <remark>
+            /// Insert to  Error of Data into Qbei_ErrorLog Table.
+            /// </remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("Qbei_ErrorInsert", sqlcon);
@@ -702,8 +886,15 @@ namespace Common
             cmd.Connection.Close();
         }
 
+        /// <summary>
+        /// Delete to Qbei Error.
+        /// </summary>
+        /// <param name="site">Insert to site of Error Data.</param>
         public void Qbei_ErrorDelete(int site)
         {
+            /// <remark>
+            /// Delete to  Error of Data into Qbei_ErrorLog Table.
+            /// </remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("Qbei_DeleteErrorLog", sqlcon);
@@ -715,8 +906,16 @@ namespace Common
             cmd.Connection.Close();
         }
 
+        /// <summary>
+        /// Qbei Backup.
+        /// </summary>
+        /// <param name="site">Insert to site for Backup Data.</param>
         public void Qbei_Delete(int site)
         {
+            /// <remark>
+            /// Insert to Data into Qbei Backup Table. 
+            /// Delete to Data into Qbei Backup Table.
+            /// </remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("Qbei_DeleteSiteData", sqlcon);
@@ -728,8 +927,20 @@ namespace Common
             cmd.Connection.Close();
 
         }
+
+        /// <summary>
+        /// Selenium Driver.
+        /// </summary>
+        /// <param name="driver">Insert to Use Driver.</param>
+        /// <param name="value">Insert to Selenium of optionName.</param>
+        /// <param name="sleeptime">Insert to wait of time.</param>
+        /// <returns>Use to Chrome and Mozilla.</returns>
         protected static IWebElement FindElement(IWebDriver driver, By value, int sleeptime)
         {
+            ///<remark>
+            ///Check to Selenium Driver for Site.
+            ///Wait Time of Site.
+            ///</remark>
             bool found = false;
             int count = 0;
             do
@@ -753,6 +964,15 @@ namespace Common
             return driver.FindElement(value);
         }
 
+        /// <summary>
+        /// CheckCsvFormat 
+        /// </summary>
+        /// <param name="dtCsv">Check to CSV DataTable.</param>
+        /// <param name="columns"></param>
+        /// <returns>Check of CSV Format.</returns>
+        /// <remark>
+        /// Check to dtCsv of Columns Name. 
+        /// </remark>
         private static bool checkCsvFormat(DataTable dtCsv, string[] columns)
         {
             foreach (string colName in columns)
@@ -764,25 +984,45 @@ namespace Common
             return true;
         }
 
+        /// <summary>
+        /// Create of File Path.
+        /// </summary>
+        /// <param name="path">Insert to CreatFIle of path.</param>
         private static void CreateFilePath(string path)
         {
             if (!File.Exists(path))
                 File.Create(path);
         }
 
+        /// <summary>
+        /// Create of Directory Path.
+        /// </summary>
+        /// <param name="path">Insert to CreatDirectory of path.</param>
         private static void CreateDirectory(string path)
         {
             if (!Directory.Exists(path))
                 Directory.CreateDirectory(path);
         }
 
+        /// <summary>
+        /// DateTime at Now.
+        /// </summary>
+        /// <returns>Get to Currentdate.</returns>
         public string getCurrentDate()
         {
             return DateTime.Now.ToString("yyyy-MM-dd");
         }
 
+        /// <summary>
+        /// Chabge of Flag.
+        /// </summary>
+        /// <param name="qe">Insert to Common Variable.</param>
         public void ChangeFlag(Qbeisetting_Entity qe)
         {
+            ///<remark>
+            ///Change to Flage of Site.
+            ///Update to Start Time and End Time of Site.
+            ///</remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("Console_FlagChange", sqlcon);
@@ -803,9 +1043,16 @@ namespace Common
 
         }
 
-
+        /// <summary>
+        /// Select Flag.
+        /// </summary>
+        /// <param name="site">Insert to site of slectflag.</param>
+        /// <returns>Select to flage of string.</returns>
         public DataTable SelectFlag(int site)
         {
+            ///<remark>
+            ///Select to Flag at Site Setting Table.
+            ///</remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("SelectFlag", sqlcon);
@@ -828,8 +1075,16 @@ namespace Common
             }
         }
 
+        /// <summary>
+        /// Delete Data.
+        /// </summary>
+        /// <param name="site">Insert to site of delete data.</param>
+        /// <returns>Delete data from site.</returns>
         public DataTable deleteData(int site)
         {
+            ///<remark>
+            ///Delete to Data at Qbel Table.
+            ///</remark>
             Connection con = new Connection();
             SqlConnection sqlcon = con.GetConnection();
             SqlCommand cmd = new SqlCommand("DeleteData", sqlcon);
@@ -852,21 +1107,38 @@ namespace Common
             }
         }
 
+        /// <summary>
+        /// Kill Process
+        /// </summary>
         public void KillProcess()
         {
+            ///<remark>
+            ///Exit of site at Time Schedule from Export CVS. 
+            ///</remark>
             foreach (var process in Process.GetProcessesByName("Qbei_Agencies"))
             {
                 process.Kill();
             }
         }
+
+        /// <summary>
+        /// ClearMemory.
+        /// </summary>
         public void ClearMemory()
         {
             GC.Collect();
             GC.WaitForPendingFinalizers();
         }
 
+        /// <summary>
+        /// Qbei Table.
+        /// </summary>
+        /// <param name="entity">Insert to Common Variable.</param>
         public void Qbei_Inserts(Qbei_Entity entity)
         {
+            ///<remark>
+            ///Insert to Mall(AM.PM) of Data at Qbei Table. 
+            ///</remark>
             ClearMemory();
             SqlCommand cmd;
             Connection con = new Connection();
@@ -976,9 +1248,15 @@ namespace Common
             return false;
         }
 
-
+        /// <summary>
+        /// Move to Trash.
+        /// </summary>
+        /// <param name="shopID">Insert to shopID for Move CSV.</param>
         public void MoveToTrash(string shopID)
         {
+            ///<remark>
+            ///Move to Download CSV.
+            ///</remark>
             string path = string.Empty;
             switch (shopID)
             {
@@ -997,6 +1275,12 @@ namespace Common
             }
         }
 
+        /// <summary>
+        /// Replace of Order Code.
+        /// </summary>
+        /// <param name="orderCode">Insert to ordercode of Data.</param>
+        /// <param name="str">Remove to string arrays.</param>
+        /// <returns>Remove to string at ordercode.</returns>
         public string ReplaceOrderCode(string orderCode, string[] str)
         {
             foreach (string str1 in str)
@@ -1006,6 +1290,14 @@ namespace Common
             return orderCode;
         }
 
+        /// <summary>
+        /// GetElement from Html of Element.
+        /// </summary>
+        /// <param name="tagName">Insert to Hlml Element of tagName.</param>
+        /// <param name="value">Insert to Hlml Element of value.</param>
+        /// <param name="attrName">Insert to Hlml Element of attrName.</param>
+        /// <param name="webBrowser1">Insert to Hlml Element of webBrowser.</param>
+        /// <returns>Use to Html Element for webBrowser at windows form.</returns>
         public HtmlElement GetElement(string tagName, string value, string attrName, WebBrowser webBrowser1)
         {
             HtmlElementCollection col = webBrowser1.Document.GetElementsByTagName(tagName);
@@ -1021,6 +1313,12 @@ namespace Common
             return null;
         }
 
+        /// <summary>
+        /// Replace of Order Code.
+        /// </summary>
+        /// <param name="orderCode">Insert to ordercode of Data.</param>
+        /// <param name="str">Remove to string arrays.</param>
+        /// <returns>Remove to string at ordercode.</returns>
         public void WriteLog(string strLog, string siteID)
         {
             string logFilePath = "C:\\Qbei_Log\\Logfile\\" + "Log" + siteID + System.DateTime.Today.ToString("MM-dd-yyyy") + "." + "txt";
@@ -1069,7 +1367,7 @@ namespace Common
         /// Delete Qbei,Qbei_ErrorLog,Qbei_OrderData when data exist in Qbei_OrderData.
         /// Insert Qbei_OrderData when data does not exist in Qbei_OrderData
         /// </summary>
-        /// <param name="entity"></param>
+        /// <param name="entity">Insert to Common Variable.</param>
         public void RerunOrder(Qbei_Entity entity)
         {
             try
@@ -1103,8 +1401,8 @@ namespace Common
         /// <summary>
         /// Delete Qbei and Qbei_ErrorLog when rerun.
         /// </summary>
-        /// <param name="intSite"></param>
-        /// <param name="entity">include jancode and ordercode</param>
+        /// <param name="intSite">Insert to site for Rerun Delete.</param>
+        /// <param name="entity">Insert to Common Variable.</param>
         public void DeleteRerunData(int intSite, Qbei_Entity entity)
         {
             try
@@ -1124,6 +1422,11 @@ namespace Common
             { }
         }
 
+        /// <summary>
+        ///Read to CSV File. 
+        /// </summary>
+        /// <param name="strShopID">Insert to shopID from CSV.</param>
+        /// <returns>Read from CSV for data.</returns>
         public DataTable ReadCsv(string strShopID)
         {
             try
