@@ -14,6 +14,12 @@ using QbeiAgencies_Common;
 
 namespace _011マルイ
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm011 : Form
     {      
         DataTable dt = new DataTable();
@@ -25,18 +31,39 @@ namespace _011マルイ
         int i = 0;
         public static string st = string.Empty;
         string strParam = string.Empty;
+
+        /// <summary>
+        /// Continous testflag process.
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm011()
         {
             InitializeComponent();
 
             testflag();         
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>     
         public frm011(string strObj)
         {
             InitializeComponent();
             strParam = strObj;
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
         	try
@@ -47,11 +74,23 @@ namespace _011マルイ
 	            qe.flag = 1;
 	            DataTable dtflag = fun.SelectFlag(11);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
 	            if (flag == 0)
 	            {
 	                fun.ChangeFlag(qe);
 	                StartRun();
 	            }
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
 	            else if (flag == 1)
 	            {
 	                fun.deleteData(11);
@@ -77,6 +116,12 @@ namespace _011マルイ
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -116,6 +161,12 @@ namespace _011マルイ
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -127,6 +178,10 @@ namespace _011マルイ
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -160,6 +215,9 @@ namespace _011マルイ
             }
         }
 
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string janCode = string.Empty;
@@ -170,7 +228,11 @@ namespace _011マルイ
 	            webBrowser1.ScriptErrorsSuppressed = true;
 	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
 	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
-	            if (body.Contains(" IDを入力してください") || body.Contains("パスワードを入力してください") || body.Contains("IDを正しく入力してください"))
+
+                /// <remark>
+                /// To Check of Condition at WebPage.
+                /// </remark>
+                if (body.Contains(" IDを入力してください") || body.Contains("パスワードを入力してください") || body.Contains("IDを正しく入力してください"))
 	            {
 	                fun.Qbei_ErrorInsert(11, fun.GetSiteName("011"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "011");
 	                fun.WriteLog("Login Failed", "011-");
@@ -198,6 +260,9 @@ namespace _011マルイ
             }
         }
 
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -244,6 +309,10 @@ namespace _011マルイ
                             string html = webBrowser1.Document.Body.InnerHtml;
                             HtmlAgilityPack.HtmlDocument hdoc = new HtmlAgilityPack.HtmlDocument();
                             hdoc.LoadHtml(html);
+
+                            /// <remark>
+                            /// To Check of condition at stockDate and quantity.
+                            /// </remark>
                             if ((hdoc.DocumentNode.SelectSingleNode("div[6]/div[2]/div/table/tbody/tr[4]/td/table/tbody/tr/td[2]/table/tbody/tr[1]/td/table/tbody/tr[7]/td[2]/table/tbody/tr[1]/td/img") == null) && (hdoc.DocumentNode.SelectSingleNode("div[6]/div[2]/div/table/tbody/tr[4]/td/table/tbody/tr/td[2]/table/tbody/tr[1]/td/table/tbody/tr[8]/td[2]") == null))
                             {
                                 fun.Qbei_ErrorInsert(11, fun.GetSiteName("011"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "011");
@@ -332,6 +401,11 @@ namespace _011マルイ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt011.Rows[i]["JANコード"].ToString();
