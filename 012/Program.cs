@@ -14,7 +14,7 @@ namespace _12カワシマ
         static void Main(string[] args)
         {
             Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            Application.SetCompatibleTextRenderingDefault(false);        
             if (args.Count()  == 0)
                 Application.Run(new frm012());
             else Application.Run(new frm012(args[0]));

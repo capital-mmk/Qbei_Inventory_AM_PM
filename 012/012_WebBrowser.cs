@@ -16,6 +16,12 @@ using System.Text.RegularExpressions;
 
 namespace _12カワシマ
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm012 : Form
     {
         DataTable dt = new DataTable();
@@ -27,11 +33,23 @@ namespace _12カワシマ
         int i = 0;
         public static string st = string.Empty;
         string strParam = string.Empty;
+
+        /// <summary>
+        /// Continous testflag process.
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm012()
         {
             InitializeComponent();
             testflag();
         }
+
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>  
         public frm012(string strObj)
         {
             InitializeComponent();
@@ -39,6 +57,16 @@ namespace _12カワシマ
             st = DateTime.Now.ToString();
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
         	try
@@ -48,11 +76,23 @@ namespace _12カワシマ
 	            qe.flag = 1;
 	            DataTable dtflag = fun.SelectFlag(12);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
-	            if (flag == 0)
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
+                if (flag == 0)
 	            {
 	                fun.ChangeFlag(qe);
 	                StartRun();
 	            }
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
 	            else if (flag == 1)
 	            {
 	                fun.deleteData(12);
@@ -72,6 +112,13 @@ namespace _12カワシマ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -113,6 +160,12 @@ namespace _12カワシマ
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             qe.SiteID = 12;
@@ -124,6 +177,10 @@ namespace _12カワシマ
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -157,6 +214,9 @@ namespace _12カワシマ
             }
         }
 
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -192,6 +252,9 @@ namespace _12カワシマ
             }
         }
 
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string strStockDate = string.Empty;
@@ -242,6 +305,9 @@ namespace _12カワシマ
                         HtmlAgilityPack.HtmlDocument hdoc = new HtmlAgilityPack.HtmlDocument();
                         hdoc.LoadHtml(html);
                         //Check Element Exist or not
+                        /// <remark>
+                        /// To Check of condition at stockDate and quantity.
+                        /// </remark>
                         if (hdoc.DocumentNode.SelectSingleNode("div[3]/div[3]/div/div[1]/div[2]/div[2]/table/tbody/tr[7]/td/span") == null && webBrowser1.Document.GetElementById("spec_stock_msg") == null)
                         {
                             fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
@@ -318,6 +384,10 @@ namespace _12カワシマ
             }
         }
 
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt012.Rows[i]["JANコード"].ToString();
