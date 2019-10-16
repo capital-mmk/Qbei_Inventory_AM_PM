@@ -3,9 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Text;
 using System.Data;
 using System.Threading;
@@ -29,8 +26,7 @@ namespace _014_chrome
 
         [STAThread]
         static void Main(string[] args)
-        {
-            
+        {            
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();

@@ -21,3 +21,26 @@ D:\Qbei Inventory(AM.PM)[SiteID-1_Mizutani No include]\Qbei_Inventory_AM_PM\014_
 D:\Qbei Inventory(AM.PM)[SiteID-1_Mizutani No include]\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csproj.CopyComplete
 D:\Qbei Inventory(AM.PM)[SiteID-1_Mizutani No include]\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.exe
 D:\Qbei Inventory(AM.PM)[SiteID-1_Mizutani No include]\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.pdb
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\014_chrome.exe.config
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\014_chrome.exe
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\014_chrome.pdb
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\Common.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_BL.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_Common.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_DL.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.Support.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\LumenWorks.Framework.IO.dll
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\Common.pdb
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_BL.pdb
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_Common.pdb
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_DL.pdb
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.xml
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.Support.xml
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csprojAssemblyReference.cache
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\_014_chrome.Properties.Resources.resources
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csproj.GenerateResource.cache
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csproj.CoreCompileInputs.cache
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csproj.CopyComplete
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.exe
+C:\Users\mya080-pc\Desktop\Chrome\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.pdb
