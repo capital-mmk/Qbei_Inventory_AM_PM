@@ -14,6 +14,12 @@ using QbeiAgencies_Common;
 
 namespace _016ライトウェイ
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm016 : Form
     {
         DataTable dt = new DataTable();
@@ -27,17 +33,38 @@ namespace _016ライトウェイ
         string strParam = string.Empty;
 
         public static string st = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+      /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm016()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm016(string strObj)
         {
             InitializeComponent();
             strParam = strObj;
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
             try
@@ -47,12 +74,24 @@ namespace _016ライトウェイ
 	            qe.flag = 1;
 	            DataTable dtflag = fun.SelectFlag(16);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
-	            if (flag == 0)
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
+                if (flag == 0)
 	            {
 	                fun.ChangeFlag(qe);
 	                StartRun();
 	            }
-	            else if (flag == 1)
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
+                else if (flag == 1)
 	            {
 	                fun.deleteData(16);
 	                fun.ChangeFlag(qe);
@@ -77,6 +116,13 @@ namespace _016ライトウェイ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -110,6 +156,13 @@ namespace _016ライトウェイ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -123,6 +176,9 @@ namespace _016ライトウェイ
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Login);
         }
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
         	try
@@ -154,6 +210,9 @@ namespace _016ライトウェイ
             }
         }
 
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Main(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
         	try
@@ -163,6 +222,10 @@ namespace _016ライトウェイ
 	            webBrowser1.ScriptErrorsSuppressed = true;
 	            webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Main);
 	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+
+                /// <remark>
+                /// To Check of Condition at WebPage.
+                /// </remark>
 	            if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください。"))
 	            {
 	                fun.Qbei_ErrorInsert(16, fun.GetSiteName("016"), "Login Failed", dt016.Rows[i]["JANコード"].ToString(), dt016.Rows[i]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "016");
@@ -191,6 +254,9 @@ namespace _016ライトウェイ
             }
         }
 
+        /// <summary>
+        /// Wait For Search Page Process.
+        /// </summary>
         private void webBrowser1_WaitForSearchPage(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -230,6 +296,9 @@ namespace _016ライトウェイ
         //    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
         //}
 
+        /// <summary>
+        /// Inspection of item at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -290,6 +359,9 @@ namespace _016ライトウェイ
             }
         }
 
+        /// <summary>
+        /// Check to Inspection of item at Mall.
+        /// </summary>
         private void webBrowser1_SearchClick(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -311,6 +383,10 @@ namespace _016ライトウェイ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Wait For Search Page Process (2).
+        /// </summary>
         private void webBrowser1_WaitForSearchPage1(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -333,6 +409,10 @@ namespace _016ライトウェイ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_SearchClick1(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string strUrl;
@@ -496,11 +576,19 @@ namespace _016ライトウェイ
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
         }
 
+        /// <summary>
+        /// Add to rows of search TextBox at Mall.
+        /// </summary>
         private void AddRow()
         {
             fun.GetElement("img", "もう一件追加する", "value", webBrowser1).InvokeMember("click");
             webBrowser1.ScriptErrorsSuppressed = true;
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt016.Rows[i]["JANコード"].ToString();
