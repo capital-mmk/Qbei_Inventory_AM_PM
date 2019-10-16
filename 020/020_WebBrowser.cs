@@ -16,6 +16,12 @@ using System.Text.RegularExpressions;
 
 namespace _20ダイアテック_高難易度_
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm020 : Form
     {
         DataTable dt = new DataTable();
@@ -28,11 +34,22 @@ namespace _20ダイアテック_高難易度_
         int i = 0;
         string orderCode = string.Empty;
         string strParam = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+       /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm020()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm020(string strObj)
         {
             InitializeComponent();
@@ -40,6 +57,16 @@ namespace _20ダイアテック_高難易度_
             st = DateTime.Now.ToString();
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
         	try
@@ -49,14 +76,26 @@ namespace _20ダイアテック_高難易度_
 
 	            DataTable dtflag = fun.SelectFlag(20);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
-	            if (flag == 0)
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
+                if (flag == 0)
 	            {
 	                qe.flag = 1;
 	                fun.deleteData(20);
 	                fun.ChangeFlag(qe);
 	                StartRun();
 	            }
-	            else if (flag == 1)
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
+                else if (flag == 1)
 	            {
 	                fun.deleteData(20);
 	                fun.ChangeFlag(qe);
@@ -81,6 +120,12 @@ namespace _20ダイアテック_高難易度_
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -114,6 +159,12 @@ namespace _20ダイアテック_高難易度_
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             qe.SiteID = 20;
@@ -125,6 +176,10 @@ namespace _20ダイアテック_高難易度_
             webBrowser1.ScriptErrorsSuppressed = true;
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
+
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -163,6 +218,9 @@ namespace _20ダイアテック_高難易度_
             }
         }
 
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
         	string janCode = string.Empty;
@@ -174,7 +232,11 @@ namespace _20ダイアテック_高難易度_
 	            webBrowser1.ScriptErrorsSuppressed = true;
 	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
 	            string body = webBrowser1.Document.Body.InnerText;
-	            if (body == "会員IDとパスワードを入力してログインしてください。")
+
+                /// <remark>
+                /// To Check of Condition at WebPage.
+                /// </remark>
+                if (body == "会員IDとパスワードを入力してログインしてください。")
 	            {
 	                fun.Qbei_ErrorInsert(20, fun.GetSiteName("020"), "Login Failed", janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "020");
                     fun.WriteLog("Login Failed", "020-");
@@ -200,6 +262,9 @@ namespace _20ダイアテック_高難易度_
             }
         }
 
+        /// <summary>
+        /// Inspection of item at Mall.
+        /// </summary>
         private void webBrowser_ItemSearch2(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -210,6 +275,9 @@ namespace _20ダイアテック_高難易度_
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
         }
 
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser_ItemSearch1(object sender, EventArgs e)
         {
             fun.ClearMemory();
@@ -371,6 +439,10 @@ namespace _20ダイアテック_高難易度_
             }
         }
 
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt020.Rows[i]["JANコード"].ToString();
