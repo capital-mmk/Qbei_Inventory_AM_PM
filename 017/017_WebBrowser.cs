@@ -14,6 +14,12 @@ using QbeiAgencies_Common;
 
 namespace _17インターマックス
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm017 : Form
     {
         DataTable dt = new DataTable();
@@ -25,11 +31,22 @@ namespace _17インターマックス
         public static string st=string.Empty;
         int i = 0;
         string strParam = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        ///  /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm017()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm017(string strObj)
         {
             InitializeComponent();
@@ -38,6 +55,15 @@ namespace _17インターマックス
             testflag();
         }
 
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
             try
@@ -47,11 +73,23 @@ namespace _17インターマックス
                 qe.flag = 1;
                 DataTable dtflag = fun.SelectFlag(17);
                 int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
                 if (flag == 0)
                 {
                     fun.ChangeFlag(qe);
                     StartRun();
                 }
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
                 else if (flag == 1)
                 {
                     fun.deleteData(17);
@@ -77,6 +115,12 @@ namespace _17インターマックス
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -108,6 +152,12 @@ namespace _17インターマックス
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             qe.SiteID = 17;
@@ -119,6 +169,9 @@ namespace _17インターマックス
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -151,6 +204,9 @@ namespace _17インターマックス
             }
         }
 
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string orderCode = string.Empty;
@@ -159,6 +215,11 @@ namespace _17インターマックス
                 webBrowser1.DocumentCompleted -= webBrowser1_Login;
                 webBrowser1.ScriptErrorsSuppressed = true;
                 string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+
+
+                /// <remark>
+                /// To Check of Condition at WebPage.
+                /// </remark>
                 if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください"))
                 {
                     fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");                    
@@ -187,6 +248,10 @@ namespace _17インターマックス
             }
         }
 
+
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -404,6 +469,11 @@ namespace _17インターマックス
                 }
             }
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt017.Rows[i]["JANコード"].ToString();
