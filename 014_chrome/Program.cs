@@ -16,6 +16,12 @@ using QbeiAgencies_Common;
 
 namespace _014_chrome
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     static class Program
     {
         public static string janCode = string.Empty;
@@ -24,11 +30,20 @@ namespace _014_chrome
         public static string st = string.Empty;
         static string strParam = string.Empty;
 
+        //// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
+        /// <param name="args">input of string various.</param>
         [STAThread]
         static void Main(string[] args)
-        {            
+        {        ///<remark>
+                 ///Check of args of count.
+                 ///</remark>
             if (args.Count() > 0)
-            {
+            {               
                 strParam = args[0].ToString();
                 //StartRun();
                 //2019-08-14(記入)
@@ -40,6 +55,15 @@ namespace _014_chrome
             }
         }
 
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         public static void testflag()
         {
 
@@ -49,11 +73,23 @@ namespace _014_chrome
             qe.flag = 1;
             DataTable dtflag = fun.SelectFlag(14);
             int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+            /// <summary>
+            /// Flag Number of Check.
+            /// </summary>
+            /// <remark>
+            /// Check to flag is "0" or "1" or "2".
+            /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+            /// </remark>
             if (flag == 0)
             {
                 fun.ChangeFlag(qe);
                 StartRun();
             }
+
+            ///<remark>
+            ///when flag is 1,To Continue to StartRun Process.
+            ///</remark>
             else if (flag == 1)
             {
                 fun.deleteData(14);
@@ -66,6 +102,12 @@ namespace _014_chrome
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public static void StartRun()
         {
             try
@@ -85,6 +127,9 @@ namespace _014_chrome
 
         }
 
+        /// <summary>
+        /// Use to ChormeDriver and Read to Data at Download CSV.
+        /// </summary>
         public static void ReadData()
         {
             try
@@ -108,6 +153,9 @@ namespace _014_chrome
                     chrome.Url = url;
                     string title = chrome.Title;
 
+                    ///<remark>
+                    ///Login to mall.
+                    ///</remark>
                     //2019-08-09 Start
                     string username = dt.Rows[0]["UserName"].ToString();
                     //chrome.FindElement(By.Name("c_LOGONID")).SendKeys(username);
@@ -123,6 +171,10 @@ namespace _014_chrome
                     //Thread.Sleep(2000);
                     //url = chrome.Url.ToString();
                     fun.WriteLog("Login success             ------", "014-");
+
+                    ///<remark>
+                    ///Download to CSV file.
+                    ///</remark>
                     //chrome.Navigate().GoToUrl("https://edi.iwaishokai.co.jp/weborder/i2_0003/i2_0003.php?b_DOWNLOAD=1&w_KEYWORD=0");
                     //2019-08-09 Start
                     //chrome.Navigate().GoToUrl("https://iwaishokai.net/search");
@@ -172,6 +224,10 @@ namespace _014_chrome
                     //2019-08-09 End
                     else
                     {
+                        ///<remark>
+                        ///Inspection of item information at Mall.
+                        ///</remark>
+
                         //2018-05-04 Start
                         // string[] str = { "商品コード", "現在庫数", "卸価格" };
                         //2019-08-09 Start
