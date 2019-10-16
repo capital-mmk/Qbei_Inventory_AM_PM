@@ -14,6 +14,12 @@ using QbeiAgencies_Common;
 
 namespace _24東_アズマ_
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm024 : Form
     {
         DataTable dt = new DataTable();
@@ -25,11 +31,22 @@ namespace _24東_アズマ_
         int i = 0;
         public static string st = string.Empty;
         string strParam = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm024()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm024(string strObj)
         {
             InitializeComponent();
@@ -37,6 +54,16 @@ namespace _24東_アズマ_
             st = DateTime.Now.ToString();
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
         	try
@@ -47,11 +74,23 @@ namespace _24東_アズマ_
 	            qe.flag = 1;
 	            DataTable dtflag = fun.SelectFlag(24);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
 	            if (flag == 0)
 	            {
 	                fun.ChangeFlag(qe);
 	                StartRun();
 	            }
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
 	            else if (flag == 1)
 	            {
 	                fun.deleteData(24);
@@ -72,6 +111,12 @@ namespace _24東_アズマ_
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -109,6 +154,12 @@ namespace _24東_アズマ_
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             qe.SiteID = 24;
@@ -120,6 +171,9 @@ namespace _24東_アズマ_
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -157,6 +211,10 @@ namespace _24東_アズマ_
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -164,6 +222,10 @@ namespace _24東_アズマ_
                 entity.orderCode = dt024.Rows[i]["発注コード"].ToString().Trim();
                 entity.janCode = dt024.Rows[i]["JANコード"].ToString().Trim();
                 string body = webBrowser1.Document.GetElementsByTagName("html")[0].InnerText;
+
+                /// <remark>
+                /// To Check of Condition at WebPage.
+                /// </remark>
                 if (body.Contains("This page can't be displayed"))
                 {
                     fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), "This site can't reach", entity.janCode, entity.orderCode, 6, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
@@ -195,6 +257,10 @@ namespace _24東_アズマ_
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Wait For Search Page Process.
+        /// </summary>
         private void webBrowser1_WaitForSearchPage(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -223,6 +289,10 @@ namespace _24東_アズマ_
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -384,6 +454,11 @@ namespace _24東_アズマ_
                 }
             }
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt024.Rows[i]["JANコード"].ToString();
