@@ -14,7 +14,7 @@ namespace _34シマノ
         static void Main(string [] args)
         {
             Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            Application.SetCompatibleTextRenderingDefault(false);          
             if (args.Count() == 0)
                 Application.Run(new frm034());
             else
