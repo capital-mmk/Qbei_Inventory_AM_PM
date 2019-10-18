@@ -15,6 +15,12 @@ using System.Text.RegularExpressions;
 
 namespace _124_Mizutani
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm124_ミズタニ : Form
     {
         DataTable dt = new DataTable();
@@ -27,12 +33,22 @@ namespace _124_Mizutani
         public static string st = string.Empty;
         string gridViewFormat = "GridView1_ctl{0}";
         string strParam = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm124_ミズタニ()
         {
             InitializeComponent();
             testflag();
         }
 
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm124_ミズタニ(string strObj)
         {
             InitializeComponent();
@@ -42,6 +58,15 @@ namespace _124_Mizutani
             //StartRun();
         }
 
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
             qe.site = 124;
@@ -51,12 +76,25 @@ namespace _124_Mizutani
             qe.flag = 1;
             DataTable dtflag = fun.SelectFlag(124);
             int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+            /// <summary>
+            /// Flag Number of Check.
+            /// </summary>
+            /// <remark>
+            /// Check to flag is "0" or "1" or "2".
+            /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+            /// </remark>
             if (flag == 0)
             {
 
                 fun.ChangeFlag(qe);
                 StartRun();
             }
+
+
+            ///<remark>
+            ///when flag is 1,To Continue to StartRun Process.
+            ///</remark>
             else if (flag == 1)
             {
                 fun.deleteData(124);
@@ -69,6 +107,12 @@ namespace _124_Mizutani
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         private void StartRun()
         {
             try
@@ -103,6 +147,12 @@ namespace _124_Mizutani
             catch (Exception) { }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -115,6 +165,10 @@ namespace _124_Mizutani
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+        /// <summary>
+        /// Date Process
+        /// </summary>
+        /// <param name="date">Insert to Trim of date.</param>
         private bool IsDate(string date)
         {
             try
@@ -126,6 +180,9 @@ namespace _124_Mizutani
             { return false; }
         }
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -154,6 +211,9 @@ namespace _124_Mizutani
             }
         }
 
+        /// <summary>
+        /// Check to Login.
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -161,6 +221,10 @@ namespace _124_Mizutani
                 webBrowser1.ScriptErrorsSuppressed = true;
                 webBrowser1.DocumentCompleted -= webBrowser1_Login;
                 string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+
+                /// <remark>
+                /// Check to Condition at WebPage.
+                /// </remark>
                 if (body.Contains(" 得意先コード、パスワードが正しくありません"))
                 {
                     fun.Qbei_ErrorInsert(124, fun.GetSiteName("124"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "124");
@@ -182,6 +246,9 @@ namespace _124_Mizutani
             }
         }
 
+        /// <summary>
+        /// Wait For Search Page Process.
+        /// </summary>
         private void webBrowser1_WaitForSearchPage(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -193,6 +260,9 @@ namespace _124_Mizutani
             }
         }
 
+        /// <summary>
+        /// Inspection of item at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string orderCode = string.Empty;
@@ -232,6 +302,9 @@ namespace _124_Mizutani
             }
         }
 
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemProcessing(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
 
@@ -435,6 +508,10 @@ namespace _124_Mizutani
 
         }
 
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             fun.Qbei_ErrorInsert(124, fun.GetSiteName("124"), "Access Denied!", dt124.Rows[i]["JANコード"].ToString(), dt124.Rows[i]["発注コード"].ToString(), 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "124");
