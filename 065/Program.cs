@@ -14,7 +14,7 @@ namespace _65野口
         static void Main(string [] args)
         {
             Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            Application.SetCompatibleTextRenderingDefault(false);   
             if (args.Count() == 0)
                 Application.Run(new frm065());
             else
