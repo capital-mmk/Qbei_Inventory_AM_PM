@@ -17,6 +17,12 @@ using System.Threading;
 
 namespace _059
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm059 : Form
     {
         DataTable dt = new DataTable();
@@ -29,17 +35,37 @@ namespace _059
         public static string st = string.Empty;
         string strParam = string.Empty;
 
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm059()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm059(string strObj)
         {
             InitializeComponent();
             strParam = strObj;
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
         	try
@@ -50,12 +76,24 @@ namespace _059
 	            qe.flag = 1;
 	            DataTable dtflag = fun.SelectFlag(59);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
 	            if (flag == 0)
 	            {
 	                fun.ChangeFlag(qe);
 	                StartRun();
 	            }
-	            else if (flag == 1)
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
+                else if (flag == 1)
 	            {
 	                fun.deleteData(59);
 	                fun.ChangeFlag(qe);
@@ -74,6 +112,13 @@ namespace _059
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -113,6 +158,12 @@ namespace _059
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -144,6 +195,9 @@ namespace _059
         //    }
         //}
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -190,6 +244,9 @@ namespace _059
             }
         }
 
+        /// <summary>
+        /// Check Login
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string orderCode = string.Empty;
@@ -198,6 +255,10 @@ namespace _059
                 webBrowser1.ScriptErrorsSuppressed = true;
                 webBrowser1.DocumentCompleted -= webBrowser1_Login;
                 string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+
+                /// <remark>
+                /// To Check of Condition at WebPage.
+                /// </remark>
                 if (body.Contains("入力情報に誤りがあります。入力された内容を再度ご確認ください ") || body.Contains("入力内容が間違っているか、許可されていません。"))
                 {
                     fun.Qbei_ErrorInsert(59, fun.GetSiteName("059"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "059");                    
@@ -226,6 +287,9 @@ namespace _059
             }
         }
 
+        /// <summary>
+        /// Inspection of item at Mall.
+        /// </summary>
         private void webBrowser1_ItemClick(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string orderCode = string.Empty;
@@ -298,6 +362,9 @@ namespace _059
             }
         }
 
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             fun.ClearMemory();
@@ -371,6 +438,11 @@ namespace _059
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt059.Rows[i]["JANコード"].ToString();
