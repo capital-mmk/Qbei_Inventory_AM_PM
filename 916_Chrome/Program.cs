@@ -15,6 +15,12 @@ using QbeiAgencies_Common;
 
 namespace _916_Chrome
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     class Program
     {
         Qbeisetting_BL blQbei = new Qbeisetting_BL();
@@ -24,9 +30,16 @@ namespace _916_Chrome
         DataTable dtGroupData = new DataTable();
         static string strParam = string.Empty;
         public static string st = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// Continous testflag process with check parameter.
+        /// </remark>
         static void Main(string[] args)
         {
-
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
@@ -36,6 +49,16 @@ namespace _916_Chrome
             else
                 testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         public static void testflag()
         {
             Qbeisetting_Entity entitySetting = new Qbeisetting_Entity();
@@ -46,11 +69,23 @@ namespace _916_Chrome
             entitySetting.flag = 1;
             dtSetting = fun.SelectFlag(916);
             intFlag = int.Parse(dtSetting.Rows[0]["FlagIsFinished"].ToString());
+
+            /// <summary>
+            /// Flag Number of Check.
+            /// </summary>
+            /// <remark>
+            /// Check to flag is "0" or "1" or "2".
+            /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+            /// </remark>
             if (intFlag == 0)
             {
                 fun.ChangeFlag(entitySetting);
                 StartRun();
             }
+
+            ///<remark>
+            ///when flag is 1,To Continue to StartRun Process.
+            ///</remark>
             else if (intFlag == 1)
             {
                 fun.deleteData(916);
@@ -62,6 +97,13 @@ namespace _916_Chrome
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public static void StartRun()
         {
             try
@@ -82,6 +124,10 @@ namespace _916_Chrome
                 fun.WriteLog(ex.Message, "916-");
             }
         }
+
+        /// <summary>
+        /// Use to ChormeDriver and Read to Data at Download CSV.
+        /// </summary>
         public static void ReadData()
         {
             try
@@ -112,6 +158,9 @@ namespace _916_Chrome
                     Thread.Sleep(2000);
                     fun.WriteLog("Login success             ------", "916-");
 
+                    ///<remark>
+                    ///Download to CSV file.
+                    ///</remark>
                     chrome.FindElement(By.Id("ORDER010_1")).Click();
                     Thread.Sleep(2000);
                     fun.WriteLog("Navigation to Download Url success------", "916-");
@@ -135,6 +184,10 @@ namespace _916_Chrome
                     string[] str = { "商品コード", "在庫数", "単価" };
                     DataTable dtItem = fun.GetDatatableFromDownloadPath(@"C:\Qbei_Log\916_Download\", str);
                     Thread.Sleep(2000);
+
+                    ///<remark>
+                    ///Inspection of item information at Mall.
+                    ///</remark>
                     dtItem.Columns.Add(dc);
 
                     //empty + 2100-02-01
