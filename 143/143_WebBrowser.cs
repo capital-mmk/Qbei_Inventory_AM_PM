@@ -15,6 +15,12 @@ using System.Windows.Forms;
 
 namespace _143
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm143 : Form
     {
         DataTable dt = new DataTable();
@@ -27,17 +33,37 @@ namespace _143
         public static string st = string.Empty;
         string strParam = string.Empty;
 
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm143()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm143(string strObj)
         {
             InitializeComponent();
             strParam = strObj;
             testflag();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
         	try
@@ -47,13 +73,25 @@ namespace _143
 	            qe.flag = 0;
 	            DataTable dtflag = fun.SelectFlag(143);
 	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
-	            if (flag == 0)
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
+                if (flag == 0)
 	            {
 	                fun.ChangeFlag(qe);
 	                fun.WriteLog("Flag0 ------", "143-");
 	                StartRun();
 	            }
-	            else if (flag == 1)
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
+                else if (flag == 1)
 	            {
 	                fun.deleteData(143);
 	                fun.ChangeFlag(qe);
@@ -74,6 +112,12 @@ namespace _143
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -111,6 +155,12 @@ namespace _143
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             qe.SiteID = 143;
@@ -122,6 +172,9 @@ namespace _143
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -155,12 +208,19 @@ namespace _143
             }
         }
 
+        /// <summary>
+        /// Check to Login.
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
             {
                 webBrowser1.DocumentCompleted -= webBrowser1_Login;
                 string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+
+                /// <remark>
+                /// Check to Condition at WebPage.
+                /// </remark>
                 if (body.Contains("IDまたはパスワードが誤っています"))
                 {
                     fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");
@@ -187,6 +247,9 @@ namespace _143
             }
         }
 
+        /// <summary>
+        /// Wait For Search Page Process.
+        /// </summary>
         private void webBrowser1_WaitForSearchPage(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             webBrowser1.Navigate(fun.url + "/goods/goods_list.html");
@@ -197,6 +260,9 @@ namespace _143
             }
         }
 
+        /// <summary>
+        /// Inspection of item at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string orderCode = string.Empty;
@@ -242,6 +308,10 @@ namespace _143
                 webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
             }
         }
+
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemProcessing(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             HtmlElementCollection hc;
@@ -410,6 +480,11 @@ namespace _143
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt143.Rows[i]["JANコード"].ToString();
