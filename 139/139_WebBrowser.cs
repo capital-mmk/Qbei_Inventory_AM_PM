@@ -14,6 +14,12 @@ using System.Threading;
 
 namespace _139
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm139 : Form
     {
         CommonFunction objCom = new CommonFunction();
@@ -28,11 +34,22 @@ namespace _139
         string strSize;
         HtmlAgilityPack.HtmlDocument hdoc;
         string strParam = string.Empty;
+
+        /// <summary>
+        /// System(Start).
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
         public frm139()
         {
             InitializeComponent();
             testFlag();
-        }        
+        }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary>
         public frm139(string strObj)
         {
             InitializeComponent();
@@ -40,6 +57,15 @@ namespace _139
             testFlag();
         }
 
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testFlag()
         {
         	try
@@ -50,12 +76,24 @@ namespace _139
 	            entitySetting.flag = 1;
 	            dtSetting = objCom.SelectFlag(139);
 	            intFlag = int.Parse(dtSetting.Rows[0]["FlagIsFinished"].ToString());
-	            if (intFlag == 0)
+
+                /// <summary>
+                /// Flag Number of Check.
+                /// </summary>
+                /// <remark>
+                /// Check to flag is "0" or "1" or "2".
+                /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+                /// </remark>
+                if (intFlag == 0)
 	            {
 	                objCom.ChangeFlag(entitySetting);
 	                startRun();
 	            }
-	            else if (intFlag == 1)
+
+                ///<remark>
+                ///when flag is 1,To Continue to StartRun Process.
+                ///</remark>
+                else if (intFlag == 1)
 	            {
 	                objCom.deleteData(139);
 	                objCom.ChangeFlag(entitySetting);
@@ -74,7 +112,13 @@ namespace _139
                 Environment.Exit(0);
             }
         }
-        
+
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         private void startRun()
         {
             try
@@ -114,6 +158,12 @@ namespace _139
             }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void readData()
         {
             try
@@ -135,6 +185,10 @@ namespace _139
             }
         }
 
+
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -172,6 +226,9 @@ namespace _139
             }
         }
 
+        /// <summary>
+        /// Check to Login.
+        /// </summary>
         private void webBrowser1_Search(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -182,6 +239,10 @@ namespace _139
                 if (intCnt < dt139.Rows.Count)
                 {
                     objCom.WriteLog("Search Start", "139-");
+
+                    /// <remark>
+                    /// Check to Condition at WebPage.
+                    /// </remark>
                     if (webBrowser1.Document.Body.InnerText.Contains("納品先コード、またはパスワードが違います。"))
                     {
                         objCom.Qbei_ErrorInsert(139, objCom.GetSiteName("139"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "139");
@@ -222,6 +283,9 @@ namespace _139
             }
         }
 
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_Item(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             int intLCnt = 0;
@@ -363,6 +427,10 @@ namespace _139
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Search);
         }
 
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             string janCode = dt139.Rows[intCnt]["JANコード"].ToString();
