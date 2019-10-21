@@ -15,6 +15,12 @@ using System.Text.RegularExpressions;
 
 namespace _13ミズタニ
 {
+    /// <summary>
+    /// Constructor
+    /// </summary>
+    /// <remark>
+    /// Data Table and Common Function and Field
+    /// </remark>
     public partial class frm013 : Form
     {
         DataTable dt = new DataTable();
@@ -28,11 +34,22 @@ namespace _13ミズタニ
         string gridViewFormat = "GridView1_ctl{0}";
         string strParam = string.Empty;
 
+        /// <summary>
+        /// Continous testflag process.
+        /// </summary>
+        /// <remark>
+        /// flag Change.
+        /// </remark>
+
         public frm013()
         {
             InitializeComponent();
             testflag();
         }
+
+        /// <summary>
+        /// Continous testflag process with check parameter.
+        /// </summary> 
         public frm013(string strObj)
         {
             InitializeComponent();
@@ -41,6 +58,16 @@ namespace _13ミズタニ
             testflag();
             //StartRun();
         }
+
+        /// <summary>
+        /// testflag processing.
+        /// </summary>
+        ///<remark>
+        ///"0,1,2"Flage Number of Check. 
+        ///"0" is Start Process.
+        ///"1" is Processing.
+        ///"2" is End Process.
+        ///</remark>
         private void testflag()
         {
             qe.site = 13;
@@ -50,12 +77,24 @@ namespace _13ミズタニ
             qe.flag = 1;
             DataTable dtflag = fun.SelectFlag(13);
             int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
+            /// <summary>
+            /// Flag Number of Check.
+            /// </summary>
+            /// <remark>
+            /// Check to flag is "0" or "1" or "2".
+            /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
+            /// </remark>
             if (flag == 0)
             {
 
                 fun.ChangeFlag(qe);
                 StartRun();
             }
+
+            ///<remark>
+            ///when flag is 1,To Continue to StartRun Process.
+            ///</remark>
             else if (flag == 1)
             {
                 fun.deleteData(13);
@@ -68,6 +107,12 @@ namespace _13ミズタニ
             }
         }
 
+        /// <summary>
+        /// Site and Data Table.
+        /// </summary>
+        /// <remark>
+        /// Inspection and processing to Data and Data Table.
+        /// </remark>
         public void StartRun()
         {
             try
@@ -102,6 +147,12 @@ namespace _13ミズタニ
             catch (Exception) { }
         }
 
+        /// <summary>
+        /// Site of Data.
+        /// </summary>
+        /// <remark>
+        /// Read to Data and Url.
+        /// </remark>
         private void ReadData()
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -114,6 +165,10 @@ namespace _13ミズタニ
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
+        /// <summary>
+        /// Date Process
+        /// </summary>
+        /// <param name="date">Insert to Trim of date.</param>
         private bool IsDate(string date)
         {
             try
@@ -125,6 +180,9 @@ namespace _13ミズタニ
             { return false; }
         }
 
+        /// <summary>
+        /// Login of Mall.
+        /// </summary>
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -153,6 +211,9 @@ namespace _13ミズタニ
             }
         }
 
+        /// <summary>
+        /// Check to Login.
+        /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
@@ -180,6 +241,10 @@ namespace _13ミズタニ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Wait For Search Page Process.
+        /// </summary>
         private void webBrowser1_WaitForSearchPage(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             webBrowser1.ScriptErrorsSuppressed = true;
@@ -190,6 +255,10 @@ namespace _13ミズタニ
                 webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
             }
         }
+
+        /// <summary>
+        /// Inspection of item at Mall.
+        /// </summary>
         private void webBrowser1_ItemSearch(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             string orderCode = string.Empty;
@@ -228,6 +297,10 @@ namespace _13ミズタニ
                 Environment.Exit(0);
             }
         }
+
+        /// <summary>
+        /// Inspection of item information at Mall.
+        /// </summary>
         private void webBrowser1_ItemProcessing(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
 
@@ -243,8 +316,7 @@ namespace _13ミズタニ
             entity.janCode = dt013.Rows[i]["JANコード"].ToString();
             entity.partNo = dt013.Rows[i]["自社品番"].ToString();
             entity.makerDate = fun.getCurrentDate();
-            entity.reflectDate = dt013.Rows[i]["最終反映日"].ToString();
-            //entity.orderCode = "在庫限り発注禁止inquiry8W725A-18";
+            entity.reflectDate = dt013.Rows[i]["最終反映日"].ToString();       
             entity.orderCode = dt013.Rows[i]["発注コード"].ToString().Trim();
             //entity.orderCode = fun.ReplaceOrderCode(entity.orderCode, new string[] {"在庫限り発注禁止", "在庫処分/inquiry/", "在庫処分/empry/-", "在庫処分good", "在庫処分empryinquiry", "在庫処分/empty/", "在庫処分small", 
             //                                                                         "在庫限り発注禁止inquiry", "在庫処分/empry/", "在庫処分empry", "東特価のため完売", "在庫処分small", 
@@ -317,6 +389,13 @@ namespace _13ミズタニ
                                     break;
                                 }
 
+                            }
+
+                            if (string.IsNullOrEmpty(entity.qtyStatus) && string.IsNullOrEmpty(entity.stockDate))
+                            {
+                                entity.price = dt013.Rows[i]["下代"].ToString();
+                                entity.qtyStatus = "empty";
+                                entity.stockDate = "2100-02-01";
                             }
                         }
                         //if (intCnt > 1)
@@ -461,6 +540,11 @@ namespace _13ミズタニ
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
             //}
         }
+
+        /// <summary>
+        /// Inspection of Instance_NavigateError 
+        /// </summary>
+        /// <param name="StatusCode">Insert to Status of Code from Error Data.</param>
         private void instance_NavigateError(object pDisp, ref object URL, ref object Frame, ref object StatusCode, ref bool Cancel)
         {
             fun.Qbei_ErrorInsert(13, fun.GetSiteName("013"), "Access Denied!", dt013.Rows[i]["JANコード"].ToString(), dt013.Rows[i]["発注コード"].ToString(), 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "013");
