@@ -383,7 +383,10 @@ namespace _124_Mizutani
                                 if (webBrowser1.Document.GetElementById(gridView + "_syohincode").InnerText.Equals(entity.orderCode))
                                 {
                                     qty = webBrowser1.Document.GetElementById(gridView + "_Label1").InnerText;
-                                    entity.qtyStatus = qty.Equals("○") ? "good" : qty.Equals("▲") ? "small" : qty.Equals("×") || qty.Equals("☆") ? "empty" : qty.Equals("★") || qty.Equals("？") ? "inquiry" : "unknown status";
+                                    //entity.qtyStatus = qty.Equals("○") ? "good" : qty.Equals("▲") ? "small" : qty.Equals("×") || qty.Equals("☆") ? "empty" : qty.Equals("★") || qty.Equals("？") ? "inquiry" : "unknown status";
+                                    //<remark 28/11/2019(変更)>
+                                    entity.qtyStatus = qty.Equals("○") ? "good" : qty.Equals("▲") ? "small" : qty.Equals("×") || qty.Equals("☆") || qty.Equals("★") || qty.Equals("？") ? "empty" : "unknown status";
+                                    //</remark>
                                     entity.price = webBrowser1.Document.GetElementById(gridView + "_hanbaikakaku").InnerText;
                                     entity.price = entity.price.Replace("￥", string.Empty).Replace(",", string.Empty).Replace("円", string.Empty);
                                     node = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[" + j + "]/td[6]");
@@ -401,17 +404,26 @@ namespace _124_Mizutani
                             entity.stockDate = entity.stockDate.Replace("/", "-");
                         else if (color.Contains("red"))
                         {
-                            if (qty.Equals("▲") || qty.Equals("×"))
+                            //if (qty.Equals("▲") || qty.Equals("×"))
+                            //    entity.stockDate = "2100-02-01";
+
+                            //else if (qty.Equals("★") || qty.Equals("？"))
+                            //    entity.stockDate = "2100-01-01";
+
+                            //<remark 28/11/2019(変更)>
+                            if (qty.Equals("▲") || qty.Equals("×") || qty.Equals("★") || qty.Equals("？"))
                                 entity.stockDate = "2100-02-01";
-                            else if (qty.Equals("★") || qty.Equals("？"))
-                                entity.stockDate = "2100-01-01";
+                            //</remark>
                         }
                         else
                         {
                             entity.stockDate = qty.Equals("○") || qty.Equals("▲") || qty.Equals("×") ? "2100-01-01" : entity.stockDate;
+                            //<remark 06/12/2019(変更)>
+                            entity.stockDate = qty.Equals("○") || qty.Equals("▲") ? "2100-01-01" : qty.Equals("×") ? "2100-02-01" : entity.stockDate.Replace("/", "-");
+                            //</remark>
                         }
 
-
+                        //entity.stockDate = color.Contains("red") ? "2100-02-01" : (stockDate == "-" || string.IsNullOrWhiteSpace(stockDate) || stockDate.Equals("&nbsp;")) ? "2100-01-01" : stockDate;
                         if (entity.stockDate.Contains("月中旬") || entity.stockDate.Contains("月上旬"))
                         {
                             entity.stockDate = entity.stockDate.Replace("次回", "").Replace("入荷", "");
