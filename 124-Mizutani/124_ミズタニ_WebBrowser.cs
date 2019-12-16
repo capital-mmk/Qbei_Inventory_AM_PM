@@ -445,7 +445,6 @@ namespace _124_Mizutani
                                 day = "30";
                             }
 
-
                             else day = "25";
 
                             string month = entity.stockDate.Split('月')[0];
