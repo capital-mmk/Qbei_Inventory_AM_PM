@@ -185,7 +185,7 @@ namespace _014_chrome
                     fun.WriteLog("Navigation to Download Url success------", "014-");
                     Thread.Sleep(5000);
 
-                    DataTable dt014 = fun.GetDatatable("014");
+                    //DataTable dt014 = fun.GetDatatable("014");<//remark 必要がない　2020-01-31 />
                     // dt014 = fun.GetOrderData(dt014, "https://edi.iwaishokai.co.jp", "014", "");
                     //2019-08-09 Start
 
