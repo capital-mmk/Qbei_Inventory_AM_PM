@@ -143,6 +143,7 @@ namespace _014_chrome
                 //Install-Package Selenium.WebDriver.ChromeDriver -Version 74.0.3729.6
                 using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))
                 {
+                    DataTable dt014 = new DataTable();
                     chrome.Manage().Window.Maximize();
                     DataTable dt = new DataTable();
                     Qbeisetting_BL qubl = new Qbeisetting_BL();
