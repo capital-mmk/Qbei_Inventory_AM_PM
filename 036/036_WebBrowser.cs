@@ -442,7 +442,10 @@ namespace _36PRインターナショナル
                                         int pcmonth = Convert.ToInt32(DateTime.Now.ToString("MM"));
                                         int month;
                                         string day;
-                                        if (entity.stockDate.Contains("月頃") || entity.stockDate.Contains("頃"))
+                                        //<remark "ごろ"の追加　2020/02/25 Start>
+                                        //if (entity.stockDate.Contains("月頃") || entity.stockDate.Contains("頃"))
+                                        if (entity.stockDate.Contains("月頃") || entity.stockDate.Contains("頃") || entity.stockDate.Contains("ごろ"))
+                                        //</remark 2020/02/25 End>
                                         {
                                             if (entity.stockDate.Contains("/"))
                                             {
