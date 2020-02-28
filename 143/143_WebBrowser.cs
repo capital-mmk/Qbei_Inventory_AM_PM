@@ -387,19 +387,21 @@ namespace _143
                         }
 
                         string alt = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[3]/td[6]/table/tbody/tr[2]/td").InnerText;
-                        string price = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[3]/td[5]/table/tbody/tr/td[1]").InnerText;
-                        string[] ae = price.Split('!');
-                        strUrl = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[4]/td").InnerHtml;
-                        strUrl = strUrl.Split('>')[0];
-                        var syntax = new string[] { "amp;", "<a", "href=", "\"", "'", "onclick=", "winOpenResizable(", "../", ",580,400);", "return false;", ">", " " };
-                        syntax.ToList().ForEach(o => strUrl = strUrl.Replace(o, string.Empty));
-                        entity.purchaseURL = fun.url + strUrl;
-                        entity.price = ae[0];
-                        entity.price = entity.price.Replace(",", string.Empty).Replace("<", string.Empty);
+                        entity.price = dt143.Rows[i]["下代"].ToString();//5月31日 
+                        //string price = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[3]/td[5]/table/tbody/tr/td[1]").InnerText;
+                        //string[] ae = price.Split('!');
+                        //strUrl = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[4]/td").InnerHtml;
+                        //strUrl = strUrl.Split('>')[0];
+                        //var syntax = new string[] { "amp;", "<a", "href=", "\"", "'", "onclick=", "winOpenResizable(", "../", ",580,400);", "return false;", ">", " " };
+                        //syntax.ToList().ForEach(o => strUrl = strUrl.Replace(o, string.Empty));
+                        //entity.purchaseURL = fun.url + strUrl;
+                        //entity.price = ae[0];
+                        //entity.price = entity.price.Replace(",", string.Empty).Replace("<", string.Empty);
                         try
                         {
                             //string stockpath = "table/tbody/tr[2]/td/div[2]/div[2]/table/tbody/tr[3]/td[4]/img";
                             string stockpath = "/tbody/tr[3]/td[4]/img";
+                            string stockpath2 = "/ tbody / tr[3] / td[4] / img[2]";//<remark Stockdate Logic 追加　2020/02/28>
                             HtmlNodeCollection nc = hdoc.DocumentNode.SelectNodes(stockpath);
                             if (nc == null)
                             {
@@ -414,11 +416,18 @@ namespace _143
                             else
                             {
                                 string sdimg = hdoc.DocumentNode.SelectSingleNode(stockpath).GetAttributeValue("src", "");
+                                string sdimg2 = hdoc.DocumentNode.SelectSingleNode(stockpath2).GetAttributeValue("src", "");//<remark Stockdate Logic 追加　2020/02/28>
                                 //if (sdimg.Contains("stock.gif"))
                                 if (hdoc.DocumentNode.SelectSingleNode(stockpath).GetAttributeValue("alt", "").Contains("在庫限り") || sdimg.Contains("stock.gif") || alt.Contains("完売") || (sdimg.Contains("stock.gif") && (alt.Equals("○") || alt.Contains("▲"))))
                                 {
                                     entity.stockDate = "2100-02-01";
                                 }
+                                //<remark Stockdate Logic 追加　2020/02/28 Start>
+                                else if (sdimg.Contains("new.gif") && sdimg2.Contains("limited_stock.gif") && alt.Contains("×"))
+                                {
+                                    entity.stockDate = "2100-02-01";
+                                }
+                                //</remark 2020/02/28 End>
                                 else if (sdimg.Contains("new.gif") && alt.Contains("×"))
                                 {
                                     entity.stockDate = "2100-01-10";
