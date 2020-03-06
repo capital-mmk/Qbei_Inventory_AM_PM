@@ -12,7 +12,7 @@ namespace _46トライスポーツ
         /// </summary>
         [STAThread]
         static void Main(string [] args)
-        {
+        {          
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);    
             if (args.Count() == 0)
