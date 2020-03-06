@@ -216,8 +216,7 @@ namespace _46トライスポーツ
         	{
 	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
 	            webBrowser1.ScriptErrorsSuppressed = true;
-	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
-                //<remark Jancode,ordercode 編集。2020/03/06 Start>
+	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;              
                 entity.janCode = dt046.Rows[i]["JANコード"].ToString();
                 entity.orderCode = dt046.Rows[i]["発注コード"].ToString();
                 /// <remark>
