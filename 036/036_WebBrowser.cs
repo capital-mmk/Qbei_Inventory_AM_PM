@@ -553,7 +553,10 @@ namespace _36PRインターナショナル
                                         entity.qtyStatus = "empty";
                                         //</remark 2020/02/04　End>
                                     }
-                                    else if (entity.stockDate.Contains("販売終了品"))
+                                    //<remark stockDateのロジックを編集　2020/03/23　Start>
+                                    // else if (entity.stockDate.Contains("販売終了品"))
+                                    else if (entity.stockDate.Contains("販売終了"))
+                                    //</remark 2020/03/23　End>
                                     {
                                         entity.stockDate = "2100-02-01";
                                     }
