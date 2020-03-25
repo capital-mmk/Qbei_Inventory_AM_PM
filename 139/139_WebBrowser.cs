@@ -361,12 +361,16 @@ namespace _139
                                         entity.qtyStatus = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[2]").InnerText).SingleOrDefault();
                                         if (!string.IsNullOrEmpty(entity.qtyStatus))
                                         {
-                                            if (int.Parse(entity.qtyStatus) > 10)
+                                            //<remark Change of Quantity State 2020/03/25 Start>
+                                            //if (int.Parse(entity.qtyStatus) > 10)
+                                            if (int.Parse(entity.qtyStatus) >= 10)
                                                 entity.qtyStatus = "good";
-                                            else if (int.Parse(entity.qtyStatus) > 0 && int.Parse(entity.qtyStatus) <= 10)
+                                            //else if (int.Parse(entity.qtyStatus) > 0 && int.Parse(entity.qtyStatus) <= 10)
+                                            else if (int.Parse(entity.qtyStatus) >= 5 && int.Parse(entity.qtyStatus) < 10)
                                                 entity.qtyStatus = "small";
                                             else
                                                 entity.qtyStatus = "empty";
+                                            //</remark  2020/03/25 End>
                                         }
                                         //entity.stockDate = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[4]").InnerText).SingleOrDefault();
                                         entity.stockDate = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[4]").InnerHtml).SingleOrDefault();
