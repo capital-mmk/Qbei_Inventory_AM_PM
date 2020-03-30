@@ -425,7 +425,7 @@ namespace _143
                                 //<remark Stockdate Logic 追加　2020/02/28 Start>
                                 //<remark Stockdate Logic 追加　2020/03/26 Start>
                                 //else if (sdimg.Contains("new.gif") && sdimg2.Contains("limited_stock.gif") && alt.Contains("×"))
-                                else if ((sdimg.Contains("new.gif") && sdimg2.Contains("limited_stock.gif") && alt.Contains("×")) || (sdimg2.Contains("limited_stock.gif") && alt.Contains("×")))
+                                else if ((sdimg.Contains("new.gif") && sdimg2.Contains("limited_stock.gif") && alt.Contains("×")) || sdimg2.Contains("limited_stock.gif") && alt.Contains("×"))
                                 //</remark 2020/03/26 End>
                                 {
                                     entity.stockDate = "2100-02-01";
