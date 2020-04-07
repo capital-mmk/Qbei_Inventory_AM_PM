@@ -366,10 +366,19 @@ namespace _24東_アズマ_
                             entity.qtyStatus = "good";
                             dateexists = qtyStatus.Replace("○", string.Empty).Replace("◎", string.Empty);
                         }
-                        else if (qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット") || qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中"))
+                        //<remark quantity & stockdateの　編集ロジック　2020/04/07 Start>
+                        //else if (qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット") || qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中"))
+                        else if (qtyStatus.Contains("台|個|ロット") || qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中"))
                         {
                             entity.qtyStatus = "empty";
+                            //dateexists = qtyStatus.Replace("△", string.Empty).Replace("台|個|ロット", string.Empty);
+                            //dateexists = qtyStatus.Replace("×", string.Empty).Replace("入荷予定", string.Empty).Replace("予約受付中", string.Empty);
                         }
+                        else if (qtyStatus.Contains("△"))
+                        {
+                            entity.qtyStatus = "good";
+                        }
+                        //</remark 2020/04/07 End>
                         else
                         {
                             entity.qtyStatus = "unknown status";
@@ -402,16 +411,16 @@ namespace _24東_アズマ_
                             entity.stockDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.DaysInMonth(DateTime.Now.Year, DateTime.Now.Month)).ToString("yyyy-MM-dd");
                         }
 
-                        if ((dt024.Rows[i]["在庫情報"].ToString().Contains("empty") || dt024.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt024.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
-                        {
-                            if ((entity.qtyStatus.Contains("empty") && (entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry"))
-                            {
-                                entity.qtyStatus = dt024.Rows[i]["在庫情報"].ToString();
-                                entity.stockDate = dt024.Rows[i]["入荷予定"].ToString();
-                                entity.price = dt024.Rows[i]["下代"].ToString();
-                            }
-                            fun.Qbei_Inserts(entity);
-                        }
+                        //if ((dt024.Rows[i]["在庫情報"].ToString().Contains("empty") || dt024.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt024.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
+                        //{
+                        //    if ((entity.qtyStatus.Contains("empty") && (entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry"))
+                        //    {
+                        //        entity.qtyStatus = dt024.Rows[i]["在庫情報"].ToString();
+                        //        entity.stockDate = dt024.Rows[i]["入荷予定"].ToString();
+                        //        entity.price = dt024.Rows[i]["下代"].ToString();
+                        //    }
+                        //    fun.Qbei_Inserts(entity);
+                        //}
                         else if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                         {
                             fun.RerunOrder(entity);
