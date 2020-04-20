@@ -552,7 +552,7 @@ namespace _38フタバ
                             entity.stockDate = year + "-" + sMonth + "-" + Day;
                         }
 
-                        else if (entity.stockDate.Contains("/") && entity.stockDate.Contains("旬"))
+                        else if (entity.stockDate.Contains("/") && (entity.stockDate.Contains("旬") || entity.stockDate.Contains("予定")))
                         {
                             int Year;
                             if (entity.stockDate.Contains("年"))
@@ -573,6 +573,7 @@ namespace _38フタバ
                                 { Year = Year + 1; }
                                 Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
                                 entity.stockDate = Year + "-" + Month + "-" + Day;
+                                //<remak　追加ロジック 2020/04/20 Start>
                                 if (m[1].Contains("初旬") || m[1].Contains("上旬") || m[1].Contains("上"))
                                 {
                                     entity.stockDate = Year + "-" + Month + "-" + "10";
@@ -581,10 +582,11 @@ namespace _38フタバ
                                 {
                                     entity.stockDate = Year + "-" + Month + "-" + "20";
                                 }
-                                else if (m[1].Contains("下旬") || entity.stockDate.Contains("末頃") || entity.stockDate.Contains("末") || m[1].Contains("下"))
+                                else if (m[1].Contains("下旬") || m[1].Contains("末") || m[1].Contains("下"))
                                 {
                                     entity.stockDate = Year + "-" + Month + "-" + Day;
                                 }
+                                //</remak 2020/04/20 End>
                             }
                             else
                             {
@@ -777,15 +779,43 @@ namespace _38フタバ
                                     //{
                                     //    month2 = Convert.ToInt32(entity.stockDate.Substring(bIndex + 1, mIndex - 3));
                                     //}
+
+                                    //<remak　追加ロジック と　変更ロジック 2020/04/20 Start>
                                     var D = entity.stockDate.Split('~').ToArray();
-                                    D = D[1].ToString().Split('月').ToArray();
-                                    month2 = Convert.ToInt32(D[0]);
-                                    if (month2 < pcmonth)
+                                    if (D[1].Contains("月"))
                                     {
-                                        year = Convert.ToString(Convert.ToInt32(year) + 1);
+                                        var M = D[1].ToString().Split('月').ToArray();
+                                        month2 = Convert.ToInt32(M[0]);
+                                        if (month2 < pcmonth)
+                                        {
+                                            year = Convert.ToString(Convert.ToInt32(year) + 1);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        var M = D[0].ToString().Split('月').ToArray();
+                                        month2 = Convert.ToInt32(M[0]);
+                                        if (month2 < pcmonth)
+                                        {
+                                            year = Convert.ToString(Convert.ToInt32(year) + 1);
+                                        }
                                     }
                                     Day = DateTime.DaysInMonth(DateTime.Now.Year, month2).ToString();
                                     entity.stockDate = year + "-" + month2 + "-" + Day;
+
+                                    if (D[1].Contains("初旬") || D[1].Contains("上旬") || D[1].Contains("上"))
+                                    {
+                                        entity.stockDate = year + "-" + month2 + "-" + "10";
+                                    }
+                                    else if (D[1].Contains("中旬") || D[1].Contains("中"))
+                                    {
+                                        entity.stockDate = year + "-" + month2 + "-" + "20";
+                                    }
+                                    else if (D[1].Contains("下旬") || D[1].Contains("末頃") || D[1].Contains("末") || D[1].Contains("下"))
+                                    {
+                                        entity.stockDate = year + "-" + month2 + "-" + Day;
+                                    }
+                                    //</remak 2020/04/20 End>
                                 }
                             }
                         }
