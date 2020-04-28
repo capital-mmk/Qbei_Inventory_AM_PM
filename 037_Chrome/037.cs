@@ -185,7 +185,7 @@ namespace _037_Chrome
                 if (string.IsNullOrEmpty(strParam))
                 {
                     dt037 = fun.GetDatatable("037");
-                    dt037 = fun.GetOrderData(dt037, "https://ec.tsss.co.jp/aec/user/csv_export_download_info?schedule_id=csv_export_49c35718d482aecec14e92168a955b66", "037", "");
+                   // dt037 = fun.GetOrderData(dt037, "https://ec.tsss.co.jp/aec/user/csv_export_download_info?schedule_id=csv_export_49c35718d482aecec14e92168a955b66", "037", "");//<remark Close Logic 2020/04/28 />
                 }
                 else {
                     dt037 = fun.GetRerunData("037");
