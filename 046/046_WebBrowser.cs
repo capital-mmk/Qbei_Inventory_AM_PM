@@ -379,6 +379,7 @@ namespace _46トライスポーツ
                 string alt;
                 HtmlNodeCollection nc;
                 nc = hdoc.DocumentNode.SelectNodes(qty);
+
                 if (nc == null)
                 {
                     qty = "div[1]/div[3]/div[2]/div[3]/div/div/table/tbody/tr[2]/td[3]/img";
