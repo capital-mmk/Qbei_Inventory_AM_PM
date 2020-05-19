@@ -64,13 +64,13 @@ namespace _34シマノ
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 34;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(34);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 34;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(34);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -80,26 +80,26 @@ namespace _34シマノ
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(34);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(34);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	        }
+                }
+            }
             catch (Exception ex)
             {
                 fun.WriteLog(ex, "034-");
@@ -224,33 +224,33 @@ namespace _34シマノ
         /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-        	string orderCode = string.Empty;
+            string orderCode = string.Empty;
             try
             {
-	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+                webBrowser1.DocumentCompleted -= webBrowser1_Login;
+                webBrowser1.ScriptErrorsSuppressed = true;
+                string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
 
                 /// <remark>
                 /// To Check of Condition at WebPage.
                 /// </remark>
                 if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください。"))
-	            {
-	                fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Login Failed", dt034.Rows[0]["JANコード"].ToString(), dt034.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
-	                fun.WriteLog("Login Failed", "034-");
+                {
+                    fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Login Failed", dt034.Rows[0]["JANコード"].ToString(), dt034.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
+                    fun.WriteLog("Login Failed", "034-");
 
                     Application.Exit();
                     Environment.Exit(0);
-	            }
-	            else
-	            {
-	                fun.WriteLog("Login success             ------", "034-");
-	                orderCode = dt034.Rows[i]["発注コード"].ToString();
+                }
+                else
+                {
+                    fun.WriteLog("Login success             ------", "034-");
+                    orderCode = dt034.Rows[i]["発注コード"].ToString();
                     webBrowser1.ScriptErrorsSuppressed = true;
                     webBrowser1.Navigate(fun.url + "/front/g/g" + orderCode);
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
-	            }
-	        }
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
+                }
+            }
             catch (Exception ex)
             {
                 string janCode = dt034.Rows[0]["JANコード"].ToString();
@@ -268,7 +268,7 @@ namespace _34シマノ
         /// </summary>
         private void webBrowser1_WaitForSearchPage(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-            
+
             string orderCode = dt034.Rows[i]["発注コード"].ToString();
             webBrowser1.ScriptErrorsSuppressed = true;
             webBrowser1.Navigate(fun.url + "/front/g/g" + orderCode);
@@ -316,7 +316,7 @@ namespace _34シマノ
                     }
                     entity.price = dt034.Rows[i]["下代"].ToString();
                     fun.Qbei_Inserts(entity);
-                    
+
                     //2018/01/17 End
                 }
                 else
@@ -330,8 +330,8 @@ namespace _34シマノ
                         if (webBrowser1.Document.GetElementById("spec_stock_msg") == null && (hdoc.DocumentNode.SelectSingleNode("div[2]/div/div[2]/div/div[1]/div[2]/div/div[2]/div[4]/div[1]/div[3]") == null))
                         {
                             fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
-                            fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "034-");                           
-                            
+                            fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "034-");
+
                             Application.Exit();
                             Environment.Exit(0);
                         }
@@ -345,8 +345,11 @@ namespace _34シマノ
                             // 在庫状態は、在庫限りの表示がある時=small、それ以外は　〇を含む時＝good、△を含む時＝small、✖を含む時＝empty          
                             //entity.qtyStatus = only.Contains("在庫限り") ? "small" : alt.Contains("○") ? "good" : alt.Contains("△") ? "small" : alt.Contains("×") ? "empty" : "NO STATUS CODE";
                             //<remark qtyStatus(編集) 2020/1/7 Start>
-                            entity.qtyStatus = alt.Contains("×") ? "empty" : only.Contains("在庫限り") ? "small" : alt.Contains("○") ? "good" : alt.Contains("△") ? "small" : "NO STATUS CODE";
-                            //<remark 2020/1/7 End>
+                            //entity.qtyStatus = alt.Contains("×") ? "empty" :  only.Contains("在庫限り") ? "small" : alt.Contains("○") ? "good" : alt.Contains("△") ? "small" : "NO STATUS CODE";
+                            //</remark 2020/1/7 End>
+                            //<remark qtyStatus(編集) 2020/5/19 Start>
+                            entity.qtyStatus = alt.Contains("×") ? "empty" : only.Contains("在庫限り") ? "small" : alt.Contains("○") ? "good" : alt.Contains("△") ? "empty" : "NO STATUS CODE";
+                            //</remark 2020/5/19 End>
                             // 価格は太文字の販売価格(税抜き)
                             entity.price = hdoc.DocumentNode.SelectSingleNode("div[2]/div/div[2]/div/div[1]/div[2]/div/div[2]/div[3]/p[2]/strong").InnerText;
                             entity.price = entity.price.Replace("¥", string.Empty).Replace(",", string.Empty);
@@ -357,15 +360,25 @@ namespace _34シマノ
                             if (string.IsNullOrWhiteSpace(date))
                             {
                                 // 在庫限りの表示がある時は「2100-02-01：完売」
-                                if (only.Contains("在庫限り"))
-                                {
-                                    entity.stockDate = "2100-02-01";
-                                }
+                                //if (only.Contains("在庫限り"))
+                                //{
+                                //    entity.stockDate = "2100-02-01";
+                                //}
                                 // 在庫限りの表示がない時は全て「2100-01-01：未定」
-                                else
+                                //else
+                                //{
+                                //    entity.stockDate = "2100-01-01";
+                                //}
+                                //<remark stockdate(編集) 2020/5/19 Start>
+                                if (alt.Contains("○"))
                                 {
                                     entity.stockDate = "2100-01-01";
                                 }
+                                else
+                                {
+                                    entity.stockDate = "2100-02-01";
+                                }
+                                //</remark 2020/5/19 End>
                             }
                             // 入荷予定日がNULLでない時
                             else
@@ -411,12 +424,12 @@ namespace _34シマノ
                                 fun.RerunOrder(entity);
                             }
                             else
-                            fun.Qbei_Inserts(entity);
+                                fun.Qbei_Inserts(entity);
                         }
                     }
                     catch (Exception ex)
                     {
-                        fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");                        
+                        fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
                         fun.WriteLog(ex, "034-", entity.janCode, entity.orderCode);
                     }
                 }
@@ -452,7 +465,7 @@ namespace _34シマノ
         {
             string janCode = dt034.Rows[i]["JANコード"].ToString();
             string orderCode = dt034.Rows[i]["発注コード"].ToString();
-            fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Access Denied!", janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");            
+            fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Access Denied!", janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
             fun.WriteLog(StatusCode.ToString() + " " + janCode + " " + orderCode, "034-");
 
             Application.Exit();
