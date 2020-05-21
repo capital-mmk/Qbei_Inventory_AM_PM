@@ -566,6 +566,12 @@ namespace _36PRインターナショナル
                                     {
                                         entity.stockDate = "2100-01-01";
                                     }
+                                    //<remark stockDateのロジックを追加　2020/05/21　Start>
+                                    else if (entity.stockDate.Contains("在庫あり") && entity.qtyStatus.Contains("empty"))
+                                    {
+                                        entity.stockDate = "2100-02-01";
+                                    }
+                                    //</remark 2020/05/21 End>
                                     //2018-04-20 Start
                                     if (strStockDate.Equals("2月"))
                                     {
