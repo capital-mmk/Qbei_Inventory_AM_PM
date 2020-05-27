@@ -382,17 +382,20 @@ namespace _914
                             entity.stockDate = entity.qtyStatus.Contains("○") || entity.qtyStatus.Contains("△") ? "2100-01-01" : entity.qtyStatus.Contains("×") ? "2100-02-01" : "unknown date";
                             entity.qtyStatus = entity.qtyStatus.Contains("○") ? "good" : entity.qtyStatus.Contains("△") ? "small" : entity.qtyStatus.Contains("×") ? "empty" : "empty";
 
-                            if (dr["入荷予定"].ToString().Contains("2100-01-10"))
-                            {
-                                if ((entity.qtyStatus.Equals("empty") && (entity.stockDate.Equals("2100-01-01") || entity.stockDate.Equals("2100-02-01"))) || entity.qtyStatus.Equals("inquiry"))
-                                {
-                                    entity.qtyStatus = dr["在庫情報"].ToString();
-                                    entity.price = dr["下代"].ToString();
-                                    entity.stockDate = dr["入荷予定"].ToString();
-                                }
-                                objCom.Qbei_Inserts(entity);
-                            }
-                            else if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.stockDate.Contains("inquiry")))
+                            //< remark Close Logic 2020 / 05 / 25 Start >
+                            //if (dr["入荷予定"].ToString().Contains("2100-01-10"))
+                            //{
+                            //    if ((entity.qtyStatus.Equals("empty") && (entity.stockDate.Equals("2100-01-01") || entity.stockDate.Equals("2100-02-01"))) || entity.qtyStatus.Equals("inquiry"))
+                            //    {
+                            //        entity.qtyStatus = dr["在庫情報"].ToString();
+                            //        entity.price = dr["下代"].ToString();
+                            //        entity.stockDate = dr["入荷予定"].ToString();
+                            //    }
+                            //    objCom.Qbei_Inserts(entity);
+                            //}
+                            //</ reamark 2020 / 05 / 25 End >
+
+                            if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.stockDate.Contains("inquiry")))
                             {
                                 objCom.RerunOrder(entity);
                             }

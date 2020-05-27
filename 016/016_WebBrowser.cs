@@ -570,18 +570,22 @@ namespace _016ライトウェイ
                                             entity.price = pstr[pstr.Length - 1];
                                         }
                                     }
-                                    if ((dt016.Rows[counts]["在庫情報"].ToString().Contains("empty") || dt016.Rows[counts]["在庫情報"].ToString().Contains("inquiry")) && dt016.Rows[counts]["入荷予定"].ToString().Contains("2100-01-10"))
-                                    {
-                                        if ((entity.qtyStatus.Equals("empty") && (entity.stockDate.Equals("2100-01-01") || entity.stockDate.Equals("2100-02-01"))) || entity.qtyStatus.Equals("inquiry"))
-                                        // if ((entity.qtyStatus.Equals("empty") && entity.stockDate.Equals("2100-01-01")) || (entity.qtyStatus.Equals("empty") && entity.stockDate.Equals("2100-02-01")) || (entity.qtyStatus.Equals("empty") && entity.stockDate.Equals("")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Equals("2100-01-01")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Equals("2100-02-01")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Contains("2018")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Equals("")))
-                                        {
-                                            entity.qtyStatus = dt016.Rows[counts]["在庫情報"].ToString();
-                                            entity.price = dt016.Rows[counts]["下代"].ToString();
-                                            entity.stockDate = dt016.Rows[counts]["入荷予定"].ToString();
-                                        }
-                                        fun.Qbei_Inserts(entity);
-                                    }
-                                    else if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+
+                                    //< remark Close Logic 2020 / 05 / 25 Start >
+                                    //if ((dt016.Rows[counts]["在庫情報"].ToString().Contains("empty") || dt016.Rows[counts]["在庫情報"].ToString().Contains("inquiry")) && dt016.Rows[counts]["入荷予定"].ToString().Contains("2100-01-10"))
+                                    //{
+                                    //    if ((entity.qtyStatus.Equals("empty") && (entity.stockDate.Equals("2100-01-01") || entity.stockDate.Equals("2100-02-01"))) || entity.qtyStatus.Equals("inquiry"))
+                                    //    // if ((entity.qtyStatus.Equals("empty") && entity.stockDate.Equals("2100-01-01")) || (entity.qtyStatus.Equals("empty") && entity.stockDate.Equals("2100-02-01")) || (entity.qtyStatus.Equals("empty") && entity.stockDate.Equals("")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Equals("2100-01-01")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Equals("2100-02-01")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Contains("2018")) || (entity.qtyStatus.Equals("inquiry") && entity.stockDate.Equals("")))
+                                    //    {
+                                    //        entity.qtyStatus = dt016.Rows[counts]["在庫情報"].ToString();
+                                    //        entity.price = dt016.Rows[counts]["下代"].ToString();
+                                    //        entity.stockDate = dt016.Rows[counts]["入荷予定"].ToString();
+                                    //    }
+                                    //    fun.Qbei_Inserts(entity);
+                                    //}
+                                    //</ reamark 2020 / 05 / 25 End >
+
+                                    if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                                     {
                                         fun.RerunOrder(entity);
                                     }

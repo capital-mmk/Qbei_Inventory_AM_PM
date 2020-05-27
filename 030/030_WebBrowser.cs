@@ -249,7 +249,7 @@ namespace _030
             webBrowser1.ScriptErrorsSuppressed = true;
             fun.WriteLog("Login success             ------", "030-");
             string ordercode = dt030.Rows[i]["発注コード"].ToString();
-            // string ordercode = "1010001201";
+            //string ordercode = "1144400006";
             webBrowser1.Navigate("https://joto-order.jp/jotwebb2b/itemList/searchItemList?searchKeiWord=" + ordercode);
             if (webBrowser1.Url.ToString().Contains("/itemList/searchItemList"))
             {
@@ -275,7 +275,7 @@ namespace _030
             entity.makerDate = fun.getCurrentDate();
             entity.reflectDate = dt030.Rows[i]["最終反映日"].ToString();
             entity.orderCode = dt030.Rows[i]["発注コード"].ToString();
-            //entity.orderCode = "1010001201";
+            //entity.orderCode = "1144400006";
             entity.purchaseURL = "https://joto-order.jp/jotwebb2b/itemList/searchItemList?searchKeiWord=" + entity.orderCode;
 
             if (!string.IsNullOrWhiteSpace(entity.orderCode))
@@ -327,18 +327,22 @@ namespace _030
                         //<remark 06/12/2019変更>
                         entity.stockDate = alt.Equals("○")  ? "2100-01-01" : alt.Equals("△") || alt.Equals("×") || alt.Equals("完売")   ? "2100-02-01" : "unknown date";
                         //</remark>
+
+                        //< remark Close Logic 2020 / 05 / 25 Start >
                         //2018/01/17 Start
-                        if ((dt030.Rows[i]["在庫情報"].ToString().Contains("empty") || dt030.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt030.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
-                        {
-                            if ((entity.qtyStatus.Contains("empty") && (entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry"))
-                            {
-                                entity.qtyStatus = dt030.Rows[i]["在庫情報"].ToString();
-                                entity.stockDate = dt030.Rows[i]["入荷予定"].ToString();
-                                entity.price = dt030.Rows[i]["下代"].ToString();
-                            }
-                        }
+                        //if ((dt030.Rows[i]["在庫情報"].ToString().Contains("empty") || dt030.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt030.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
+                        //{
+                        //    if ((entity.qtyStatus.Contains("empty") && (entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry"))
+                        //    {
+                        //        entity.qtyStatus = dt030.Rows[i]["在庫情報"].ToString();
+                        //        entity.stockDate = dt030.Rows[i]["入荷予定"].ToString();
+                        //        entity.price = dt030.Rows[i]["下代"].ToString();
+                        //    }
+                        //}
                         //2018/01/17 End
-                        else if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                        //</ reamark 2020 / 05 / 25 End >
+
+                        if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                         {
                             fun.RerunOrder(entity);
                         }

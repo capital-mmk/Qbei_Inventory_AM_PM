@@ -407,19 +407,23 @@ namespace _34シマノ
                             {
                                 entity.stockDate = "2100-02-01";
                             }
-                            //2018/01/17 Start
-                            if ((dt034.Rows[i]["在庫情報"].ToString().Contains("empty") || dt034.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt034.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
-                            {
-                                if ((entity.qtyStatus.Contains("empty") && (entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry"))
-                                {
-                                    entity.qtyStatus = dt034.Rows[i]["在庫情報"].ToString();
-                                    entity.stockDate = dt034.Rows[i]["入荷予定"].ToString();
-                                    entity.price = dt034.Rows[i]["下代"].ToString();
-                                }
-                                fun.Qbei_Inserts(entity);
-                            }
-                            //2018/01/17 End
-                            else if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+
+                            //< remark Close Logic 2020 / 05 / 25 Start >
+                            ////2018/01/17 Start
+                            //if ((dt034.Rows[i]["在庫情報"].ToString().Contains("empty") || dt034.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt034.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
+                            //{
+                            //    if ((entity.qtyStatus.Contains("empty") && (entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry"))
+                            //    {
+                            //        entity.qtyStatus = dt034.Rows[i]["在庫情報"].ToString();
+                            //        entity.stockDate = dt034.Rows[i]["入荷予定"].ToString();
+                            //        entity.price = dt034.Rows[i]["下代"].ToString();
+                            //    }
+                            //    fun.Qbei_Inserts(entity);
+                            //}
+                            ////2018/01/17 End
+                            //</ reamark 2020 / 05 / 25 End >
+
+                            if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                             {
                                 fun.RerunOrder(entity);
                             }

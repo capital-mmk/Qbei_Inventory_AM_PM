@@ -332,28 +332,33 @@ namespace _12カワシマ
                             }
                         }
                     }
+
+                    //< remark Close Logic 2020 / 05 / 25 Start >
                     //2017/12/22 Start
-                    if ((dt012.Rows[i]["在庫情報"].ToString().Contains("empty") || dt012.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt012.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
-                    {
-                        if ((entity.qtyStatus.Equals("empty") && (entity.stockDate.Equals("2100-01-01") || entity.stockDate.Equals("2100-02-01"))) || entity.qtyStatus.Equals("inquiry"))
-                        {
-                            entity.qtyStatus = dt012.Rows[i]["在庫情報"].ToString();
-                            entity.price = dt012.Rows[i]["下代"].ToString();
-                            entity.stockDate = dt012.Rows[i]["入荷予定"].ToString();
-                        }
-                        fun.Qbei_Inserts(entity);
-                    }
-                    else
-                        //2017/12/22 End
-                        fun.Qbei_Inserts(entity);
+                    //if ((dt012.Rows[i]["在庫情報"].ToString().Contains("empty") || dt012.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt012.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
+                    //{
+                    //    if ((entity.qtyStatus.Equals("empty") && (entity.stockDate.Equals("2100-01-01") || entity.stockDate.Equals("2100-02-01"))) || entity.qtyStatus.Equals("inquiry"))
+                    //    {
+                    //        entity.qtyStatus = dt012.Rows[i]["在庫情報"].ToString();
+                    //        entity.price = dt012.Rows[i]["下代"].ToString();
+                    //        entity.stockDate = dt012.Rows[i]["入荷予定"].ToString();
+                    //    }
+                    //    fun.Qbei_Inserts(entity);
+                    //}
+                    //else
+                    //    //2017/12/22 End
+                    //    fun.Qbei_Inserts(entity);
                 }
-                else if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                //</ reamark 2020 / 05 / 25 End >
+
+                if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                 {
                     fun.RerunOrder(entity);
                 }
                 else
                 {
-                    fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
+                    fun.Qbei_Inserts(entity);
+                    //fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
                 }
             }
             catch (Exception ex)
