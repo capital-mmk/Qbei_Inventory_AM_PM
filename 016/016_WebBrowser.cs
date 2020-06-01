@@ -596,12 +596,14 @@ namespace _016ライトウェイ
                                 {
                                     if (dt016.Rows[counts]["入荷予定"].ToString().Contains("2100-01-10") && dt016.Rows[counts]["在庫情報"].ToString().Contains("empty"))
                                     {
-                                        entity.qtyStatus = "empty";
-                                        entity.stockDate = "2100-01-10";
-                                        entity.price = dt016.Rows[counts]["下代"].ToString();
-                                    }
-                                    else
-                                    {
+                                    //<remark close logic 2020/06/01 start>
+                                    //    entity.qtyStatus = "empty";
+                                    //    entity.stockDate = "2100-01-10";
+                                    //    entity.price = dt016.Rows[counts]["下代"].ToString();
+                                    //}
+                                    //else
+                                    //{
+                                    //</remark 2020/06/01 end>
                                         entity.qtyStatus = "empty";
                                         entity.stockDate = "2100-02-01";
                                         entity.price = dt016.Rows[counts]["下代"].ToString();
