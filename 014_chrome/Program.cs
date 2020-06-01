@@ -179,7 +179,7 @@ namespace _014_chrome
                     //chrome.Navigate().GoToUrl("https://edi.iwaishokai.co.jp/weborder/i2_0003/i2_0003.php?b_DOWNLOAD=1&w_KEYWORD=0");
                     //2019-08-09 Start
                     //chrome.Navigate().GoToUrl("https://iwaishokai.net/search");
-                    Thread.Sleep(2000);
+                    Thread.Sleep(20000);//<remark Add Plus Wait time 2020/06/01 />
                     chrome.FindElement(By.XPath("//*[@id='listForm']/div[5]/div/label/input")).Click();
                     chrome.FindElement(By.XPath("//*[@id='listForm']/div[7]/div[2]/button[1]")).Click();
                     //2019-08-09 End
