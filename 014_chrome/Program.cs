@@ -171,7 +171,23 @@ namespace _014_chrome
 
                     //Thread.Sleep(2000);
                     //url = chrome.Url.ToString();
-                    fun.WriteLog("Login success             ------", "014-");
+                    //fun.WriteLog("Login success             ------", "014-");
+
+                    //<remark Add Logic for check of Login 2020/06/02 start>
+                    string body = chrome.FindElement(By.TagName("body")).Text;
+                    if (body.Contains("ユーザが存在しないか、パスワードが間違っています。"))
+                    {
+                        fun.Qbei_ErrorInsert(14, fun.GetSiteName("014"), "Login Failed", "0", "0", 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "014");
+                        fun.WriteLog("Login Failed", "014-");
+
+                        chrome.Quit();
+                        Environment.Exit(0);
+                    }
+                    else
+                    {
+                        fun.WriteLog("Login success             ------", "014-");
+                    }
+                    //</remark 2020/06/02 End>
 
                     ///<remark>
                     ///Download to CSV file.
