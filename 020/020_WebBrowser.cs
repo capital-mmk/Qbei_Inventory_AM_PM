@@ -339,6 +339,7 @@ namespace _20ダイアテック_高難易度_
                         entity.qtyStatus = "empty";
                         entity.stockDate = "2100-02-01";
                         entity.price = dt020.Rows[i]["下代"].ToString();
+                        fun.Qbei_Inserts(entity);//<remark Add Logic for Insert Qbei Table />
                     }
                     else
                     {
