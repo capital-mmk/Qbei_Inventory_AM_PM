@@ -334,7 +334,8 @@ namespace _24東_アズマ_
 
                     string qtyStatus = string.Empty;
                     string[] strarr = body.Split('|');
-                    if (strarr[1] == "[0]")
+                    //if (strarr[1] == "[0]")//<remark Close Logic  2020/06/18 />
+                    if (strarr[4] == "[=]")//<remark Edit Logic 2020/06/19 />
                     {
                         entity.qtyStatus = "empty";
                         entity.price = dt024.Rows[i]["下代"].ToString();
