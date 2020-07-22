@@ -68,13 +68,13 @@ namespace _018日直_ニチナオ_
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 18;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(18);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 18;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(18);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -84,32 +84,32 @@ namespace _018日直_ニチナオ_
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
 	            if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(18);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	                qe.site = 18;
-	                qe.flag = 2;
-	                qe.starttime = string.Empty;
-	                qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	                fun.ChangeFlag(qe);
-	                Application.Exit();
-	                Environment.Exit(0);
-	            }
-	        }
-	        catch (Exception ex)
+                {
+                    fun.deleteData(18);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    qe.site = 18;
+                    qe.flag = 2;
+                    qe.starttime = string.Empty;
+                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    fun.ChangeFlag(qe);
+                    Application.Exit();
+                    Environment.Exit(0);
+                }
+            }
+            catch (Exception ex)
             {
                 fun.WriteLog(ex, "018-");
                 Application.Exit();
@@ -217,30 +217,30 @@ namespace _018日直_ニチナオ_
         {
             try
             {
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
-	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+                webBrowser1.ScriptErrorsSuppressed = true;
+                webBrowser1.DocumentCompleted -= webBrowser1_Login;
+                string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
 
                 /// <remark>
                 /// To Check of Condition at WebPage.
                 /// </remark>
                 if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください。"))
-	            {
-	                fun.Qbei_ErrorInsert(18, fun.GetSiteName("018"), "Login Failed", dt018.Rows[0]["JANコード"].ToString(), dt018.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "018");
-	                fun.WriteLog("Login Failed", "018-");
-	                
+                {
+                    fun.Qbei_ErrorInsert(18, fun.GetSiteName("018"), "Login Failed", dt018.Rows[0]["JANコード"].ToString(), dt018.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "018");
+                    fun.WriteLog("Login Failed", "018-");
+
                     Application.Exit();
                     Environment.Exit(0);
-	            }
-	            else
-	            {
-	                fun.WriteLog("Login success             ------", "018-");
-	                string ordercode = dt018.Rows[i]["発注コード"].ToString();
-	                webBrowser1.Navigate(fun.url + "/shop/g/g" + ordercode);
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
-	            }
-	        }
-			catch (Exception ex)
+                }
+                else
+                {
+                    fun.WriteLog("Login success             ------", "018-");
+                    string ordercode = dt018.Rows[i]["発注コード"].ToString();
+                    webBrowser1.Navigate(fun.url + "/shop/g/g" + ordercode);
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
+                }
+            }
+            catch (Exception ex)
             {
                 string janCode = dt018.Rows[0]["JANコード"].ToString();
                 string orderCode = dt018.Rows[0]["発注コード"].ToString();
@@ -316,7 +316,8 @@ namespace _018日直_ニチナオ_
                         entity.price = hdoc.DocumentNode.SelectSingleNode("div/div[2]/div/div[3]/div/table/tbody/tr/td[2]/table[1]/tbody/tr[5]/td/span").InnerText.Replace("円", string.Empty).Replace(",", string.Empty);
 
                         string qtypath = hdoc.DocumentNode.SelectSingleNode("div/div[2]/div/div[3]/div/table/tbody/tr/td[2]/table[1]/tbody/tr[7]/td").InnerText;
-                        entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") || fun.IsNumber(qtypath) ? "small" : qtypath.Equals("×") || qtypath.Equals("予約") ? "empty" : "No status code";
+                        //entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") || fun.IsNumber(qtypath) ? "small" : qtypath.Equals("×") || qtypath.Equals("予約") ? "empty" : "No status code";//<remark Edit Logic of quantity 2020/07/21 />
+                        entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") || fun.IsNumber(qtypath) || qtypath.Equals("×") || qtypath.Equals("予約") ? "empty" : "No status code";
                         //if (qtypath.Contains("予約"))
                         //{
                         HtmlNode node = hdoc.DocumentNode.SelectSingleNode("div/div[2]/div/div[3]/div/table/tbody/tr/td[2]/table[1]/tbody/tr[8]/td");
@@ -352,13 +353,18 @@ namespace _018日直_ニチナオ_
                             else
                                 entity.stockDate = "2100-01-01";
                         }
-                        else
-                            entity.stockDate = "2100-01-01";
+                        //else
+                        //    entity.stockDate = "2100-01-01";
                         //}
                         //else
                         //{
+                        //<remark Edit Logic of stockdate 2020/07/21  Start>
                         if (string.IsNullOrEmpty(entity.stockDate))
-                            entity.stockDate = qtypath.Equals("×") ? "2100-02-01" : "2100-01-01";
+                        {
+                            //entity.stockDate = qtypath.Equals("×") ? "2100-02-01" : "2100-01-01";
+                            entity.stockDate = qtypath.Equals("△") || fun.IsNumber(qtypath) || qtypath.Equals("×") ? "2100-02-01" : "2100-01-01";
+                        }
+                        //</remark 2020/07/21  End>   
                         //}
                     }
                     else
