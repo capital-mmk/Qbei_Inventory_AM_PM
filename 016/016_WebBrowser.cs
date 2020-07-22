@@ -37,7 +37,7 @@ namespace _016ライトウェイ
         /// <summary>
         /// System(Start).
         /// </summary>
-      /// <remark>
+        /// <remark>
         /// flag Change.
         /// </remark>
         public frm016()
@@ -69,11 +69,11 @@ namespace _016ライトウェイ
         {
             try
             {
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 16;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(16);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 16;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(16);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -83,32 +83,32 @@ namespace _016ライトウェイ
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(16);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	                qe.site = 16;
-	                qe.flag = 2;
-	                qe.starttime = string.Empty;
-	                qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	                fun.ChangeFlag(qe);
-	                
-	                Application.Exit();
-	                Environment.Exit(0);
-	            }
-	        }
+                {
+                    fun.deleteData(16);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    qe.site = 16;
+                    qe.flag = 2;
+                    qe.starttime = string.Empty;
+                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    fun.ChangeFlag(qe);
+
+                    Application.Exit();
+                    Environment.Exit(0);
+                }
+            }
             catch (Exception ex)
             {
                 fun.WriteLog(ex, "016-");
@@ -144,7 +144,8 @@ namespace _016ライトウェイ
                 fun.GetTotalCount("016");
                 if (dt016 != null)
                     ReadData();
-                else {
+                else
+                {
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -181,23 +182,23 @@ namespace _016ライトウェイ
         /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-        	try
+            try
             {
-	            SHDocVw.WebBrowser instance = (SHDocVw.WebBrowser)this.webBrowser1.ActiveXInstance;
-	            instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);
-	            webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Login);
-	            //webBrowser1.ScriptErrorsSuppressed = true;
-	            fun.WriteLog("Navigation to Site Url success------", "016-");
-	            qe.SiteID = 16;
-	            dt = qubl.Qbei_Setting_Select(qe);
-	            HtmlAgilityPack.HtmlDocument hdoc = new HtmlAgilityPack.HtmlDocument();
-	            string username = dt.Rows[0]["UserName"].ToString().Trim();
-	            webBrowser1.Document.GetElementById("MemberLoginId").SetAttribute("value", username);
-	            string password = dt.Rows[0]["Password"].ToString().Trim();
-	            webBrowser1.Document.GetElementById("MemberLoginPw").SetAttribute("value", password);
-				fun.GetElement("input", "PCサイトログイン", "alt", webBrowser1).InvokeMember("onclick");
-	            webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Main);
-	        }
+                SHDocVw.WebBrowser instance = (SHDocVw.WebBrowser)this.webBrowser1.ActiveXInstance;
+                instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);
+                webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Login);
+                //webBrowser1.ScriptErrorsSuppressed = true;
+                fun.WriteLog("Navigation to Site Url success------", "016-");
+                qe.SiteID = 16;
+                dt = qubl.Qbei_Setting_Select(qe);
+                HtmlAgilityPack.HtmlDocument hdoc = new HtmlAgilityPack.HtmlDocument();
+                string username = dt.Rows[0]["UserName"].ToString().Trim();
+                webBrowser1.Document.GetElementById("MemberLoginId").SetAttribute("value", username);
+                string password = dt.Rows[0]["Password"].ToString().Trim();
+                webBrowser1.Document.GetElementById("MemberLoginPw").SetAttribute("value", password);
+                fun.GetElement("input", "PCサイトログイン", "alt", webBrowser1).InvokeMember("onclick");
+                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Main);
+            }
             catch (Exception ex)
             {
                 string janCode = dt016.Rows[0]["JANコード"].ToString();
@@ -215,33 +216,33 @@ namespace _016ライトウェイ
         /// </summary>
         private void webBrowser1_Main(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-        	try
+            try
             {
                 fun.ClearMemory();
 
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Main);
-	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+                webBrowser1.ScriptErrorsSuppressed = true;
+                webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Main);
+                string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
 
                 /// <remark>
                 /// To Check of Condition at WebPage.
                 /// </remark>
 	            if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください。"))
-	            {
-	                fun.Qbei_ErrorInsert(16, fun.GetSiteName("016"), "Login Failed", dt016.Rows[i]["JANコード"].ToString(), dt016.Rows[i]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "016");
+                {
+                    fun.Qbei_ErrorInsert(16, fun.GetSiteName("016"), "Login Failed", dt016.Rows[i]["JANコード"].ToString(), dt016.Rows[i]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "016");
                     fun.WriteLog("Login Failed", "016-");
-                    
+
                     Application.Exit();
                     Environment.Exit(0);
-	            }
-	            else
-	            {
-	                fun.WriteLog("Login success             ------", "016-");
-	                webBrowser1.Navigate(fun.url + "/rpj/order/searchItemNo");
-	                webBrowser1.ScriptErrorsSuppressed = true;
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
-	            }
-	        }
+                }
+                else
+                {
+                    fun.WriteLog("Login success             ------", "016-");
+                    webBrowser1.Navigate(fun.url + "/rpj/order/searchItemNo");
+                    webBrowser1.ScriptErrorsSuppressed = true;
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
+                }
+            }
             catch (Exception ex)
             {
                 string janCode = dt016.Rows[0]["JANコード"].ToString();
@@ -273,7 +274,7 @@ namespace _016ライトウェイ
                 string janCode = dt016.Rows[i]["JANコード"].ToString();
                 string orderCode = dt016.Rows[i]["発注コード"].ToString();
                 fun.Qbei_ErrorInsert(16, fun.GetSiteName("016"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "016");
-                fun.WriteLog(ex, "016-", janCode, orderCode);                
+                fun.WriteLog(ex, "016-", janCode, orderCode);
 
                 Application.Exit();
                 Environment.Exit(0);
@@ -451,7 +452,7 @@ namespace _016ライトウェイ
                             {
                                 fun.Qbei_ErrorInsert(16, fun.GetSiteName("016"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "016");
                                 fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "016-");
-                                
+
                                 Application.Exit();
                                 Environment.Exit(0);
                             }
@@ -468,10 +469,13 @@ namespace _016ライトウェイ
 
                                     // string qty = hdoc.DocumentNode.SelectSingleNode("div/div[3]/div/div/div[2]/div/div/table/tbody/tr[" + (k + 1) + "]/td[4]").InnerText.Replace("\r\n", "");
 
-                                    string qty = hdoc.DocumentNode.SelectSingleNode("div/div[3]/div/div/div[2]/div/div/table/tbody/tr[" + (k + 1) + "]/td[4]").InnerText.Replace("\r\n", "");                                   
+                                    string qty = hdoc.DocumentNode.SelectSingleNode("div/div[3]/div/div/div[2]/div/div/table/tbody/tr[" + (k + 1) + "]/td[4]").InnerText.Replace("\r\n", "");
                                     //<remark quantity exchange 12/02/2020 Start>
                                     // entity.qtyStatus = qty.Contains("○") ? "good" : qty.Contains("△") ? "small" : qty.Contains("予約") || qty.Equals("×") || qty.Contains("入荷予定なし") ? "empty" : "empty";
-                                    entity.qtyStatus = qty.Contains("○") ? "good" : qty.Contains("△") ? "small" : qty.Contains("予約") || qty.Contains("×") || qty.Contains("入荷予定なし") ? "empty" : "empty";
+                                    //<remark Edit Logic of quantity 2020/07/21 Start>
+                                    //entity.qtyStatus = qty.Contains("○") ? "good" : qty.Contains("△") ? "small" : qty.Contains("予約") || qty.Contains("×") || qty.Contains("入荷予定なし") ? "empty" : "empty";
+                                    entity.qtyStatus = qty.Contains("○") ? "good" : qty.Contains("△") || qty.Contains("予約") || qty.Contains("×") || qty.Contains("入荷予定なし") ? "empty" : "empty";
+                                    //</remark 2020/07/21 End>
                                     // </remark 12/02/2020 End>
                                     if (qty.Contains("("))
                                     {
@@ -531,7 +535,10 @@ namespace _016ライトウェイ
                                                 entity.stockDate = "2100-01-01";
                                             }
                                             // else if (qty.Contains("入荷予定なし") || qty.Contains("×"))
-                                            else if (qty.Contains("入荷予定なし") || qty.Contains("×") || qty.Contains("入荷未定"))
+                                            //<remark Edit Logic of Stockdate 2020/07/21 Start>
+                                            //else if (qty.Contains("入荷予定なし") || qty.Contains("×") || qty.Contains("入荷未定"))
+                                            else if (qty.Contains("△") || qty.Contains("入荷予定なし") || qty.Contains("予定") || qty.Contains("×") || qty.Contains("入荷未定"))
+                                            //</remark 2020/07/21 End>
                                             {
                                                 entity.stockDate = "2100-02-01";
                                             }
@@ -554,7 +561,7 @@ namespace _016ライトウェイ
                                         entity.stockDate = DateTime.Parse(entity.stockDate).ToString("yyyy-MM-dd");
                                     }
                                     //</remark 13/1/2020 End>
-                                    
+
                                     string price = hdoc.DocumentNode.SelectSingleNode("div/div[3]/div/div/div[2]/div/div/table/tbody/tr[" + (k + 1) + "]/td[6]").InnerText;
                                     if (string.IsNullOrWhiteSpace(price))
                                         entity.price = "0";
