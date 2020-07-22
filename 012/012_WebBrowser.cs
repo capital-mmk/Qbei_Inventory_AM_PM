@@ -69,13 +69,13 @@ namespace _12カワシマ
         ///</remark>
         private void testflag()
         {
-        	try
+            try
             {
-	            qe.site = 12;
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(12);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+                qe.site = 12;
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(12);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -85,27 +85,27 @@ namespace _12カワシマ
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
 	            else if (flag == 1)
-	            {
-	                fun.deleteData(12);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(12);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	        }
-	        catch (Exception ex)
+                }
+            }
+            catch (Exception ex)
             {
                 fun.WriteLog(ex, "012-");
                 Application.Exit();
@@ -206,7 +206,7 @@ namespace _12カワシマ
             {
                 string janCode = dt012.Rows[0]["JANコード"].ToString();
                 string orderCode = dt012.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");                
+                fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
                 fun.WriteLog(ex, "012-", janCode, orderCode);
 
                 Application.Exit();
@@ -226,7 +226,7 @@ namespace _12カワシマ
                 string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
                 if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください"))
                 {
-                    fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Login Failed", dt012.Rows[0]["JANコード"].ToString(), dt012.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");                    
+                    fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Login Failed", dt012.Rows[0]["JANコード"].ToString(), dt012.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
                     fun.WriteLog("Login Failed", "012-");
 
                     Application.Exit();
@@ -277,12 +277,12 @@ namespace _12カワシマ
                 entity.reflectDate = dt012.Rows[i]["最終反映日"].ToString();
                 entity.orderCode = dt012.Rows[i]["発注コード"].ToString();
                 entity.purchaseURL = fun.url + "/shop/g/g" + entity.orderCode;
-                
+
                 if (!string.IsNullOrWhiteSpace(entity.orderCode))
                 {
                     webBrowser1.ScriptErrorsSuppressed = true;
                     string body = webBrowser1.Document.GetElementsByTagName("html")[0].InnerText;
-                    
+
                     if (body.Contains("申し訳ございません"))
                     {
                         if (dt012.Rows[i]["入荷予定"].ToString().Contains("2100-01-10") && dt012.Rows[i]["在庫情報"].ToString().Contains("empty"))
@@ -312,7 +312,7 @@ namespace _12カワシマ
                         {
                             fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
                             fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "012-");
-                            
+
                             Application.Exit();
                             Environment.Exit(0);
                         }
@@ -327,8 +327,12 @@ namespace _12カワシマ
                             }
                             else
                             {
-                                entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") ? "small" : alt.Contains("×") || alt.Contains("終了") || alt.Equals("×(終了)") ? "empty" : "unknown status";
-                                entity.stockDate = alt.Equals("○") || alt.Equals("△") || alt.Equals("×") ? "2100-01-01" : alt.Equals("終了") || alt.Equals("×(終了)") ? "2100-02-01" : "unknown date";
+                                //<remark Edit Logic of stockdate 2020/07/21 Start>
+                                //entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") ? "small" : alt.Contains("×") || alt.Contains("終了") || alt.Equals("×(終了)") ? "empty" : "unknown status";                         
+                                //entity.stockDate = alt.Equals("○") || alt.Equals("△") || alt.Equals("×") ? "2100-01-01" : alt.Equals("終了") || alt.Equals("×(終了)") ? "2100-02-01" : "unknown date";
+                                entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") || alt.Contains("×") || alt.Contains("終了") || alt.Equals("×(終了)") ? "empty" : "unknown status";
+                                entity.stockDate = alt.Equals("○") || alt.Equals("×") ? "2100-01-01" : alt.Equals("△") || alt.Equals("終了") || alt.Equals("×(終了)") ? "2100-02-01" : "unknown date";
+                                //</remark 2020/07/21 End>
                             }
                         }
                     }
@@ -363,7 +367,7 @@ namespace _12カワシマ
             }
             catch (Exception ex)
             {
-                fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");                
+                fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
                 fun.WriteLog(ex, "012-", entity.janCode, entity.orderCode);
             }
             finally
