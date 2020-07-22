@@ -38,7 +38,7 @@ namespace _20ダイアテック_高難易度_
         /// <summary>
         /// System(Start).
         /// </summary>
-       /// <remark>
+        /// <remark>
         /// flag Change.
         /// </remark>
         public frm020()
@@ -69,13 +69,13 @@ namespace _20ダイアテック_高難易度_
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 20;
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 20;
                 qe.flag = 1;
                 DataTable dtflag = fun.SelectFlag(20);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -85,35 +85,35 @@ namespace _20ダイアテック_高難易度_
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
+                {
                     //<remark 2019/12/24 変更　Start>
                     //qe.flag = 1;
                     //fun.deleteData(20);
                     //<remark End>
                     fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(20);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	                qe.site = 20;
-	                qe.flag = 2;
-	                qe.starttime = string.Empty;
-	                qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	                fun.ChangeFlag(qe);
-	                Application.Exit();
-	                Environment.Exit(0);
-	            }
-	        }
+                {
+                    fun.deleteData(20);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    qe.site = 20;
+                    qe.flag = 2;
+                    qe.starttime = string.Empty;
+                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    fun.ChangeFlag(qe);
+                    Application.Exit();
+                    Environment.Exit(0);
+                }
+            }
             catch (Exception ex)
             {
                 fun.WriteLog(ex, "020-");
@@ -225,35 +225,35 @@ namespace _20ダイアテック_高難易度_
         /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-        	string janCode = string.Empty;
+            string janCode = string.Empty;
             try
             {
-            	janCode = dt020.Rows[i]["JANコード"].ToString();
+                janCode = dt020.Rows[i]["JANコード"].ToString();
                 orderCode = dt020.Rows[i]["発注コード"].ToString();
 
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
-	            string body = webBrowser1.Document.Body.InnerText;
+                webBrowser1.ScriptErrorsSuppressed = true;
+                webBrowser1.DocumentCompleted -= webBrowser1_Login;
+                string body = webBrowser1.Document.Body.InnerText;
 
                 /// <remark>
                 /// To Check of Condition at WebPage.
                 /// </remark>
                 if (body == "会員IDとパスワードを入力してログインしてください。")
-	            {
-	                fun.Qbei_ErrorInsert(20, fun.GetSiteName("020"), "Login Failed", janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "020");
+                {
+                    fun.Qbei_ErrorInsert(20, fun.GetSiteName("020"), "Login Failed", janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "020");
                     fun.WriteLog("Login Failed", "020-");
-                    
+
                     Application.Exit();
                     Environment.Exit(0);
-	            }
-	            else
-	            {
-	                fun.WriteLog("Login success             ------", "020-");
-	                webBrowser1.AllowNavigation = true;
-	                webBrowser1.Navigate("https://www.b2bdiatec.jp/shop/g/g" + orderCode);
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
-	            }
-			}
+                }
+                else
+                {
+                    fun.WriteLog("Login success             ------", "020-");
+                    webBrowser1.AllowNavigation = true;
+                    webBrowser1.Navigate("https://www.b2bdiatec.jp/shop/g/g" + orderCode);
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
+                }
+            }
             catch (Exception ex)
             {
                 fun.Qbei_ErrorInsert(20, fun.GetSiteName("020"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "020");
@@ -352,7 +352,7 @@ namespace _20ダイアテック_高難易度_
                         if (webBrowser1.Document.All.GetElementsByName("frm").Count == 0)
                         {
                             fun.Qbei_ErrorInsert(20, fun.GetSiteName("020"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "020");
-                            fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "020-"); 
+                            fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "020-");
 
                             Application.Exit();
                             Environment.Exit(0);
@@ -377,16 +377,20 @@ namespace _20ダイアテック_高難易度_
                                     if (element.Descendants("input").SingleOrDefault().Attributes["value"].Value.Equals(entity.orderCode))
                                     {
                                         strQtyStatus = element.Descendants("P").FirstOrDefault().InnerText.Replace("在庫：", string.Empty);
-
-                                        entity.qtyStatus = strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus) ? "good" : strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus) ? "small" : strQtyStatus.Contains("完売") || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("上旬") || strQtyStatus.Contains("中旬") || strQtyStatus.Contains("下旬") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り") ? "empty" : "unknown status";
+                                        //<remark Edit to Stockdate of Logic 2020/07/22 Start>
+                                        //entity.qtyStatus = strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus) ? "good" : strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus) ? "small" : strQtyStatus.Contains("完売") || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("上旬") || strQtyStatus.Contains("中旬") || strQtyStatus.Contains("下旬") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り") ? "empty" : "unknown status";
+                                        entity.qtyStatus = strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus) ? "good" : strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus) || strQtyStatus.Contains("完売") || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("上旬") || strQtyStatus.Contains("中旬") || strQtyStatus.Contains("下旬") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り") ? "empty" : "unknown status";
                                         //<remark Edit to Stockdate of Logic 2020/06/11 Start>
                                         //if (strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus) || strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus) || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り"))
-                                        if (strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus) || strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus))
+                                        //if (strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus) || strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus) )
+                                        if (strQtyStatus.Contains('◎') || strQtyStatus.Contains('○') || fun.IsGood(strQtyStatus))
                                             entity.stockDate = "2100-01-01";
                                         //else if (strQtyStatus.Contains("完売"))
-                                        else if (strQtyStatus.Contains("完売") || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り"))
+                                        //else if (strQtyStatus.Contains("完売") || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り"))
+                                        else if (strQtyStatus.Contains("完売") || strQtyStatus.Contains("×") || strQtyStatus.Contains("入荷待ち") || strQtyStatus.Contains("未定") || strQtyStatus.Contains("次回入荷限り") || strQtyStatus.Contains('△') || fun.IsSmall(strQtyStatus))
                                             entity.stockDate = "2100-02-01";
                                         //</remark 2020/06/11 End>
+                                        //</remark 2020/07/22 End>
                                         else if (strQtyStatus.Contains("上旬") || strQtyStatus.Contains("中旬") || strQtyStatus.Contains("下旬"))
                                         {
                                             strTemp = Regex.Replace(strQtyStatus, "[^0-9]+", string.Empty);
