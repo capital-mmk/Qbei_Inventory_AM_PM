@@ -65,13 +65,13 @@ namespace _87ダートフリーク
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 87;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(87);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 87;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(87);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
 
                 /// <summary>
@@ -82,27 +82,27 @@ namespace _87ダートフリーク
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(87);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(87);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	         }
-			catch (Exception ex)
+                }
+            }
+            catch (Exception ex)
             {
                 fun.WriteLog(ex, "087-");
                 Application.Exit();
@@ -216,29 +216,29 @@ namespace _87ダートフリーク
             string orderCode = string.Empty;
             try
             {
-	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+                webBrowser1.DocumentCompleted -= webBrowser1_Login;
+                webBrowser1.ScriptErrorsSuppressed = true;
+                string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
 
                 /// <remark>
                 /// To Check of Condition at WebPage.
                 /// </remark>
                 if (body.Contains("問題発生:"))
-	            {
-	                fun.Qbei_ErrorInsert(87, fun.GetSiteName("087"), "Login Failed", dt087.Rows[0]["JANコード"].ToString(), dt087.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "087");
-	                fun.WriteLog("Login Failed", "087-");
-	                
+                {
+                    fun.Qbei_ErrorInsert(87, fun.GetSiteName("087"), "Login Failed", dt087.Rows[0]["JANコード"].ToString(), dt087.Rows[0]["発注コード"].ToString(), 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "087");
+                    fun.WriteLog("Login Failed", "087-");
+
                     Application.Exit();
                     Environment.Exit(0);
-	            }
-	            else
-	            {
-	                fun.WriteLog("Login success             ------", "087-");
-	                orderCode = dt087.Rows[++i]["発注コード"].ToString();
-	                webBrowser1.Navigate(fun.url + "/search_form.php?dfhinbanA=&dfhinbanB=&textsearch=&cataloghinban=" + orderCode + "&submitall=submit");
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);	            
-				}
-			}
+                }
+                else
+                {
+                    fun.WriteLog("Login success             ------", "087-");
+                    orderCode = dt087.Rows[++i]["発注コード"].ToString();
+                    webBrowser1.Navigate(fun.url + "/search_form.php?dfhinbanA=&dfhinbanB=&textsearch=&cataloghinban=" + orderCode + "&submitall=submit");
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
+                }
+            }
             catch (Exception ex)
             {
                 string janCode = dt087.Rows[0]["JANコード"].ToString();
@@ -300,7 +300,7 @@ namespace _87ダートフリーク
                         {
                             fun.Qbei_ErrorInsert(87, fun.GetSiteName("087"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "087");
                             fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "087-");
-                            
+
                             Application.Exit();
                             Environment.Exit(0);
                         }
@@ -310,8 +310,10 @@ namespace _87ダートフリーク
                             //<remark Edit Logic for Stockdate & Quantity 2020/06/22 Start>
                             //entity.qtyStatus = qtypath.Equals("◎") ? "good" : qtypath.Equals("○") || qtypath.Equals("▲") ? "small" : qtypath.Equals("×") ? "empty" : qtypath.Equals("※") ? "inquiry" : "invalid status code";
                             //entity.stockDate = qtypath.Equals("◎") || qtypath.Equals("○") || qtypath.Equals("▲") || qtypath.Equals("×") || qtypath.Equals("※") ? "2100-01-01" : "unknown date";
-                            entity.qtyStatus = qtypath.Equals("◎") ? "good" : qtypath.Equals("○") || qtypath.Equals("▲") ? "small" : qtypath.Equals("×") || qtypath.Equals("※") ? "empty" : "invalid status code";
-                            entity.stockDate = qtypath.Equals("◎") || qtypath.Equals("○") || qtypath.Equals("▲") ? "2100-01-01" : qtypath.Equals("×") || qtypath.Equals("※") ? "2100-02-01" : "unknown date";
+                            //entity.qtyStatus = qtypath.Equals("◎") ? "good" : qtypath.Equals("○") || qtypath.Equals("▲") ? "small" : qtypath.Equals("×") || qtypath.Equals("※") ? "empty" :  "invalid status code";
+                            entity.qtyStatus = qtypath.Equals("◎") ? "good" : qtypath.Equals("○") || qtypath.Equals("▲") || qtypath.Equals("×") || qtypath.Equals("※") ? "empty" : "invalid status code";//<remark Change Logic of Quantity 2020/07/24 />
+                            //entity.stockDate = qtypath.Equals("◎") || qtypath.Equals("○") || qtypath.Equals("▲") ? "2100-01-01" : qtypath.Equals("×") || qtypath.Equals("※") ? "2100-02-01" : "unknown date";
+                            entity.stockDate = qtypath.Equals("◎") ? "2100-01-01" : qtypath.Equals("○") || qtypath.Equals("▲") || qtypath.Equals("×") || qtypath.Equals("※") ? "2100-02-01" : "unknown date";//<remark Change Logic of Stockdate 2020/07/24 />
                             //</remark 2020/06/22 End>
 
                             entity.price = hdoc.DocumentNode.SelectSingleNode("/table/tbody/tr/td[2]/div/table/tbody/tr[2]/td/div/table/tbody/tr/td[7]/font").InnerText;
@@ -334,7 +336,7 @@ namespace _87ダートフリーク
                             //    fun.Qbei_Inserts(entity);
                             //}
                             //</ reamark 2020 / 05 / 25 End >
-                            if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus .Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate .Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                            if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                             {
                                 fun.RerunOrder(entity);
                             }
@@ -351,9 +353,9 @@ namespace _87ダートフリーク
             }
             else
             {
-                fun.Qbei_ErrorInsert(87, fun.GetSiteName("087"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"),"087");
+                fun.Qbei_ErrorInsert(87, fun.GetSiteName("087"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "087");
             }
-            if (i < dt087.Rows.Count-1)
+            if (i < dt087.Rows.Count - 1)
             {
                 string ordercode = dt087.Rows[++i]["発注コード"].ToString();
                 webBrowser1.Navigate(fun.url + "/search_form.php?dfhinbanA=&dfhinbanB=&textsearch=&cataloghinban=" + ordercode + "&submitall=submit");
