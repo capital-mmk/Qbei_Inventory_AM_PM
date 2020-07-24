@@ -183,7 +183,7 @@ namespace _36PRインターナショナル
 
                 SHDocVw.WebBrowser instance = (SHDocVw.WebBrowser)this.webBrowser1.ActiveXInstance;
                 instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);
-                
+
                 fun.WriteLog("Navigation to Site Url success------", "036-");
                 webBrowser1.ScriptErrorsSuppressed = true;
                 qe.SiteID = 36;
@@ -201,7 +201,7 @@ namespace _36PRインターナショナル
             {
                 string janCode = dt036.Rows[0]["JANコード"].ToString();
                 string orderCode = dt036.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");                
+                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                 fun.WriteLog(ex, "036-", janCode, orderCode);
 
                 Application.Exit();
@@ -224,9 +224,9 @@ namespace _36PRインターナショナル
                 /// </remark>
                 if (body.Contains("メールアドレスもしくはパスワードが正しくありません。"))
                 {
-                    fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Login Failed", entity.janCode, entity.purchaseURL, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");                    
+                    fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Login Failed", entity.janCode, entity.purchaseURL, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                     fun.WriteLog("Login Failed", "036-");
-                    
+
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -242,7 +242,7 @@ namespace _36PRインターナショナル
             {
                 string janCode = dt036.Rows[0]["JANコード"].ToString();
                 string orderCode = dt036.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");                
+                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                 fun.WriteLog(ex, "036-", janCode, orderCode);
 
                 Application.Exit();
@@ -301,9 +301,9 @@ namespace _36PRインターナショナル
                             hdoc.LoadHtml(html);
                             if ((hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]") == null))
                             {
-                                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Access Denied!", entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");                                
+                                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Access Denied!", entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                                 fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "036-");
-                                
+
                                 Application.Exit();
                                 Environment.Exit(0);
                             }
@@ -343,14 +343,16 @@ namespace _36PRインターナショナル
                                     qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
                                     stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr/td[2]";
                                 }
-                                entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") ? "small" : qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";
+                                //entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") ? "small" : qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";
+                                entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") || qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";//<remark Change Logic of quantity 2020/07/24 />
                                 //</remark 2020/1/21 　End>
 
                                 HtmlNodeCollection nc = hdoc.DocumentNode.SelectNodes(stockpath);
 
                                 if (nc == null)
                                 {
-                                    entity.stockDate = qtypath.Equals("○") || qtypath.Equals("△") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("限定") ? "2100/02/01" : "unknown date";
+                                    //entity.stockDate = qtypath.Equals("○") || qtypath.Equals("△") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("限定") ? "2100/02/01" : "unknown date";
+                                    entity.stockDate = qtypath.Equals("○") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("△") || qtypath.Equals("限定") ? "2100/02/01" : "unknown date";//<remark Change Logic of stockdate 2020/07/24 />
                                 }
                                 else
                                 {
@@ -579,7 +581,7 @@ namespace _36PRインターナショナル
                                     }
                                     else
                                         entity.stockDate = Strings.StrConv(entity.stockDate, VbStrConv.Narrow, 1041);
-                                        entity.stockDate = DateTime.Parse(entity.stockDate).ToString("yyyy-MM-dd");
+                                    entity.stockDate = DateTime.Parse(entity.stockDate).ToString("yyyy-MM-dd");
                                     //2018-04-20 End
                                 }
                                 //2018-04-20 Start
@@ -608,7 +610,7 @@ namespace _36PRインターナショナル
                         }
                         catch (Exception ex)
                         {
-                            fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");                            
+                            fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                             fun.WriteLog(ex, "036-", entity.janCode, entity.orderCode);
                         }
                     }
@@ -639,7 +641,7 @@ namespace _36PRインターナショナル
             {
                 fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), ex.Message, entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                 fun.WriteLog(ex, "036-", entity.janCode, entity.orderCode);
-                
+
                 Application.Exit();
                 Environment.Exit(0);
             }
@@ -699,9 +701,9 @@ namespace _36PRインターナショナル
                 string orderCode = dt036.Rows[i]["発注コード"].ToString();
                 fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Access Denied!", janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
                 fun.WriteLog(StatusCode.ToString() + " " + janCode + " " + orderCode, "036-");
-                
+
                 Application.Exit();
-                Environment.Exit(0);                
+                Environment.Exit(0);
             }
         }
     }
