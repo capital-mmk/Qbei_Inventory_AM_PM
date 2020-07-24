@@ -66,13 +66,13 @@ namespace _143
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 143;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(143);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 143;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(143);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -82,27 +82,27 @@ namespace _143
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                fun.WriteLog("Flag0 ------", "143-");
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    fun.WriteLog("Flag0 ------", "143-");
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(143);
-	                fun.ChangeFlag(qe);
-	                fun.WriteLog("Flag1 ------", "143-");
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
-	                Environment.Exit(0);
-	            }
+                {
+                    fun.deleteData(143);
+                    fun.ChangeFlag(qe);
+                    fun.WriteLog("Flag1 ------", "143-");
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
+                    Environment.Exit(0);
+                }
             }
             catch (Exception ex)
             {
@@ -200,7 +200,7 @@ namespace _143
             {
                 string janCode = dt143.Rows[0]["JANコード"].ToString();
                 string orderCode = dt143.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");                
+                fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");
                 fun.WriteLog(ex, "143-", janCode, orderCode);
 
                 Application.Exit();
@@ -239,7 +239,7 @@ namespace _143
             {
                 string janCode = dt143.Rows[0]["JANコード"].ToString();
                 string orderCode = dt143.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");                
+                fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");
                 fun.WriteLog(ex, "143-", janCode, orderCode);
 
                 Application.Exit();
@@ -300,11 +300,11 @@ namespace _143
             {
                 string janCode = dt143.Rows[i]["JANコード"].ToString();
                 orderCode = dt143.Rows[i]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");                
+                fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");
                 fun.WriteLog(ex, "143-", janCode, orderCode);
 
                 i++;
-                webBrowser1.Navigate(fun.url + "/goods/goods_list.html");                
+                webBrowser1.Navigate(fun.url + "/goods/goods_list.html");
                 webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
             }
         }
@@ -318,7 +318,7 @@ namespace _143
             string strUrl = string.Empty;
             webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemProcessing);
             entity = new Qbei_Entity();
-            
+
             entity.janCode = dt143.Rows[i]["JANコード"].ToString();
             entity.partNo = dt143.Rows[i]["自社品番"].ToString();
             entity.makerDate = fun.getCurrentDate();
@@ -443,11 +443,13 @@ namespace _143
                                 string sdimg;
                                 string sdimg2;
                                 string sdimg3;
-                                if (alt.Equals("○") || alt.Equals("▲"))
+                                //if (alt.Equals("○") || alt.Equals("▲"))
+                                if (alt.Equals("○"))//<remark Change Logic of stockdate 2020/07/24 />
                                 {
                                     entity.stockDate = "2100-01-01";
                                 }
-                                else if (alt.Contains("完売"))
+                                //else if (alt.Contains("完売"))
+                                else if (alt.Equals("▲") || alt.Contains("完売"))//<remark Change Logic of stockdate 2020/07/24 />
                                 {
                                     entity.stockDate = "2100-02-01";
                                 }
@@ -507,7 +509,8 @@ namespace _143
                         {
                             entity.stockDate = "2100-01-10";
                         }
-                        entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("▲") ? "small" : alt.Equals("×") || alt.Contains("完売") ? "empty" : "unknown status";
+                        //entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("▲") ? "small" : alt.Equals("×") || alt.Contains("完売") ? "empty" : "unknown status";
+                        entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("▲") || alt.Equals("×") || alt.Contains("完売") ? "empty" : "unknown status";//<remark Change Logic of quantity 2020/07/24 />
 
                         //if ((dt143.Rows[i]["在庫情報"].ToString().Contains("empty") || dt143.Rows[i]["在庫情報"].ToString().Contains("inquiry")) && dt143.Rows[i]["入荷予定"].ToString().Contains("2100-01-10"))
                         //{
@@ -529,7 +532,7 @@ namespace _143
                     }
                     catch (Exception ex)
                     {
-                        fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");                       
+                        fun.Qbei_ErrorInsert(143, fun.GetSiteName("143"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "143");
                         fun.WriteLog(ex, "143-", entity.janCode, entity.orderCode);
                     }
                 }
