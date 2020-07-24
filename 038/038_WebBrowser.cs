@@ -67,13 +67,13 @@ namespace _38フタバ
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 38;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(38);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 38;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(38);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -83,27 +83,27 @@ namespace _38フタバ
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(38);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(38);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	         }
-	         catch (Exception ex)
+                }
+            }
+            catch (Exception ex)
             {
                 fun.WriteLog(ex, "038-");
                 Application.Exit();
@@ -201,7 +201,7 @@ namespace _38フタバ
             {
                 string janCode = dt038.Rows[0]["JANコード"].ToString();
                 string orderCode = dt038.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");                
+                fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");
                 fun.WriteLog(ex, "038-", janCode, orderCode);
 
                 Application.Exit();
@@ -225,9 +225,9 @@ namespace _38フタバ
                 /// </remark>
                 if (body.Contains("パスワードが必要です。") || body.Contains("得意先コードが必要です。"))
                 {
-                    fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");                    
+                    fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");
                     fun.WriteLog("Login Failed", "038-");
-                    
+
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -241,7 +241,7 @@ namespace _38フタバ
             {
                 string janCode = dt038.Rows[0]["JANコード"].ToString();
                 string orderCode = dt038.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");                
+                fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");
                 fun.WriteLog(ex, "038-", janCode, orderCode);
 
                 Application.Exit();
@@ -269,29 +269,29 @@ namespace _38フタバ
         /// </summary>
         private void webBrowser1_Search(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-        	try
-        	{
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Search);
-	            System.Windows.Forms.HtmlDocument doc = this.webBrowser1.Document;
-	            if (i < dt038.Rows.Count - 1)
-	            {
-	                doc.GetElementById("MainContent_tbx_freeword").SetAttribute("Value", dt038.Rows[++i]["発注コード"].ToString());
-	                webBrowser1.Document.GetElementById("MainContent_btn_search").InvokeMember("Click");
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemProcessing);
-	            }
-	            else
-	            {
-	                qe.site = 38;
-	                qe.flag = 2;
-	                qe.starttime = string.Empty;
-	                qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	                fun.ChangeFlag(qe);
-	                Application.Exit();
-	                Environment.Exit(0);
-	            }
-	        }
-			catch (Exception ex)
+            try
+            {
+                webBrowser1.ScriptErrorsSuppressed = true;
+                webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Search);
+                System.Windows.Forms.HtmlDocument doc = this.webBrowser1.Document;
+                if (i < dt038.Rows.Count - 1)
+                {
+                    doc.GetElementById("MainContent_tbx_freeword").SetAttribute("Value", dt038.Rows[++i]["発注コード"].ToString());
+                    webBrowser1.Document.GetElementById("MainContent_btn_search").InvokeMember("Click");
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemProcessing);
+                }
+                else
+                {
+                    qe.site = 38;
+                    qe.flag = 2;
+                    qe.starttime = string.Empty;
+                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    fun.ChangeFlag(qe);
+                    Application.Exit();
+                    Environment.Exit(0);
+                }
+            }
+            catch (Exception ex)
             {
                 string janCode = dt038.Rows[i]["JANコード"].ToString();
                 string orderCode = dt038.Rows[i]["発注コード"].ToString();
@@ -352,12 +352,12 @@ namespace _38フタバ
                     {
                         fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");
                         fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "038-");
-                        
+
                         Application.Exit();
                         Environment.Exit(0);
                     }
                     else
-                    {                     
+                    {
                         strStockDate = string.Empty;
                         int Month;
                         string sMonth;
@@ -366,7 +366,8 @@ namespace _38フタバ
                         int pcmonth = Convert.ToInt32(DateTime.Now.ToString("MM"));
                         string qty = webBrowser1.Document.GetElementById("MainContent_gv_syohin_lbl_zaikojokyo_0").InnerText;
                         //entity.qtyStatus = qty.Contains("○") || fun.IsGood(qty) ? "good" : qty.Equals("△") || fun.IsSmall(qty) ? "small" : qty.Equals("×") ? "empty" : "unknown status";
-                        entity.qtyStatus = qty.Equals("×") || fun.IsEmpty_38(qty) ? "empty" : qty.Equals("△") || fun.IsSmall_38(qty) ? "small" : qty.Contains("○") || fun.IsGood_38(qty) ? "good" : "unknown status";//<remark Quantityの編集ロジック　2020/04/07 />
+                        //entity.qtyStatus = qty.Equals("×") ||fun.IsEmpty_38(qty)? "empty" : qty.Equals("△") || fun.IsSmall_38(qty) ? "small" : qty.Contains("○") || fun.IsGood_38(qty) ? "good" :  "unknown status";//<remark Quantityの編集ロジック　2020/04/07 />
+                        entity.qtyStatus = qty.Equals("△") || fun.IsSmall_38(qty) || qty.Equals("×") || fun.IsEmpty_38(qty) ? "empty" : qty.Contains("○") || fun.IsGood_38(qty) ? "good" : "unknown status";//<remark Quantityの編集ロジック　2020/07/24 />
                         entity.price = webBrowser1.Document.GetElementById("MainContent_gv_syohin_lbl_tankazeinuki_0").InnerText;
                         entity.price = entity.price.Replace(",", string.Empty);
                         entity.stockDate = webBrowser1.Document.GetElementById("MainContent_gv_syohin_lbl_nyukayotei_0").InnerText;
@@ -937,7 +938,7 @@ namespace _38フタバ
                 }
                 catch (Exception ex)
                 {
-                    fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");                    
+                    fun.Qbei_ErrorInsert(38, fun.GetSiteName("038"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "038");
                     fun.WriteLog(ex, "038-", entity.janCode, entity.orderCode);
                 }
             }
