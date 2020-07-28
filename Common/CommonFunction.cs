@@ -196,44 +196,28 @@ namespace Common
                 string ext = Path.GetExtension(file);
                 if (ext.Equals(".csv"))
                 {
-                    if (file.Contains("maker_status_am"))
+                    using (var csv = new CachedCsvReader(new StreamReader(file, Encoding.GetEncoding(932)), true))
                     {
-                        using (var csv = new CachedCsvReader(new StreamReader(file, Encoding.GetEncoding(932)), true))
+                        DataTable dtCsv = new DataTable();
+                        dtCsv.Load(csv);
+                        if (dtResult.Columns.Count <= 0)
+                            dtResult = dtCsv.Clone();
+                        if (checkCsvFormat(dtCsv, columns))
                         {
-                            DataTable dtCsv = new DataTable();
-                            dtCsv.Load(csv);
-                            if (dtResult.Columns.Count <= 0)
-                                dtResult = dtCsv.Clone();
-                            if (checkCsvFormat(dtCsv, columns))
-                            {
-                                dtResult.Merge(dtCsv);
-                            }
-                            else
-                            {
-                                WritetoLog("CsvFile Format Wrong!");
-                                return null;
-                            }
-
+                            dtResult.Merge(dtCsv);
                         }
+                        else
+                        {
+                            WritetoLog("CsvFile Format Wrong!");
+                            return null;
+                        }
+
                     }
-                    else
-                    {
-                        File.Move(file, @"C:\Qbei_Log\Trash\" + @"\" + Path.GetFileName(file));
-                        fun.WriteLog("Csv Name is Wrong!", shopID + "-");
-                    }
+
                 }
                 else
-                {
                     //File.Move(file, trashPath + @"\" + Path.GetFileName(file));
                     File.Move(file, @"C:\Qbei_Log\Trash\" + @"\" + Path.GetFileName(file));
-                    fun.WriteLog("Csv is Wrong!", shopID + "-");
-                }
-            }
-            if (filelist.ToArray().Count() == 0)
-            {
-                fun.WriteLog("Csv is Not Exit!", shopID + "-");
-                Application.Exit();
-                Environment.Exit(0);
             }
 
 
