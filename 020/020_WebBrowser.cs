@@ -140,7 +140,7 @@ namespace _20ダイアテック_高難易度_
                 {
                     dt020 = fun.GetDatatable("020");
                     dt020 = fun.DeleteOldCode(dt020, 20);
-                    dt020 = fun.GetOrderData(dt020, "https://www.b2bdiatec.jp/shop/g/g", "020", string.Empty);
+                    //dt020 = fun.GetOrderData(dt020, "https://www.b2bdiatec.jp/shop/g/g", "020", string.Empty);//<remark Close Logic Onceaweek 2020/07/28 />
                 }
                 else
                     dt020 = fun.GetRerunData("020");
