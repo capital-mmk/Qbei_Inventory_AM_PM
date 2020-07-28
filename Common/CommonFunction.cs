@@ -75,7 +75,7 @@ namespace Common
                 ConnectionStringSettings setting = new ConnectionStringSettings("Qbei_DB", "Data Source= WIN-OIL4TFU9NBH\\LOCAL2014;Initial Catalog=Qbei_Inventory;Persist Security Info=True;User ID=sa;Password=admin123456!", "System.Data.SqlClient");
                 config.ConnectionStrings.ConnectionStrings.Add(setting);
             }
-            
+
             config.Save(ConfigurationSaveMode.Modified);
         }
 
@@ -196,28 +196,44 @@ namespace Common
                 string ext = Path.GetExtension(file);
                 if (ext.Equals(".csv"))
                 {
-                    using (var csv = new CachedCsvReader(new StreamReader(file, Encoding.GetEncoding(932)), true))
+                    if (file.Contains("maker_status_am"))
                     {
-                        DataTable dtCsv = new DataTable();
-                        dtCsv.Load(csv);
-                        if (dtResult.Columns.Count <= 0)
-                            dtResult = dtCsv.Clone();
-                        if (checkCsvFormat(dtCsv, columns))
+                        using (var csv = new CachedCsvReader(new StreamReader(file, Encoding.GetEncoding(932)), true))
                         {
-                            dtResult.Merge(dtCsv);
-                        }
-                        else
-                        {
-                            WritetoLog("CsvFile Format Wrong!");
-                            return null;
-                        }
+                            DataTable dtCsv = new DataTable();
+                            dtCsv.Load(csv);
+                            if (dtResult.Columns.Count <= 0)
+                                dtResult = dtCsv.Clone();
+                            if (checkCsvFormat(dtCsv, columns))
+                            {
+                                dtResult.Merge(dtCsv);
+                            }
+                            else
+                            {
+                                WritetoLog("CsvFile Format Wrong!");
+                                return null;
+                            }
 
+                        }
                     }
-
+                    else
+                    {
+                        File.Move(file, @"C:\Qbei_Log\Trash\" + @"\" + Path.GetFileName(file));
+                        fun.WriteLog("Csv Name is Wrong!", shopID + "-");
+                    }
                 }
                 else
+                {
                     //File.Move(file, trashPath + @"\" + Path.GetFileName(file));
                     File.Move(file, @"C:\Qbei_Log\Trash\" + @"\" + Path.GetFileName(file));
+                    fun.WriteLog("Csv is Wrong!", shopID + "-");
+                }
+            }
+            if (filelist.ToArray().Count() == 0)
+            {
+                fun.WriteLog("Csv is Not Exit!", shopID + "-");
+                Application.Exit();
+                Environment.Exit(0);
             }
 
 
@@ -265,7 +281,7 @@ namespace Common
                             dtTemp = runData.Any() ? runData.CopyToDataTable() : null;
                         }
                     }
-                    
+
                     dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");
                     if (dr.Count() > 0)
                     {
@@ -539,12 +555,12 @@ namespace Common
                 DataTable dtOrder = Qbei_OrderSelect(strSiteCd);
                 dtData = dtCsv.Copy();
                 //Retrieve Once a Week Data from CSV
-                var data = dtData.AsEnumerable().Where(r => (r.Field<string>("在庫情報").Equals("empty") && 
-                                                                (r.Field<string>("入荷予定") == null || 
-                                                                 r.Field<string>("入荷予定").Equals("2100-01-01") || 
+                var data = dtData.AsEnumerable().Where(r => (r.Field<string>("在庫情報").Equals("empty") &&
+                                                                (r.Field<string>("入荷予定") == null ||
+                                                                 r.Field<string>("入荷予定").Equals("2100-01-01") ||
                                                                  r.Field<string>("入荷予定").Equals("2100-02-01"))
-                                                            ) || 
-                                                            (r.Field<string>("在庫情報").Equals("inquiry") && 
+                                                            ) ||
+                                                            (r.Field<string>("在庫情報").Equals("inquiry") &&
                                                                 (r.Field<string>("入荷予定") == null ||
                                                                  !(r.Field<string>("入荷予定").Equals("2100-01-01") && string.IsNullOrEmpty(r.Field<string>("purchaserURL"))) ||
                                                                  !r.Field<string>("入荷予定").Equals("2100-01-10"))
@@ -584,7 +600,7 @@ namespace Common
                 {
                     var exist = dtOnceaWeek.AsEnumerable().Where(x => dtOrder.AsEnumerable().Any(y => x.Field<string>("JANコード") == y.Field<string>("jancode")));
                     if (exist.Any())
-                    {                        
+                    {
                         foreach (DataRow dr in exist.CopyToDataTable().Rows)
                         {
                             /// <remark>
@@ -600,7 +616,7 @@ namespace Common
                     }
                     var notexist = dtOnceaWeek.AsEnumerable().Where(x => !dtOrder.AsEnumerable().Any(y => x.Field<string>("JANコード") == y.Field<string>("jancode")));
                     if (notexist.Any())
-                    {                       
+                    {
                         foreach (DataRow dr in notexist.CopyToDataTable().Rows)
                         {
                             /// <remark>
@@ -763,25 +779,25 @@ namespace Common
                     }
                     //using (var csv = new CachedCsvReader(new StreamReader(file, Encoding.GetEncoding(932)), true, ',', '\0', '\0', '#', LumenWorks.Framework.IO.Csv.ValueTrimmingOptions.All))
                     //{
-                        DataTable dtCsv = new DataTable();
-                        dtCsv.Load(csv);
-                        if (dtResult.Columns.Count <= 0)
-                            dtResult = dtCsv.Clone();
-                        if (checkCsvFormat(dtCsv, columns))
-                        {
-                            dtResult.Merge(dtCsv);
-                        }
-                        else
-                        {
-                            WritetoLog("CsvFile Format Wrong!");
-                            return null;
-                        }
+                    DataTable dtCsv = new DataTable();
+                    dtCsv.Load(csv);
+                    if (dtResult.Columns.Count <= 0)
+                        dtResult = dtCsv.Clone();
+                    if (checkCsvFormat(dtCsv, columns))
+                    {
+                        dtResult.Merge(dtCsv);
+                    }
+                    else
+                    {
+                        WritetoLog("CsvFile Format Wrong!");
+                        return null;
+                    }
 
                     //}
                 }
                 else
                     File.Move(file, @"C:\Qbei_Log\Trash\" + @"\" + Path.GetFileName(file));
-                    //File.Move(file, trashPath + @"\" + Path.GetFileName(file));
+                //File.Move(file, trashPath + @"\" + Path.GetFileName(file));
             }
 
             if (!dtResult.Equals(null))
@@ -1365,9 +1381,9 @@ namespace Common
             }
             else
             {
-                File.SetAttributes(@logFilePath, FileAttributes.Normal); 
+                File.SetAttributes(@logFilePath, FileAttributes.Normal);
                 //fileStream = new FileStream(logFilePath, FileMode.Append);
-                fileStream = new FileStream(logFilePath, FileMode.Append ,FileAccess.Write);
+                fileStream = new FileStream(logFilePath, FileMode.Append, FileAccess.Write);
             }
             StreamWriter log = new StreamWriter(fileStream);
             log.WriteLine(strLog + siteID + DateTime.Now.ToString("MM-dd-yyyy HH:mm:ss"));
@@ -1485,17 +1501,17 @@ namespace Common
                         }
                         //using (var csv = new CachedCsvReader(new StreamReader(file, Encoding.GetEncoding(932)), true))
                         //{
-                            dtTemp = new DataTable();
-                            dtTemp.Load(csv);
-                            if (!checkCsvFormat(dtTemp, columns))
-                            {
-                                WritetoLog("Wrong File");
-                                dtCsv = new DataTable();
-                            }
-                            else
-                            {
-                                dtCsv.Merge(dtTemp);
-                            }
+                        dtTemp = new DataTable();
+                        dtTemp.Load(csv);
+                        if (!checkCsvFormat(dtTemp, columns))
+                        {
+                            WritetoLog("Wrong File");
+                            dtCsv = new DataTable();
+                        }
+                        else
+                        {
+                            dtCsv.Merge(dtTemp);
+                        }
                     }
                 }
                 if (dtCsv == null)
