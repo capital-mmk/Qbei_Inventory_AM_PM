@@ -132,7 +132,7 @@ namespace _17インターマックス
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt017 = fun.GetDatatable("017");
-                    dt017 = fun.GetOrderData(dt017, "https://www.b2bshop.intermax.co.jp/shop/g/g", "017", "/");
+                    //dt017 = fun.GetOrderData(dt017, "https://www.b2bshop.intermax.co.jp/shop/g/g", "017", "/");//<remark Close Logic of OnceAweek 2020/07/30 />
                 }
                 else
                     dt017 = fun.GetRerunData("017");
