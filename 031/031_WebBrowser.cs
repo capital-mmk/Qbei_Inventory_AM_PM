@@ -127,7 +127,7 @@ namespace _031アキボウ
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt031 = fun.GetDatatable("031");
-                    dt031 = fun.GetOrderData(dt031, "https://joto-order.jp/jotwebb2b/itemList/searchItemList?searchKeiWord=", "031", "");
+                    //dt031 = fun.GetOrderData(dt031, "https://joto-order.jp/jotwebb2b/itemList/searchItemList?searchKeiWord=", "031", "");//<remark Close Logic of Onceaweek 2020/08/12 />
                 }
                 else
                     dt031 = fun.GetRerunData("031");
