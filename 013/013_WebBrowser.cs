@@ -125,7 +125,7 @@ namespace _13ミズタニ
                 {
                     dt013 = fun.GetDatatable("013");
                     //2017/12/14 Start
-                    dt013 = fun.GetOrderData(dt013, "https://www.ordermz.jp/weborder/SyohinSearch.aspx", "013", string.Empty);
+                    //dt013 = fun.GetOrderData(dt013, "https://www.ordermz.jp/weborder/SyohinSearch.aspx", "013", string.Empty);<remark Close Logic of Onceaweek 2020/09/01 />
                 }
                 else
                     dt013 = fun.GetRerunData("013");
