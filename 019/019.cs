@@ -199,6 +199,7 @@ namespace _019深谷_フカヤ_
                     {
                         if (i < Lastrow)
                         {
+                            Thread.Sleep(2000);
                             string od;
                             od = dt019.Rows[i]["JANコード"].ToString();
                             chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&content1=" + od);
