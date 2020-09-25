@@ -521,7 +521,7 @@ namespace _38フタバ
                         {
                             //entity.stockDate = "2100-01-01";
                             entity.stockDate = "2100-02-01";//<remark Edit Logic of Stockdate />
-                        } 
+                        }
                         else if (entity.stockDate.Contains("BO"))
                         {
                             string year = DateTime.Now.ToString("yyyy");
@@ -573,7 +573,8 @@ namespace _38フタバ
                                 Month = Convert.ToInt32(m[0]);
                                 if (Month < pcmonth)
                                 { Year = Year + 1; }
-                                Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remark Edit Logic for Date of Year 2020/09/25 />
                                 entity.stockDate = Year + "-" + Month + "-" + Day;
                                 //<remak　追加ロジック 2020/04/20 Start>
                                 if (m[1].Contains("初旬") || m[1].Contains("上旬") || m[1].Contains("上"))
@@ -602,7 +603,8 @@ namespace _38フタバ
                                         {
                                             Year = (Year + 1);
                                         }
-                                        Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                        //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                        Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remark Edit Logic for Date of Year 2020/09/25 />
                                         entity.stockDate = Year + "-" + Month + "-" + Day;
                                     }
                                     else
@@ -612,7 +614,8 @@ namespace _38フタバ
                                         {
                                             Year = (Year + 1);
                                         }
-                                        Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                        //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                        Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remark Edit Logic for Date of Year 2020/09/25 />
                                         entity.stockDate = Year + "-" + Month + "-" + Day;
                                     }
 
@@ -828,7 +831,8 @@ namespace _38フタバ
                                             year = Convert.ToString(Convert.ToInt32(year) + 1);
                                         }
                                     }
-                                    Day = DateTime.DaysInMonth(DateTime.Now.Year, month2).ToString();
+                                    //Day = DateTime.DaysInMonth(DateTime.Now.Year, month2).ToString();
+                                    Day = DateTime.DaysInMonth(Convert.ToInt32(year), month2).ToString();//<remak Edit Logic for Date of Day 2020/09/25 />  
                                     entity.stockDate = year + "-" + month2 + "-" + Day;
 
                                     if (D[1].Contains("初旬") || D[1].Contains("上旬") || D[1].Contains("上"))
@@ -860,7 +864,8 @@ namespace _38フタバ
                                     {
                                         Year = Convert.ToString(Convert.ToInt32(Year) + 1);
                                     }
-                                    Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                    //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                    Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remak Edit Logic for Date of Day 2020/09/25 />   
                                     entity.stockDate = Year + "-" + Month + "-" + Day;
                                 }
                                 else
@@ -870,7 +875,8 @@ namespace _38フタバ
                                     {
                                         Year = Convert.ToString(Convert.ToInt32(Year) + 1);
                                     }
-                                    Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                    //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                    Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remak Edit Logic for Date of Day 2020/09/25 /> 
                                     entity.stockDate = Year + "-" + Month + "-" + Day;
                                 }
                                 if (strStockDate.Contains("初旬") || strStockDate.Contains("上旬") || strStockDate.Contains("上"))
