@@ -130,7 +130,7 @@ namespace _139
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt139 = objCom.GetDatatable("139");
-                    dt139 = objCom.GetOrderData(dt139, "https://www.wave-one.com/oroshi/item/", "139", "/");
+                    //dt139 = objCom.GetOrderData(dt139, "https://www.wave-one.com/oroshi/item/", "139", "/");//<remark Close Logic of Onceaweek 2020/10/1 />
                 }
                 else
                     dt139 = objCom.GetRerunData("139");
