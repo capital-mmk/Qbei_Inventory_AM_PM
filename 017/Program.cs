@@ -13,6 +13,7 @@ namespace _17インターマックス
         [STAThread]
         static void Main(string [] args)
         {
+            args = new string[] {"0"};
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
             if (args.Count() == 0)
