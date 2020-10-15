@@ -128,7 +128,7 @@ namespace _38フタバ
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt038 = fun.GetDatatable("038");
-                    dt038 = fun.GetOrderData(dt038, "https://www.ftb-weborder.com/Account/SyohinSearch.aspx", "038", "");
+                    //dt038 = fun.GetOrderData(dt038, "https://www.ftb-weborder.com/Account/SyohinSearch.aspx", "038", "");//<remark Close Logic of Onceaweek 2020/10/15 />
                 }
                 else
                     dt038 = fun.GetRerunData("038");
@@ -570,26 +570,69 @@ namespace _38フタバ
                             if (entity.stockDate.Contains("/"))
                             {
                                 string[] m = entity.stockDate.Split('/');
-                                Month = Convert.ToInt32(m[0]);
-                                if (Month < pcmonth)
-                                { Year = Year + 1; }
-                                //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
-                                Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remark Edit Logic for Date of Year 2020/09/25 />
-                                entity.stockDate = Year + "-" + Month + "-" + Day;
-                                //<remak　追加ロジック 2020/04/20 Start>
-                                if (m[1].Contains("初旬") || m[1].Contains("上旬") || m[1].Contains("上"))
+                                //<remark Edit Logic of Stockdate 2020/10/15 Start>         
+                                if (m.Count() == 3)
                                 {
-                                    entity.stockDate = Year + "-" + Month + "-" + "10";
-                                }
-                                else if (m[1].Contains("中旬") || m[1].Contains("中"))
-                                {
-                                    entity.stockDate = Year + "-" + Month + "-" + "20";
-                                }
-                                else if (m[1].Contains("下旬") || m[1].Contains("末") || m[1].Contains("下"))
-                                {
+                                    Month = Convert.ToInt32(m[1]);
+                                    Year = Convert.ToInt32(m[0]);
+                                    Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();
                                     entity.stockDate = Year + "-" + Month + "-" + Day;
+                                    if (m[2].Contains("初旬") || m[2].Contains("上旬") || m[2].Contains("上"))
+                                    {
+                                        entity.stockDate = Year + "-" + Month + "-" + "10";
+                                    }
+                                    else if (m[2].Contains("中旬") || m[2].Contains("中"))
+                                    {
+                                        entity.stockDate = Year + "-" + Month + "-" + "20";
+                                    }
+                                    else if (m[2].Contains("下旬") || m[2].Contains("末") || m[2].Contains("下"))
+                                    {
+                                        entity.stockDate = Year + "-" + Month + "-" + Day;
+                                    }
                                 }
+                                else
+                                {
+                                    Month = Convert.ToInt32(m[0]);
+                                    if (Month < pcmonth)
+                                    { Year = Year + 1; }
+                                    //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                    Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remark Edit Logic for Date of Year 2020/09/25 />
+                                    entity.stockDate = Year + "-" + Month + "-" + Day;
+                                    //<remak　追加ロジック 2020/04/20 Start>
+                                    if (m[1].Contains("初旬") || m[1].Contains("上旬") || m[1].Contains("上"))
+                                    {
+                                        entity.stockDate = Year + "-" + Month + "-" + "10";
+                                    }
+                                    else if (m[1].Contains("中旬") || m[1].Contains("中"))
+                                    {
+                                        entity.stockDate = Year + "-" + Month + "-" + "20";
+                                    }
+                                    else if (m[1].Contains("下旬") || m[1].Contains("末") || m[1].Contains("下"))
+                                    {
+                                        entity.stockDate = Year + "-" + Month + "-" + Day;
+                                    }
+                                }
+                                //Month = Convert.ToInt32(m[0]);
+                                //if (Month < pcmonth)
+                                //{ Year = Year + 1; }
+                                ////Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                //Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remark Edit Logic for Date of Year 2020/09/25 />
+                                //entity.stockDate = Year + "-" + Month + "-" + Day;
+                                ////<remak　追加ロジック 2020/04/20 Start>
+                                //if (m[1].Contains("初旬") || m[1].Contains("上旬") || m[1].Contains("上"))
+                                //{
+                                //    entity.stockDate = Year + "-" + Month + "-" + "10";
+                                //}
+                                //else if (m[1].Contains("中旬")||m[1].Contains("中"))
+                                //{
+                                //    entity.stockDate = Year + "-" + Month + "-" + "20";
+                                //}
+                                //else if (m[1].Contains("下旬") || m[1].Contains("末")||m[1].Contains("下"))
+                                //{
+                                //    entity.stockDate = Year + "-" + Month + "-" + Day;
+                                //}
                                 //</remak 2020/04/20 End>
+                                //</remark 2020/10/15 End>
                             }
                             else
                             {
@@ -876,7 +919,7 @@ namespace _38フタバ
                                         Year = Convert.ToString(Convert.ToInt32(Year) + 1);
                                     }
                                     //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
-                                    Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remak Edit Logic for Date of Day 2020/09/25 /> 
+                                    Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remak Edit Logic for Date of Day 2020/09/25 />        
                                     entity.stockDate = Year + "-" + Month + "-" + Day;
                                 }
                                 if (strStockDate.Contains("初旬") || strStockDate.Contains("上旬") || strStockDate.Contains("上"))
@@ -892,6 +935,31 @@ namespace _38フタバ
                                     entity.stockDate = Year + "-" + Month + "-" + Day;
                                 }
                             }
+                            //<remark Edit Logic of Stockdate 2020/10/15 Start>
+                            else if (MIndex == 5)
+                            {
+                                Month = Convert.ToInt32(entity.stockDate.Substring(MIndex - 2, MIndex - 3));
+                                if (Month < pcmonth)
+                                {
+                                    Year = Convert.ToString(Convert.ToInt32(Year) + 1);
+                                }
+                                //Day = DateTime.DaysInMonth(DateTime.Now.Year, Month).ToString();
+                                Day = DateTime.DaysInMonth(Convert.ToInt32(Year), Month).ToString();//<remak Edit Logic for Date of Day 2020/09/25 />        
+                                entity.stockDate = Year + "-" + Month + "-" + Day;
+                                if (strStockDate.Contains("初旬") || strStockDate.Contains("上旬") || strStockDate.Contains("上"))
+                                {
+                                    entity.stockDate = Year + "-" + Month + "-" + "10";
+                                }
+                                else if (strStockDate.Contains("中旬") || strStockDate.Contains("中"))
+                                {
+                                    entity.stockDate = Year + "-" + Month + "-" + "20";
+                                }
+                                else if (strStockDate.Contains("下旬") || strStockDate.Contains("末頃") || strStockDate.Contains("末") || strStockDate.Contains("下"))
+                                {
+                                    entity.stockDate = Year + "-" + Month + "-" + Day;
+                                }
+                            }
+                            //<remark 2020/10/15 End> 
                         }
                         else if (entity.stockDate.Contains("ロット価格有り") && !string.IsNullOrWhiteSpace(entity.stockDate) || string.IsNullOrWhiteSpace(entity.stockDate))
                         {
