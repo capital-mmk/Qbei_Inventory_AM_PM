@@ -129,7 +129,7 @@ namespace _143
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt143 = fun.GetDatatable("143");
-                    dt143 = fun.GetOrderData(dt143, "http://www.podium-edi.com//goods/goods_list.html", "143", "");
+                    //dt143 = fun.GetOrderData(dt143, "http://www.podium-edi.com//goods/goods_list.html", "143", "");//<remark Close Logic of Onceaweek />
                 }
                 else
                     dt143 = fun.GetRerunData("143");
@@ -410,7 +410,8 @@ namespace _143
                                 //stockpath = fun.GetElement("select", "order_status[0]", "name", webBrowser1).InnerText;
                                 //if (stockpath.Contains("注文"))
                                 //{
-                                entity.stockDate = "2100-01-01";
+                                //entity.stockDate = "2100-01-01";
+                                entity.stockDate = "2100-02-01";//<remark Edit Logic of Stockdate />
                                 //}
                                 //2018-05-08 End
                             }
