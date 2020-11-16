@@ -113,12 +113,12 @@ namespace _916_Chrome
             {
                 if (!String.IsNullOrEmpty(strParam))
                     st = DateTime.Now.ToString();
-                fun.setURL("916");               
+                fun.setURL("916");
                 fun.Qbei_Delete(916);
                 fun.Qbei_ErrorDelete(916);
                 if (string.IsNullOrEmpty(strParam))
                 {
-                    dt916 = fun.GetDatatable("916");            
+                    dt916 = fun.GetDatatable("916");
                 }
                 else
                 {
@@ -128,7 +128,7 @@ namespace _916_Chrome
                 if (dt916 == null)
                 {
                     Environment.Exit(0);
-                }        
+                }
             }
             catch (Exception ex)
             {
@@ -181,7 +181,17 @@ namespace _916_Chrome
                             if (i < Lastrow)
                             {
                                 ordercode = dt916.Rows[i]["JANコード"].ToString();
-                                chrome.FindElement(By.Name("header_product_code")).Clear();
+                                //chrome.FindElement(By.Name("header_product_code")).Clear();
+                                //<remark Edit Logic for Link Error Case 2020/11/16 Start>
+                                try
+                                { chrome.FindElement(By.Name("header_product_code")).Clear(); }
+                                catch
+                                {
+                                    Thread.Sleep(20000);
+                                    chrome.Navigate().GoToUrl("https://btob.asahi-wsd.jp/website/asahi/index");
+                                    chrome.FindElement(By.Name("header_product_code")).Clear();
+                                }
+                                //</remark 2020/11/16 End>
                                 chrome.FindElement(By.Name("header_product_code")).SendKeys(ordercode);
                                 chrome.FindElement(By.XPath("/html/body/header/div/nav/ul/li[2]/form/button")).Click();
 
@@ -433,7 +443,7 @@ namespace _916_Chrome
                                             {
                                                 d = d.AddYears(1);
                                             }
-                                            entity.stockDate = d.ToString("yyyy-MM-dd");                                       
+                                            entity.stockDate = d.ToString("yyyy-MM-dd");
                                         }
                                     }
                                     if (entity.qtyStatus != "unknown status")
