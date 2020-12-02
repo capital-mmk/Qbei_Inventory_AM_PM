@@ -28,7 +28,7 @@ namespace _17インターマックス
         CommonFunction fun = new CommonFunction();
         DataTable dt017 = new DataTable();
         Qbei_Entity entity = new Qbei_Entity();
-        public static string st=string.Empty;
+        public static string st = string.Empty;
         int i = 0;
         string strParam = string.Empty;
 
@@ -98,11 +98,6 @@ namespace _17インターマックス
                 }
                 else
                 {
-                    qe.site = 17;
-                    qe.flag = 2;
-                    qe.starttime = string.Empty;
-                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                    fun.ChangeFlag(qe);
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -139,7 +134,8 @@ namespace _17インターマックス
                 fun.GetTotalCount("017");
                 if (dt017 != null)
                     ReadData();
-                else {
+                else
+                {
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -175,28 +171,28 @@ namespace _17インターマックス
         private void webBrowser1_Start(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
             try
-			{
-				fun.ClearMemory();
+            {
+                fun.ClearMemory();
 
-	            SHDocVw.WebBrowser instance = (SHDocVw.WebBrowser)this.webBrowser1.ActiveXInstance;
-	            instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            fun.WriteLog("Navigation to Site Url success------", "017-");
-	            qe.SiteID = 17;
-	            dt = qubl.Qbei_Setting_Select(qe);
-	            string username = dt.Rows[0]["UserName"].ToString();
-	            webBrowser1.Document.GetElementById("login_uid").InnerText = username;
-	            string password = dt.Rows[0]["Password"].ToString();
-	            fun.GetElement("input", "pwd", "name", webBrowser1).InnerText = password;
-	            fun.GetElement("input", "order", "name", webBrowser1).InvokeMember("click");
-	            webBrowser1.DocumentCompleted -= webBrowser1_Start;
-	            webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Login);
-	        }
-			catch (Exception ex)
+                SHDocVw.WebBrowser instance = (SHDocVw.WebBrowser)this.webBrowser1.ActiveXInstance;
+                instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);
+                webBrowser1.ScriptErrorsSuppressed = true;
+                fun.WriteLog("Navigation to Site Url success------", "017-");
+                qe.SiteID = 17;
+                dt = qubl.Qbei_Setting_Select(qe);
+                string username = dt.Rows[0]["UserName"].ToString();
+                webBrowser1.Document.GetElementById("login_uid").InnerText = username;
+                string password = dt.Rows[0]["Password"].ToString();
+                fun.GetElement("input", "pwd", "name", webBrowser1).InnerText = password;
+                fun.GetElement("input", "order", "name", webBrowser1).InvokeMember("click");
+                webBrowser1.DocumentCompleted -= webBrowser1_Start;
+                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Login);
+            }
+            catch (Exception ex)
             {
                 string janCode = dt017.Rows[0]["JANコード"].ToString();
                 string orderCode = dt017.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");                
+                fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
                 fun.WriteLog(ex, "017-", janCode, orderCode);
 
                 Application.Exit();
@@ -222,16 +218,16 @@ namespace _17インターマックス
                 /// </remark>
                 if (body.Contains("ログインできません。お客様ID・パスワードをご確認ください"))
                 {
-                    fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");                    
+                    fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
                     fun.WriteLog("Login Failed", "017-");
-                    
+
                     Application.Exit();
                     Environment.Exit(0);
                 }
                 else
                 {
                     fun.WriteLog("Login success             ------", "017-");
-                    orderCode = dt017.Rows[i]["発注コード"].ToString().Trim();    
+                    orderCode = dt017.Rows[i]["発注コード"].ToString().Trim();
                     webBrowser1.Navigate(fun.url + "/shop/g/g" + orderCode.Trim() + "/");
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
                 }
@@ -240,7 +236,7 @@ namespace _17インターマックス
             {
                 string janCode = dt017.Rows[0]["JANコード"].ToString();
                 orderCode = dt017.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");                
+                fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
                 fun.WriteLog(ex, "017-", janCode, orderCode);
 
                 Application.Exit();
@@ -306,7 +302,7 @@ namespace _17インターマックス
                         {
                             fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
                             fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "017-");
-                            
+
                             Application.Exit();
                             Environment.Exit(0);
                         }
@@ -390,7 +386,8 @@ namespace _17インターマックス
                                     //entity.qtyStatus = qty.Contains("欠品") || qty.Contains("完売") || qty.Contains("終了") ? "empty" : qty.Contains("有り") || qty.Contains("あり") ? "good" : qty.Contains("わずか") || qty.Contains("僅か") || qty.Contains("在庫僅か") ? "small" : qty.Contains("予約受付中") || qty.Contains("予約") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "inquiry" : "invalid status code";
                                     //entity.qtyStatus = qty.Contains("欠品") || qty.Contains("完売") || qty.Contains("終了") ? "empty" : qty.Contains("予約受付中") || qty.Contains("予約") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "inquiry" : qty.Contains("有り") || qty.Contains("あり") ? "good" : qty.Contains("わずか") || qty.Contains("僅か") || qty.Contains("在庫僅か") ? "small" : "invalid status code";//<remark Stockdate Logic　編集　2020/02/28>
                                     //entity.qtyStatus = qty.Contains("欠品") || qty.Contains("完売") || qty.Contains("終了") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "empty" : qty.Contains("予約受付中") || qty.Contains("予約") ? "inquiry" : qty.Contains("有り") || qty.Contains("あり") ? "good" : qty.Contains("わずか") || qty.Contains("僅か") || qty.Contains("在庫僅か") ? "small" : "invalid status code";//<remark Stockdate Logic　編集　2020/03/04>
-                                    entity.qtyStatus = qty.Contains("欠品") || qty.Contains("完売") || qty.Contains("終了") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("わずか") || qty.Contains("僅か") || qty.Contains("在庫僅か") ? "empty" : qty.Contains("予約受付中") || qty.Contains("予約") ? "inquiry" : qty.Contains("有り") || qty.Contains("あり") ? "good" : "invalid status code";//<remark Stockdate Logic　編集　2020/07/30>
+                                    //entity.qtyStatus = qty.Contains("欠品") || qty.Contains("完売") || qty.Contains("終了") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("わずか") || qty.Contains("僅か") || qty.Contains("在庫僅か") ? "empty" : qty.Contains("予約受付中") || qty.Contains("予約") ? "inquiry" : qty.Contains("有り") || qty.Contains("あり") ? "good" :  "invalid status code";//<remark Stockdate Logic　編集　2020/07/30>
+                                    entity.qtyStatus = qty.Contains("欠品") || qty.Contains("完売") || qty.Contains("終了") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("わずか") || qty.Contains("僅か") || qty.Contains("在庫僅か") || qty.Contains("未定") ? "empty" : qty.Contains("予約受付中") || qty.Contains("予約") ? "inquiry" : qty.Contains("有り") || qty.Contains("あり") ? "good" : "invalid status code";//<remark Stockdate Logic　編集　2020/12/02>
                                     if (stockDatePath == "")
                                     {
                                         if (qty.Contains("月") && qty.Any(c => char.IsDigit(c)))
@@ -414,7 +411,8 @@ namespace _17インターマックス
                                             //entity.stockDate = qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "2100-01-01" : qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") ? "2100-02-01" : "unknown date";//<remark Stockdate Logic　編集　2020/02/28>                                            
                                             //entity.stockDate = qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") ? "2100-01-01" : qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "2100-02-01" : "unknown date";//<remark Stockdate Logic　編集　2020/03/04>
                                             //entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "2100-02-01" : qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") ? "2100-01-01" : "unknown date";//<remark Stockdate Logic　編集　2020/03/17>
-                                            entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("僅か") || qty.Contains("わずか") || qty.Contains("在庫僅か") ? "2100-02-01" : qty.Contains("有り") || qty.Contains("あり") || qty.Contains("予約受付中") || qty.Contains("予約") ? "2100-01-01" : "unknown date";//<remark Stockdate Logic　編集　2020/07/30>
+                                            //entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("僅か") || qty.Contains("わずか") || qty.Contains("在庫僅か") ? "2100-02-01" :  qty.Contains("有り") || qty.Contains("あり") || qty.Contains("予約受付中") || qty.Contains("予約") ? "2100-01-01" : "unknown date";//<remark Stockdate Logic　編集　2020/07/30>
+                                            entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("僅か") || qty.Contains("わずか") || qty.Contains("在庫僅か") || qty.Contains("未定") ? "2100-02-01" : qty.Contains("有り") || qty.Contains("あり") || qty.Contains("予約受付中") || qty.Contains("予約") ? "2100-01-01" : "unknown date";//<remark Stockdate Logic　編集　2020/12/02>
                                         }
                                     }
                                     else
@@ -423,7 +421,8 @@ namespace _17インターマックス
                                         //entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") ? "2100-02-01" : qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? DateTime.Now.ToString("yyyy/MM/dd") : "unknown date";
                                         //entity.stockDate = qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? DateTime.Now.ToString("yyyy/MM/dd") : qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") ? "2100-02-01" : "unknown date";//<remark Stockdate Logic　編集　2020/02/28>
                                         //entity.stockDate = qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") ? DateTime.Now.ToString("yyyy/MM/dd") : qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "2100-02-01" : "unknown date";//<remark Stockdate Logic　編集　2020/03/04>
-                                        entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "2100-02-01" : qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") ? DateTime.Now.ToString("yyyy/MM/dd") : "unknown date";//<remark Stockdate Logic　編集　2020/03/17>
+                                        //entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") ? "2100-02-01" : qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") ? DateTime.Now.ToString("yyyy/MM/dd") : "unknown date";//<remark Stockdate Logic　編集　2020/03/17>
+                                        entity.stockDate = qty.Contains("完売") || qty.Contains("終了") || qty.Contains("欠品") || qty.Contains("取寄") || qty.Contains("入荷待ち") || qty.Contains("お問") || qty.Contains("取り寄せ") || qty.Contains("未定") ? "2100-02-01" : qty.Contains("わずか") || qty.Contains("有り") || qty.Contains("あり") || qty.Contains("僅か") || qty.Contains("予約受付中") || qty.Contains("予約") ? DateTime.Now.ToString("yyyy/MM/dd") : "unknown date";//<remark Stockdate Logic　編集　2020/12/02>
                                         entity.stockDate = entity.stockDate.Replace("/", "-");
                                     }
                                     //</remark  17/02/2020 End>
@@ -464,7 +463,7 @@ namespace _17インターマックス
             }
             catch (Exception ex)
             {
-                fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");                
+                fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
                 fun.WriteLog(ex, "017-", entity.janCode, entity.orderCode);
             }
             finally
@@ -497,7 +496,7 @@ namespace _17インターマックス
         {
             string janCode = dt017.Rows[i]["JANコード"].ToString();
             string orderCode = dt017.Rows[i]["発注コード"].ToString();
-            fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Access Denied!", janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");            
+            fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Access Denied!", janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
             fun.WriteLog(StatusCode.ToString() + " " + janCode + " " + orderCode, "017-");
 
             Application.Exit();
