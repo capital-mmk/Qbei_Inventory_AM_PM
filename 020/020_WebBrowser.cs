@@ -104,12 +104,7 @@ namespace _20ダイアテック_高難易度_
                     StartRun();
                 }
                 else
-                {
-                    qe.site = 20;
-                    qe.flag = 2;
-                    qe.starttime = string.Empty;
-                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-                    fun.ChangeFlag(qe);
+                {                    
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -301,11 +296,60 @@ namespace _20ダイアテック_高難易度_
             entity.orderCode = dt020.Rows[i]["発注コード"].ToString().Trim();
             if (!url.Contains(entity.orderCode))
             {
-                webBrowser1.ScriptErrorsSuppressed = true;
-                orderCode = dt020.Rows[i]["発注コード"].ToString().Trim();
-                webBrowser1.Navigate("https://www.b2bdiatec.jp/shop/g/g" + entity.orderCode);
-                webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
-                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch2);
+                //<remark Edit Logic for 404-Page 2020/12/07 Start>
+                if (webBrowser1.Document.Body.InnerHtml.Contains("大変申し訳ありませんが、該当ページがございません。"))
+                {
+                    entity = new Qbei_Entity();
+                    url = webBrowser1.Url.ToString();
+                    entity.siteID = 20;
+                    entity.sitecode = "020";
+                    entity.janCode = dt020.Rows[i]["JANコード"].ToString();
+                    entity.partNo = dt020.Rows[i]["自社品番"].ToString();
+                    entity.makerDate = fun.getCurrentDate();
+                    entity.reflectDate = dt020.Rows[i]["最終反映日"].ToString();
+                    entity.orderCode = dt020.Rows[i]["発注コード"].ToString().Trim();
+                    entity.purchaseURL = "https://www.b2bdiatec.jp/CustomError/error404.html";
+                    entity.qtyStatus = "empty";
+                    entity.stockDate = "2100-02-01";
+                    entity.price = dt020.Rows[i]["下代"].ToString();
+                    fun.Qbei_Inserts(entity);
+                    if (i < dt020.Rows.Count - 1)
+                    {
+                        orderCode = dt020.Rows[++i]["発注コード"].ToString().Trim();
+                        webBrowser1.AllowNavigation = true;
+                        webBrowser1.Navigate("https://www.b2bdiatec.jp/shop/g/g" + orderCode);
+                        //Thread.Sleep(5000);<remark Close 2020/02/04 />
+                        webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
+                        //<remark 変更　2020/02/04　Start>
+                        //webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch2);
+                        webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
+                        //</remark 2020/02/04　End>
+                    }
+                    else
+                    {
+                        qe.site = 20;
+                        qe.flag = 2;
+                        qe.starttime = string.Empty;
+                        qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                        fun.ChangeFlag(qe);
+                        Application.Exit();
+                        Environment.Exit(0);
+                    }
+                }
+                else
+                {
+                    webBrowser1.ScriptErrorsSuppressed = true;
+                    orderCode = dt020.Rows[i]["発注コード"].ToString().Trim();
+                    webBrowser1.Navigate("https://www.b2bdiatec.jp/shop/g/g" + entity.orderCode);
+                    webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch2);
+                }
+                //</remark 2020/12/07 End>
+                //webBrowser1.ScriptErrorsSuppressed = true;
+                //orderCode = dt020.Rows[i]["発注コード"].ToString().Trim();
+                //webBrowser1.Navigate("https://www.b2bdiatec.jp/shop/g/g" + entity.orderCode);
+                //webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch1);
+                //webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser_ItemSearch2);
             }//2018/07/12 変更コード(End)
             else
             {
