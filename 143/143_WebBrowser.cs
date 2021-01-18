@@ -346,6 +346,10 @@ namespace _143
                         entity.stockDate = "2100-02-01";
                         entity.price = dt143.Rows[i]["下代"].ToString();
                     }
+                    //<remark 2021/01/06>
+                    entity.True_StockDate = "Not Found";
+                    entity.True_Quantity = "Not Found";
+                    //</remark 2021/01/06>
                     fun.Qbei_Inserts(entity);
                 }
                 else
@@ -388,15 +392,19 @@ namespace _143
 
                         string alt = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[3]/td[6]/table/tbody/tr[2]/td").InnerText;
                         entity.price = dt143.Rows[i]["下代"].ToString();//5月31日 
-                        //string price = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[3]/td[5]/table/tbody/tr/td[1]").InnerText;
-                        //string[] ae = price.Split('!');
-                        //strUrl = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[4]/td").InnerHtml;
-                        //strUrl = strUrl.Split('>')[0];
-                        //var syntax = new string[] { "amp;", "<a", "href=", "\"", "'", "onclick=", "winOpenResizable(", "../", ",580,400);", "return false;", ">", " " };
-                        //syntax.ToList().ForEach(o => strUrl = strUrl.Replace(o, string.Empty));
-                        //entity.purchaseURL = fun.url + strUrl;
-                        //entity.price = ae[0];
-                        //entity.price = entity.price.Replace(",", string.Empty).Replace("<", string.Empty);
+                                                                      //string price = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[3]/td[5]/table/tbody/tr/td[1]").InnerText;
+                                                                      //string[] ae = price.Split('!');
+                                                                      //strUrl = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[4]/td").InnerHtml;
+                                                                      //strUrl = strUrl.Split('>')[0];
+                                                                      //var syntax = new string[] { "amp;", "<a", "href=", "\"", "'", "onclick=", "winOpenResizable(", "../", ",580,400);", "return false;", ">", " " };
+                                                                      //syntax.ToList().ForEach(o => strUrl = strUrl.Replace(o, string.Empty));
+                                                                      //entity.purchaseURL = fun.url + strUrl;
+                                                                      //entity.price = ae[0];
+                                                                      //entity.price = entity.price.Replace(",", string.Empty).Replace("<", string.Empty);
+                                                                      //<remark 2021/01/06>
+                        entity.True_StockDate = "項目無し";
+                        entity.True_Quantity = alt;
+                        //</remark 2021/01/06>
                         try
                         {
                             //string stockpath = "table/tbody/tr[2]/td/div[2]/div[2]/table/tbody/tr[3]/td[4]/img";
