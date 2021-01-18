@@ -315,6 +315,10 @@ namespace _34シマノ
                         entity.stockDate = "2100-02-01";
                     }
                     entity.price = dt034.Rows[i]["下代"].ToString();
+                    //<remark 2021/01/06>
+                    entity.True_StockDate = "Not Found";
+                    entity.True_Quantity = "Not Found";
+                    //</remark 2021/01/06>
                     fun.Qbei_Inserts(entity);
 
                     //2018/01/17 End
@@ -382,6 +386,10 @@ namespace _34シマノ
                                     entity.stockDate = "2100-02-01";
                                 }
                                 //</remark 2020/5/19 End>
+                                //<remark 2021/01/06>
+                                entity.True_StockDate = "項目無し";
+                                entity.True_Quantity = alt;
+                                //</remark 2021/01/06>
                             }
                             // 入荷予定日がNULLでない時
                             else
@@ -395,12 +403,16 @@ namespace _34シマノ
                                 // それ以外の場合は、入荷予定日をそのまま採用（但し、空白・改行等の文字は除去し、yyyy-mm-dd形式にすること）
                                 //else
                                 //{
-                                    entity.stockDate = date.Replace("入荷予定日", "");
-                                    entity.stockDate = entity.stockDate.Replace("\r\n", "");
-                                    entity.stockDate = entity.stockDate.Trim();
-                                    entity.stockDate = entity.stockDate.Replace("/", "-");
+                                entity.stockDate = date.Replace("入荷予定日", "");
+                                entity.stockDate = entity.stockDate.Replace("\r\n", "");
+                                entity.stockDate = entity.stockDate.Trim();
+                                entity.stockDate = entity.stockDate.Replace("/", "-");
                                 //}
                                 //</remark>
+                                //<remark 2021/01/06>
+                                entity.True_StockDate = date.Replace("入荷予定日", "").Replace("/", "-").Replace("\r\n", "").Trim();
+                                entity.True_Quantity = alt;
+                                //</remark 2021/01/06>
                             }
                             //</remark end>
 
