@@ -66,15 +66,15 @@ namespace _035
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            Qbeisetting_Entity qe = new Qbeisetting_Entity();
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 35;
-	           
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(35);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                Qbeisetting_Entity qe = new Qbeisetting_Entity();
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 35;
+
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(35);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -84,26 +84,26 @@ namespace _035
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
 	            if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
 	            else if (flag == 1)
-	            {
-	                fun.deleteData(35);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(35);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	        }
+                }
+            }
             catch (Exception ex)
             {
                 fun.WriteLog(ex, "035-");
@@ -185,7 +185,7 @@ namespace _035
                 fun.ClearMemory();
 
                 SHDocVw.WebBrowser instance = (SHDocVw.WebBrowser)this.webBrowser1.ActiveXInstance;
-                instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);                
+                instance.NavigateError += new SHDocVw.DWebBrowserEvents2_NavigateErrorEventHandler(instance_NavigateError);
                 fun.WriteLog("Navigation to Site Url success------", "035-");
                 webBrowser1.ScriptErrorsSuppressed = true;
                 qe.SiteID = 35;
@@ -290,6 +290,10 @@ namespace _035
                             entity.stockDate = "2100-02-01";
                             entity.price = dt035.Rows[i]["下代"].ToString();
                         }
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                         fun.Qbei_Inserts(entity);
                     }
                     else
@@ -304,7 +308,7 @@ namespace _035
                             hdoc.LoadHtml(html);
                             if ((hdoc.DocumentNode.SelectSingleNode("div[1]/div/div[1]/section[2]/div/div/table/tbody/tr/td[5]") == null) && (hdoc.DocumentNode.SelectSingleNode("div[1]/div/div[1]/section[2]/form/div/div/table/tbody/tr/td[7]/div/span[1]") == null))
                             {
-                                fun.Qbei_ErrorInsert(35, fun.GetSiteName("035"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "035");                                
+                                fun.Qbei_ErrorInsert(35, fun.GetSiteName("035"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "035");
                                 fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "035-");
                                 Application.Exit();
                                 Environment.Exit(0);
@@ -318,7 +322,7 @@ namespace _035
                                 //entity.price = ((int)(Convert.ToDouble(entity.price) * 0.98)).ToString();
 
                                 entity.stockDate = hdoc.DocumentNode.SelectSingleNode("div[1]/div/div[1]/section[2]/div/div/table/tbody/tr/td[6]/div/span[1]").InnerText;
-                                                                
+
                                 if (entity.stockDate.Contains("上旬") || entity.stockDate.Contains("下旬") || entity.stockDate.Contains("中旬") || entity.stockDate.Contains("初旬"))
                                 {
                                     month = Regex.Replace(entity.stockDate, "[^0-9]+", string.Empty);
@@ -333,14 +337,14 @@ namespace _035
                                         if (month == "2")
                                             day = "28";
                                         else
-                                        day = "30";
+                                            day = "30";
                                     }
                                     else if (entity.stockDate.Contains("中旬"))
                                         day = "20";
                                     else if (entity.stockDate.Contains("初旬"))
                                         day = "10";
 
-                                   
+
                                     year = DateTime.Now.ToString("yyyy");
                                     DateTime dt = Convert.ToDateTime(year + "-" + month + "-" + day);
                                     string d = fun.getCurrentDate();
@@ -356,8 +360,12 @@ namespace _035
                                     //entity.stockDate = qty.Equals("◯") || qty.Equals("◎") || qty.Equals("△") || fun.IsSmall1(qty) || fun.IsLessthanzero(qty) || qty.Equals("×") ? "2100-01-01" : qty.Equals("完売") || qty.Equals("終了") ? "2100-02-01" : "unknown date";
                                     entity.qtyStatus = qty.Equals("◯") || qty.Equals("◎") ? "good" : qty.Equals("△") || fun.IsLessthanzero(qty) || fun.IsSmall1(qty) || qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") || fun.IsLessthanzero(qty) ? "empty" : "unknown status";
                                     //entity.stockDate = qty.Equals("◯") || qty.Equals("◎") || fun.IsLessthanzero(qty) ? "2100-01-01" : qty.Equals("△") || fun.IsSmall1(qty) || qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") ? "2100-02-01" : "unknown date";
-                                    entity.stockDate = qty.Equals("◯") || qty.Equals("◎")  ? "2100-01-01" : qty.Equals("△") || fun.IsLessthanzero(qty) || fun.IsSmall1(qty) || qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") ? "2100-02-01" : "unknown date";//<remark Change Logic of Stockdate 2020/07/27 />
-                                    //</remark 2020/07/23 End>
+                                    entity.stockDate = qty.Equals("◯") || qty.Equals("◎") ? "2100-01-01" : qty.Equals("△") || fun.IsLessthanzero(qty) || fun.IsSmall1(qty) || qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") ? "2100-02-01" : "unknown date";//<remark Change Logic of Stockdate 2020/07/27 />
+                                                                                                                                                                                                                                                                      //</remark 2020/07/23 End>
+                                                                                                                                                                                                                                                                      //<remark 2021/01/06>
+                                    entity.True_StockDate = "項目無し";
+                                    entity.True_Quantity = qty;
+                                    //</remark 2021/01/06>
                                 }
                                 else
                                 {
@@ -365,6 +373,10 @@ namespace _035
                                     //entity.qtyStatus = qty.Equals("◯") || qty.Equals("◎") ? "good" : qty.Equals("△") || fun.IsSmall1(qty) ? "small" : qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") || fun.IsLessthanzero(qty) ? "empty" : "unknown status";
                                     entity.qtyStatus = qty.Equals("◯") || qty.Equals("◎") ? "good" : qty.Equals("△") || fun.IsLessthanzero(qty) || fun.IsSmall1(qty) || qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") || fun.IsLessthanzero(qty) ? "empty" : "unknown status";//<remark Change Logic of Stockdate 2020/07/23 />
                                     entity.stockDate = qty.Equals("◯") || qty.Equals("◎") || qty.Equals("△") || fun.IsSmall1(qty) || qty.Equals("×") || qty.Equals("完売") || qty.Equals("終了") || fun.IsLessthanzero(qty) ? entity.stockDate : "unknown date";
+                                    //<remark 2021/01/06>
+                                    entity.True_StockDate = entity.stockDate;
+                                    entity.True_Quantity = qty;
+                                    //</remark 2021/01/06>
                                 }
 
                                 //<remark Add Logic of Stockdate 2020/10/28 Start>
