@@ -66,14 +66,14 @@ namespace _24東_アズマ_
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 24;
-	            st = qe.starttime;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(24);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 24;
+                st = qe.starttime;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(24);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -83,26 +83,26 @@ namespace _24東_アズマ_
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
 	            if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
 	            else if (flag == 1)
-	            {
-	                fun.deleteData(24);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(24);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	        }
+                }
+            }
             catch (Exception ex)
             {
                 fun.WriteLog(ex, "024-");
@@ -204,7 +204,7 @@ namespace _24東_アズマ_
             }
             catch (Exception ex)
             {
-                fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");                
+                fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
                 fun.WriteLog(ex, "024-", entity.janCode, entity.orderCode);
 
                 Application.Exit();
@@ -233,11 +233,11 @@ namespace _24東_アズマ_
                 webBrowser1.DocumentCompleted -= webBrowser1_Login;
                 webBrowser1.ScriptErrorsSuppressed = true;
                 body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
-                if (body.Contains("会員コード・パスワードは旧システムの得意先コード、パスワードをご入力ください"))
+                if (body.Contains(" 会員コード・パスワードは旧システムの得意先コード、パスワードをご入力ください"))
                 {
                     fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
                     fun.WriteLog("Login Failed", "024");
-                    
+
                     Application.Exit();
                     Environment.Exit(0);
                 }
@@ -252,7 +252,7 @@ namespace _24東_アズマ_
             {
                 fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
                 fun.WriteLog(ex, "024-", entity.janCode, entity.orderCode);
-                
+
                 Application.Exit();
                 Environment.Exit(0);
             }
@@ -282,9 +282,9 @@ namespace _24東_アズマ_
             }
             catch (Exception ex)
             {
-                fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");                
+                fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
                 fun.WriteLog(ex, "024-", entity.janCode, entity.orderCode);
-                
+
                 Application.Exit();
                 Environment.Exit(0);
             }
@@ -325,7 +325,7 @@ namespace _24東_アズマ_
                     {
                         fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
                         fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "024-");
-                        
+
                         Application.Exit();
                         Environment.Exit(0);
                     }
@@ -348,6 +348,10 @@ namespace _24東_アズマ_
                         }
                         else
                         { entity.stockDate = "2100-02-01"; }
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                         fun.Qbei_Inserts(entity);
                     }
                     else
@@ -405,17 +409,25 @@ namespace _24東_アズマ_
                         //    entity.qtyStatus = "empty";
                         //    dateexists = qtyStatus.Replace("×", string.Empty).Replace("入荷予定", string.Empty).Replace("予約受付中", string.Empty);
                         //}
-                      
+
 
                         if (dateexists != "")
                         {
                             entity.stockDate = dateexists;
+                            //<remark 2021/01/06>
+                            entity.True_StockDate = dateexists;
+                            entity.True_Quantity = "項目無し";
+                            //</remark 2021/01/06>
                         }
                         else
                         {
                             //entity.stockDate = qtyStatus.Equals("○") || qtyStatus.Equals("◎") ? "2100-01-01" : qtyStatus.Contains("△") || qtyStatus.Contains("×") || qtyStatus.Contains("台|個|ロット") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中") ? "2100-02-01" : "unknown date";
                             //entity.stockDate = qtyStatus.Equals("○") || qtyStatus.Equals("◎") || qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット") ? "2100-01-01" :  qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中") ? "2100-02-01" : "unknown date";//<remark Change Logic of Stockdate />
                             entity.stockDate = qtyStatus.Equals("○") || qtyStatus.Equals("◎") ? "2100-01-01" : qtyStatus.Contains("×") || qtyStatus.Contains("入荷予定") || qtyStatus.Contains("予約受付中") || qtyStatus.Contains("△") || qtyStatus.Contains("台|個|ロット") ? "2100-02-01" : "unknown date";
+                            //<remark 2021/01/06>
+                            entity.True_StockDate = "項目無し";
+                            entity.True_Quantity = qtyStatus;
+                            //</remark 2021/01/06>
                         }
                         //</remark 2020/06/16 End>
 
@@ -451,7 +463,7 @@ namespace _24東_アズマ_
             }
             catch (Exception ex)
             {
-                fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");                
+                fun.Qbei_ErrorInsert(24, fun.GetSiteName("024"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "024");
                 fun.WriteLog(ex, "024-", entity.janCode, entity.orderCode);
             }
             finally
@@ -469,7 +481,7 @@ namespace _24東_アズマ_
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
                 }
                 else
-                { 
+                {
                     qe.site = 24;
                     qe.flag = 2;
                     qe.starttime = string.Empty;
