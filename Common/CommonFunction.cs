@@ -1170,6 +1170,10 @@ namespace Common
             cmd.Parameters.AddWithValue("@reflectDate", entity.reflectDate);
             cmd.Parameters.AddWithValue("@siteID", entity.siteID);
 
+            //<remark 2020/11/05>
+            cmd.Parameters.AddWithValue("@True_StockDate", entity.True_StockDate);
+            cmd.Parameters.AddWithValue("@True_Quantity", entity.True_Quantity);
+            //</remark 202/11/05>
             cmd.Parameters.AddWithValue("@Updated_Date", DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"));
             cmd.Connection.Open();
             cmd.ExecuteNonQuery();
@@ -1423,6 +1427,10 @@ namespace Common
                 cmd.Parameters.AddWithValue("@makerDate", entity.makerDate);
                 cmd.Parameters.AddWithValue("@reflectDate", entity.reflectDate);
                 cmd.Parameters.AddWithValue("@siteCd", entity.sitecode);
+                //<remark 2020/11/05>
+                cmd.Parameters.AddWithValue("@True_StockDate", entity.True_StockDate);
+                cmd.Parameters.AddWithValue("@True_Quantity", entity.True_Quantity);
+                //</remark 202/11/05>
                 cmd.CommandTimeout = 600;
                 cmd.Connection.Open();
                 cmd.ExecuteNonQuery();
