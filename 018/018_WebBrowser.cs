@@ -134,7 +134,7 @@ namespace _018日直_ニチナオ_
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt018 = fun.GetDatatable("018");
-                    dt018 = fun.GetOrderData(dt018, "https://1908.nichinao.com/shop/g/g", "018", string.Empty);
+                    //dt018 = fun.GetOrderData(dt018, "https://1908.nichinao.com/shop/g/g", "018", string.Empty);
                 }
                 else
                     dt018 = fun.GetRerunData("018");
@@ -282,6 +282,10 @@ namespace _018日直_ニチナオ_
                     {
                         entity.stockDate = dt018.Rows[i]["入荷予定"].ToString();
                         entity.qtyStatus = dt018.Rows[i]["在庫情報"].ToString();
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                     }
                     else
                     {
@@ -292,6 +296,10 @@ namespace _018日直_ニチナオ_
                         entity.stockDate = "2100-02-01";
                         //fun.Qbei_ErrorInsert(18, fun.GetSiteName("018"), "Item doesn't Exists!", entity.janCode, entity.orderCode, 2, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "018");
                         //2018/01/10 End
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                     }
                 }
                 else
@@ -321,6 +329,12 @@ namespace _018日直_ニチナオ_
                         //if (qtypath.Contains("予約"))
                         //{
                         HtmlNode node = hdoc.DocumentNode.SelectSingleNode("div/div[2]/div/div[3]/div/table/tbody/tr/td[2]/table[1]/tbody/tr[8]/td");
+                        //<remark 2021/01/06>
+                        if (node != null)
+                        { entity.True_StockDate = node.InnerText; }
+                        else { entity.True_StockDate = "項目無し"; }
+                        entity.True_Quantity = qtypath;
+                        //</remark 2021/01/06>
                         if (node != null)
                         {
                             if (node.InnerText.Contains("次回入荷"))
