@@ -287,6 +287,10 @@ namespace _87ダートフリーク
                         entity.stockDate = "2100-02-01";
                         entity.price = dt087.Rows[i]["下代"].ToString();
                     }
+                    //<remark 2021/01/06>
+                    entity.True_StockDate = "Not Found";
+                    entity.True_Quantity = "Not Found";
+                    //</remark 2021/01/06>
                     fun.Qbei_Inserts(entity);
                 }
                 else
@@ -336,6 +340,10 @@ namespace _87ダートフリーク
                             //    fun.Qbei_Inserts(entity);
                             //}
                             //</ reamark 2020 / 05 / 25 End >
+                            //<remark 2021/01/06>
+                            entity.True_StockDate = "項目無し";
+                            entity.True_Quantity = qtypath;
+                            //</remark 2021/01/06>
                             if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                             {
                                 fun.RerunOrder(entity);
