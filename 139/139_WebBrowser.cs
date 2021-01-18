@@ -310,7 +310,7 @@ namespace _139
                 //</remark 2020/10/21 End>
                 if (intCnt < dt139.Rows.Count)
                 {
-                    entity.orderCode = dt139.Rows[intCnt]["発注コード"].ToString();                                            
+                    entity.orderCode = dt139.Rows[intCnt]["発注コード"].ToString();
                     webBrowser1.Navigate(objCom.url + "item/" + entity.orderCode);
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Item);
                 }
@@ -345,6 +345,7 @@ namespace _139
             try
             {
                 //int intLCnt = 0;
+                DateTime dt;//<remark Add Logic for Datetime 2021/01/08 />
                 DataTable Check_Ordercode = dt139.AsEnumerable().Where(y => (y["発注コード"].Equals(entity.orderCode))).CopyToDataTable();
                 int Amount_Order = Check_Ordercode.Rows.Count;
                 foreach (DataRow Check_Rows in Check_Ordercode.Rows)
@@ -377,6 +378,10 @@ namespace _139
                         entity.purchaseURL = "https://www.wave-one.com/oroshi/item/" + entity.orderCode + "/";
                         entity.qtyStatus = "empty";
                         entity.stockDate = "2100-02-01";
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                     }
                     else
                     {
@@ -400,6 +405,10 @@ namespace _139
                             {
                                 entity.qtyStatus = "empty";
                                 entity.stockDate = "2100-02-01";
+                                //<remark 2021/01/06>
+                                entity.True_StockDate = "項目無し";
+                                entity.True_Quantity = "売り切れました";
+                                //</remark 2021/01/06>
                             }
                             else
                             {
@@ -414,6 +423,10 @@ namespace _139
                                     {
                                         entity.qtyStatus = "empty";
                                         entity.stockDate = "2100-02-01";
+                                        //<remark 2021/01/06>
+                                        entity.True_StockDate = "Not Found";
+                                        entity.True_Quantity = "Not Found";
+                                        //</remark 2021/01/06>
                                     }
                                     else
                                     {
@@ -436,6 +449,18 @@ namespace _139
                                         }
                                         //entity.stockDate = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[4]").InnerText).SingleOrDefault();
                                         entity.stockDate = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[4]").InnerHtml).SingleOrDefault();
+                                        //<remark 2021/01/06>
+                                        if (entity.stockDate == "" || entity.stockDate == "&nbsp;")
+                                        {
+                                            entity.True_StockDate = "項目無し";
+                                            entity.True_Quantity = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[2]").InnerText).SingleOrDefault(); ;
+                                        }
+                                        else
+                                        {
+                                            entity.True_StockDate = entity.stockDate;
+                                            entity.True_Quantity = b.Where(r => r.SelectNodes("td") != null && r.SelectSingleNode("td[1]").InnerText.Equals(strSize)).Select(z => z.SelectSingleNode("td[2]").InnerText).SingleOrDefault(); ;
+                                        }
+                                        //</remark 2021/01/06>
                                         if (!String.IsNullOrEmpty(entity.stockDate))
                                         {
                                             //strData = entity.stockDate.Split(new char[] { '/', '(' }, StringSplitOptions.RemoveEmptyEntries);
@@ -449,6 +474,14 @@ namespace _139
                                                 strData = temp.ToString().Split(new char[] { '/', '(' }, StringSplitOptions.RemoveEmptyEntries);
                                                 //entity.stockDate = (int.Parse(strData[0]) < DateTime.Now.Month) ? (int.Parse(strData[0]) == 0) ? "2100-01-01" : (DateTime.Now.Year + 1).ToString() + "-" + strData[0].PadLeft(2, '0') + "-" + strData[1].PadLeft(2, '0') : DateTime.Now.Year.ToString() + "-" + strData[0].PadLeft(2, '0') + "-" + strData[1].PadLeft(2, '0');
                                                 entity.stockDate = DateTime.Now.Year.ToString() + "-" + strData[0].PadLeft(2, '0') + "-" + strData[1].PadLeft(2, '0');
+                                                //<remark Add Logic for Plus one year 2021/01/06 Start>
+                                                dt = Convert.ToDateTime(entity.stockDate);
+                                                if (dt <= (DateTime.Now))
+                                                {
+                                                    dt = dt.AddYears(1);
+                                                }
+                                                entity.stockDate = dt.ToString("yyyy-MM-dd");
+                                                //</remark 2021/01/06 End>
                                             }
                                         }
                                         //2018-06-21 Start 
