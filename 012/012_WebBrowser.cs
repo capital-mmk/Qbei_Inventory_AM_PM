@@ -134,7 +134,7 @@ namespace _12カワシマ
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt012 = fun.GetDatatable("012");
-                    dt012 = fun.GetOrderData(dt012, "https://www.riobike.com/shop/g/g", "012", string.Empty);
+                    //dt012 = fun.GetOrderData(dt012, "https://www.riobike.com/shop/g/g", "012", string.Empty);
                 }
                 else
                     dt012 = fun.GetRerunData("012");
@@ -297,6 +297,10 @@ namespace _12カワシマ
                             entity.stockDate = "2100-02-01";
                             entity.price = dt012.Rows[i]["下代"].ToString();
                         }
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                         fun.Qbei_Inserts(entity);
                     }
                     else
@@ -324,6 +328,11 @@ namespace _12カワシマ
                             {
                                 entity.stockDate = "2100-02-01";
                                 entity.qtyStatus = "empty";
+
+                                //<remark 2020/01/06>
+                                entity.True_StockDate = "項目無し";
+                                entity.True_Quantity = alt;
+                                //</remark 2021/01/06>
                             }
                             else
                             {
@@ -333,7 +342,12 @@ namespace _12カワシマ
                                 entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") || alt.Contains("×") || alt.Contains("終了") || alt.Equals("×(終了)") ? "empty" : "unknown status";
                                 //entity.stockDate = alt.Equals("○") || alt.Equals("×") ? "2100-01-01" : alt.Equals("△") || alt.Equals("終了") || alt.Equals("×(終了)") ? "2100-02-01" : "unknown date";
                                 entity.stockDate = alt.Equals("○") ? "2100-01-01" : alt.Equals("△") || alt.Equals("×") || alt.Equals("終了") || alt.Equals("×(終了)") ? "2100-02-01" : "unknown date";//<remark Change Logic of Stockdate 2020/07/27 />
-                                //</remark 2020/07/21 End>
+                                                                                                                                                                                                  //</remark 2020/07/21 End>
+
+                                //<remark 2021/01/06>
+                                entity.True_StockDate = "項目無し";
+                                entity.True_Quantity = alt;
+                                //</remark 2021/01/06>
                             }
                         }
                     }
