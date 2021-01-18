@@ -309,6 +309,10 @@ namespace _46トライスポーツ
                             entity.stockDate = "2100-02-01";
                         }
                         entity.purchaseURL = fun.url;
+                        //<remark 2021/01/06>
+                        entity.True_StockDate = "Not Found";
+                        entity.True_Quantity = "Not Found";
+                        //</remark 2021/01/06>
                         fun.Qbei_Inserts(entity);
                         if (i < dt046.Rows.Count - 1)
                         {
@@ -424,7 +428,10 @@ namespace _46トライスポーツ
                 //    fun.Qbei_Inserts(entity);
                 //}
                 //</ reamark 2020 / 05 / 25 End >
-
+                //<remark 2021/01/06>
+                entity.True_StockDate = "項目無し";
+                entity.True_Quantity = alt;
+                //</remark 2021/01/06>
                 if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                 {
                     fun.RerunOrder(entity);
