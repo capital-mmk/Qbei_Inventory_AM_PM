@@ -554,11 +554,19 @@ namespace _016ライトウェイ
                                             }
                                             entity.stockDate = DateTime.Parse(entity.stockDate).ToString("yyyy-MM-dd");
                                         }
+                                        //<remark 2021/01/06>
+                                        entity.True_StockDate = date;
+                                        entity.True_Quantity = str[0];
+                                        //</remark 2021/01/06>
                                     }
                                     else
                                     {
                                         entity.stockDate = "2100-01-01";
                                         entity.stockDate = DateTime.Parse(entity.stockDate).ToString("yyyy-MM-dd");
+                                        //<remark 2021/01/06>
+                                        entity.True_StockDate = "項目無し";
+                                        entity.True_Quantity = qty;
+                                        //</remark 2021/01/06>
                                     }
                                     //</remark 13/1/2020 End>
 
@@ -613,6 +621,10 @@ namespace _016ライトウェイ
                                     entity.qtyStatus = "empty";
                                     entity.stockDate = "2100-02-01";
                                     entity.price = dt016.Rows[counts]["下代"].ToString();
+                                    //<remark 2021/01/06>
+                                    entity.True_StockDate = "Not Found";
+                                    entity.True_Quantity = "Not Found";
+                                    //</remark 2021/01/06>
                                     //}
                                     //</remark 2020/06/02 end>
                                     fun.Qbei_Inserts(entity);
