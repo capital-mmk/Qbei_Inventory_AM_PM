@@ -316,7 +316,7 @@ namespace _13ミズタニ
             entity.janCode = dt013.Rows[i]["JANコード"].ToString();
             entity.partNo = dt013.Rows[i]["自社品番"].ToString();
             entity.makerDate = fun.getCurrentDate();
-            entity.reflectDate = dt013.Rows[i]["最終反映日"].ToString();       
+            entity.reflectDate = dt013.Rows[i]["最終反映日"].ToString();
             entity.orderCode = dt013.Rows[i]["発注コード"].ToString().Trim();
             //entity.orderCode = fun.ReplaceOrderCode(entity.orderCode, new string[] {"在庫限り発注禁止", "在庫処分/inquiry/", "在庫処分/empry/-", "在庫処分good", "在庫処分empryinquiry", "在庫処分/empty/", "在庫処分small", 
             //                                                                         "在庫限り発注禁止inquiry", "在庫処分/empry/", "在庫処分empry", "東特価のため完売", "在庫処分small", 
@@ -337,6 +337,10 @@ namespace _13ミズタニ
                 }
                 else
                 { entity.stockDate = "2100-02-01"; }
+                //<remark 2021/01/06>
+                entity.True_StockDate = "Not Found";
+                entity.True_Quantity = "Not Found";
+                //</remark 2021/01/06>
                 fun.Qbei_Inserts(entity);
             }
 
@@ -392,6 +396,13 @@ namespace _13ミズタニ
                                         entity.stockDate = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[" + j + "]/td[6]").InnerText;
                                     colorpath = hdoc.DocumentNode.SelectSingleNode("/tbody/tr[" + j + "]/td[5]");
                                     color = colorpath.GetAttributeValue("style", string.Empty);
+                                    //<remark 2021/01/06>
+                                    if (entity.stockDate == "&nbsp;")
+                                    { entity.True_StockDate = string.Empty; }
+                                    else
+                                    { entity.True_StockDate = entity.stockDate; }
+                                    entity.True_Quantity = qty;
+                                    //</remark 2021/01/06>
                                     break;
                                 }
 
@@ -402,6 +413,10 @@ namespace _13ミズタニ
                                 entity.price = dt013.Rows[i]["下代"].ToString();
                                 entity.qtyStatus = "empty";
                                 entity.stockDate = "2100-02-01";
+                                //<remark 2021/01/06>
+                                entity.True_StockDate = "Not Found";
+                                entity.True_Quantity = "Not Found";
+                                //</remark 2021/01/06>
                             }
                         }
                         //if (intCnt > 1)
@@ -450,6 +465,10 @@ namespace _13ミズタニ
                             if (qty.Equals("▲") || qty.Equals("×") || qty.Equals("★") || qty.Equals("？"))
                                 entity.stockDate = "2100-02-01";
                             //</remark>
+
+                            //<remark 2021/01/06>                         
+                            entity.True_Quantity = qty + "(red)";
+                            //</remark 2021/01/06>
                         }
                         else
                         {
@@ -588,7 +607,7 @@ namespace _13ミズタニ
                         //}
                         //</ reamark 2020 / 05 / 25 End >
 
-                        if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus .Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity .stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                        if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
                         {
                             fun.RerunOrder(entity);
                         }
