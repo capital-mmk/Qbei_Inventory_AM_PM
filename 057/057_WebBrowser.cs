@@ -66,13 +66,13 @@ namespace _57モトクロス
         ///</remark>
         private void testflag()
         {
-        	try
-        	{
-	            qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
-	            qe.site = 57;
-	            qe.flag = 1;
-	            DataTable dtflag = fun.SelectFlag(57);
-	            int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+            try
+            {
+                qe.starttime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                qe.site = 57;
+                qe.flag = 1;
+                DataTable dtflag = fun.SelectFlag(57);
+                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
 
                 /// <summary>
                 /// Flag Number of Check.
@@ -82,26 +82,26 @@ namespace _57モトクロス
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
                 if (flag == 0)
-	            {
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
+                {
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
 
                 ///<remark>
                 ///when flag is 1,To Continue to StartRun Process.
                 ///</remark>
                 else if (flag == 1)
-	            {
-	                fun.deleteData(57);
-	                fun.ChangeFlag(qe);
-	                StartRun();
-	            }
-	            else
-	            {
-	            	Application.Exit();
+                {
+                    fun.deleteData(57);
+                    fun.ChangeFlag(qe);
+                    StartRun();
+                }
+                else
+                {
+                    Application.Exit();
                     Environment.Exit(0);
-	            }
-	        }
+                }
+            }
             catch (Exception ex)
             {
                 fun.WriteLog(ex, "057-");
@@ -200,7 +200,7 @@ namespace _57モトクロス
             {
                 string janCode = dt057.Rows[0]["JANコード"].ToString();
                 string orderCode = dt057.Rows[0]["発注コード"].ToString();
-                fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");                
+                fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), ex.Message, janCode, orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");
                 fun.WriteLog(ex, "057-", janCode, orderCode);
 
                 Application.Exit();
@@ -213,30 +213,30 @@ namespace _57モトクロス
         /// </summary>
         private void webBrowser1_Login(object sender, WebBrowserDocumentCompletedEventArgs e)
         {
-			try
-			{
-	            webBrowser1.DocumentCompleted -= webBrowser1_Login;
-	            webBrowser1.ScriptErrorsSuppressed = true;
-	            string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
+            try
+            {
+                webBrowser1.DocumentCompleted -= webBrowser1_Login;
+                webBrowser1.ScriptErrorsSuppressed = true;
+                string body = webBrowser1.Document.GetElementsByTagName("body")[0].InnerText;
 
                 /// <remark>
                 /// To Check of Condition at WebPage.
                 /// </remark>
                 if (body.Contains("パスワードが必要です。") || body.Contains("得意先コードに誤りがあります。再入力してください。") || body.Contains("得意先コードが必要です"))
-	            {
-	                fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");
-	                fun.WriteLog("Login Failed", "057-");
-	                
+                {
+                    fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), "Login Failed", entity.janCode, entity.orderCode, 1, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");
+                    fun.WriteLog("Login Failed", "057-");
+
                     Application.Exit();
                     Environment.Exit(0);
-	            }
-	            else
-	            {
-	                fun.WriteLog("Login success             ------", "057-");
-	                webBrowser1.Navigate(fun.url + "/Member/SyohinSearch.aspx");
-	                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
-	            }
-	        }
+                }
+                else
+                {
+                    fun.WriteLog("Login success             ------", "057-");
+                    webBrowser1.Navigate(fun.url + "/Member/SyohinSearch.aspx");
+                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_WaitForSearchPage);
+                }
+            }
             catch (Exception ex)
             {
                 string janCode = dt057.Rows[0]["JANコード"].ToString();
@@ -295,8 +295,8 @@ namespace _57モトクロス
             catch (Exception ex)
             {
                 string janCode = dt057.Rows[i]["JANコード"].ToString();
-                fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");                
-                fun.WriteLog(ex, "057-", janCode, orderCode);                
+                fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), ex.Message, janCode, orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");
+                fun.WriteLog(ex, "057-", janCode, orderCode);
 
                 webBrowser1.Navigate(fun.url + "/Member/SyohinSearch.aspx");
                 webBrowser1.ScriptErrorsSuppressed = true;
@@ -344,17 +344,21 @@ namespace _57モトクロス
                         entity.stockDate = "2100-02-01";
                         entity.price = dt057.Rows[i]["下代"].ToString();
                     }
+                    //<remark 2021/01/06>
+                    entity.True_StockDate = "Not Found";
+                    entity.True_Quantity = "Not Found";
+                    //</remark 2021/01/06>
                     fun.Qbei_Inserts(entity);
                 }
                 else
                 {
                     try
-                    {                      
+                    {
                         if ((fun.GetElement("span", "MainContent_gvSyohin_lblzaikojokyo_0", "ID", webBrowser1) == null) && (fun.GetElement("span", "MainContent_gvSyohin_lblnyukayotei_0", "ID", webBrowser1) == null))
                         {
                             fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");
                             fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "057-");
-                            
+
                             Application.Exit();
                             Environment.Exit(0);
                         }
@@ -376,6 +380,18 @@ namespace _57モトクロス
                             string month = string.Empty;
                             string year = string.Empty;
 
+                            //<remark 2021/01/06>
+                            if (entity.stockDate == null || entity.stockDate == "")
+                            {
+                                entity.True_StockDate = "項目無し";
+                                entity.True_Quantity = qty;
+                            }
+                            else
+                            {
+                                entity.True_StockDate = entity.stockDate;
+                                entity.True_Quantity = qty;
+                            }
+                            //</remark 2021/01/06>
                             if (qty.Contains("×"))
                             {
                                 entity.stockDate = "2100-02-01";
@@ -475,7 +491,7 @@ namespace _57モトクロス
                     }
                     catch (Exception ex)
                     {
-                        fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");                        
+                        fun.Qbei_ErrorInsert(57, fun.GetSiteName("057"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "057");
                         fun.WriteLog(ex, "057-", entity.janCode, entity.orderCode);
                     }
                 }
