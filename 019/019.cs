@@ -292,9 +292,18 @@ namespace _019深谷_フカヤ_
                                         }
                                         catch
                                         {
-                                            Thread.Sleep(10000);
-                                            qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[2]/td[5]/span[2]")).Text;
+                                            try
+                                            {
+                                                Thread.Sleep(2000);
+                                                qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[2]/td[5]/span[2]")).Text;
+                                            }
+                                            catch
+                                            {
+                                                Thread.Sleep(2000);
+                                                qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[2]/td[5]/span")).Text;
+                                            }
                                         }
+                                        //</remark 2020/1/29 End>
                                     }
 
                                     //<remark>
