@@ -274,7 +274,7 @@ namespace _124_Mizutani
                 if (i < dt124.Rows.Count - 1)
                 {
                     orderCode = dt124.Rows[++i]["発注コード"].ToString().Trim();
-
+                    
 
 
 
@@ -323,6 +323,7 @@ namespace _124_Mizutani
             entity.reflectDate = dt124.Rows[i]["最終反映日"].ToString();
 
             entity.orderCode = dt124.Rows[i]["発注コード"].ToString().Trim();
+      
 
 
 
