@@ -318,14 +318,12 @@ namespace _143
             string strUrl = string.Empty;
             webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemProcessing);
             entity = new Qbei_Entity();
-
             entity.janCode = dt143.Rows[i]["JANコード"].ToString();
             entity.partNo = dt143.Rows[i]["自社品番"].ToString();
             entity.makerDate = fun.getCurrentDate();
             entity.reflectDate = dt143.Rows[i]["最終反映日"].ToString();
             entity.orderCode = dt143.Rows[i]["発注コード"].ToString();
-
-            entity.purchaseURL = fun.url + "/goods/goods_list.html";
+            entity.purchaseURL = fun.url + "/goods/goods_list.html?search_C_sSyohinCd_item=" + entity.orderCode;
             entity.siteID = 143;
             entity.sitecode = "143";
 
