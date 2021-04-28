@@ -203,7 +203,7 @@ namespace _916_Chrome
                                 entity.makerDate = fun.getCurrentDate();
                                 entity.reflectDate = dt916.Rows[i]["最終反映日"].ToString();
                                 entity.orderCode = dt916.Rows[i]["発注コード"].ToString();
-                                entity.purchaseURL = "https://btob.asahi-wsd.jp/website/asahi/product/list";
+                                entity.purchaseURL = "https://btob.asahi-wsd.jp/website/asahi/product/list?product_code=" + entity.orderCode;
 
                                 //<remark>
                                 //Check to Ordercode
