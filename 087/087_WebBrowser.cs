@@ -234,8 +234,7 @@ namespace _87ダートフリーク
                 else
                 {
                     fun.WriteLog("Login success             ------", "087-");
-                    //orderCode = dt087.Rows[++i]["発注コード"].ToString();
-                    orderCode = "00.5215.009.000";
+                    orderCode = dt087.Rows[++i]["発注コード"].ToString();
                     webBrowser1.Navigate(fun.url + "/search_form.php?dfhinbanA=&dfhinbanB=&textsearch=&cataloghinban=" + orderCode + "&submitall=submit");
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
                 }
