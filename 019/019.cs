@@ -199,12 +199,12 @@ namespace _019深谷_フカヤ_
                     {
                         if (i < Lastrow)
                         {
-                            Thread.Sleep(2000);//<reamark 追加　10/09/2020 />
                             string od;
                             //od = dt019.Rows[i]["JANコード"].ToString();//<Edit Logic for Search 2021/03/24 />
                             od = dt019.Rows[i]["発注コード"].ToString();
                             //chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&content1=" + od);//<Edit Logic for Search 2021/03/24 />
                             chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
+                            Thread.Sleep(2000);//<reamark 追加　18/05/2021 />
 
                             entity = new Qbei_Entity();
                             entity.siteID = 19;
