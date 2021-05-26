@@ -360,9 +360,23 @@ namespace Common
                         {
                             dtOrder = dtTemp.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
                         }
-                        //Check (ステータス変更日+6) <= today
-                        var notRun = dtOrder.AsEnumerable().Where(x => x.Field<string>("在庫情報").Contains("empty") && x.Field<string>("ステータス変更日") != null && DateTime.Parse(x.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date);
+                        //Check (ステータス変更日+6) <= today   
+
+                        //<remark ９ヶ月前の　データーについて、更新ロジック　2020-01-30 Start>
+                        ////2018-07-04 Start
+                        ////var notRun = dtOrder.AsEnumerable().Where(x => x.Field<string>("在庫情報").Contains("empty") && x.Field<string>("ステータス変更日") != null && DateTime.Parse(x.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-6).Date);
+                        //var notRun = dtOrder.AsEnumerable().Where(x => x.Field<string>("在庫情報").Contains("empty") && x.Field<string>("ステータス変更日") != null && DateTime.Parse(x.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date);
+                        ////2018-07-04 End
+                        ////2018-08-29 Start
+                        //var empty = notRun.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫更新中止")));
+                        //var select = empty.AsEnumerable().Select(x =>( x.Field<string>("発注コード").Contains("在庫更新中止")));
+                        //dtNotRun = empty.Any() ? empty.CopyToDataTable() : null;
+                        ////2018-08-29 End
+                        //// dtNotRun = notRun.Any() ? notRun.CopyToDataTable() : null;
+                        //var notRun = dtOrder.AsEnumerable().Where(x => x.Field<string>("在庫情報").Contains("empty") && x.Field<string>("ステータス変更日") != null && x.Field<string>("入荷予定") == "2100-02-01" && DateTime.Parse(x.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date);//<remark Edit Logic for 18ヶ月前の　データー 2021/05/26 />
+                        var notRun = dtOrder.AsEnumerable().Where(x => x.Field<string>("在庫情報").Contains("empty") && x.Field<string>("ステータス変更日") != null && x.Field<string>("入荷予定") == "2100-02-01" && DateTime.Parse(x.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-18).Date);
                         dtNotRun = notRun.Any() ? notRun.CopyToDataTable() : null;
+                        //</remark 2020-01-30 End>
                         if (dtNotRun != null)
                         {
                             //Save Data into Qbei_ErrorLog
