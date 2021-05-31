@@ -296,8 +296,9 @@ namespace _019深谷_フカヤ_
                                     {
                                         for (int i = 1; i <= n; i++)
                                         {
-                                            if (chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[2]/p[2]")).Text.Equals(entity.orderCode))
-                                            {                                                
+                                            if (chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[2]/p[3]")).Text.Equals("JAN:" + entity.janCode))
+                                            //if (chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[2]/p[2]")).Text.Equals(entity.orderCode))//<remark Edit Logic for check to jancode 2021/05/27 />
+                                            {
                                                 //<remark>
                                                 //Check to Quantity
                                                 //</remark>      
@@ -409,16 +410,24 @@ namespace _019深谷_フカヤ_
                                         }
                                         //</remark 2021/05/11 End>
 
+                                        //<remark Add Logic for Check to jancode 2021/05/27 Start>
                                         //<remark Add Logic 2020/05/30 />
                                         if (entity.qtyStatus != "unknown status")
                                         {
-                                            if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                                            if (entity.qtyStatus != null)
                                             {
-                                                fun.RerunOrder(entity);
+                                                if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                                                {
+                                                    fun.RerunOrder(entity);
+                                                }
+                                                else
+                                                {
+                                                    fun.Qbei_Inserts(entity);
+                                                }
                                             }
                                             else
                                             {
-                                                fun.Qbei_Inserts(entity);
+                                                fun.Qbei_ErrorInsert(19, fun.GetSiteName("019"), "Jancode doesn't exit!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "019");
                                             }
                                         }
                                         else
@@ -426,6 +435,7 @@ namespace _019深谷_フカヤ_
                                             fun.Qbei_ErrorInsert(19, fun.GetSiteName("019"), "Item doesn't Check!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "019");
                                         }
                                         //<remark Add Logic 2020/05/30 />
+                                        //</remark 2021/05/27 End>
                                     }
                                     //<remark>
                                     //Insert to QbeiTable of Statuss
