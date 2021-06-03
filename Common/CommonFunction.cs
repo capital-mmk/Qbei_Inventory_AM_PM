@@ -265,8 +265,9 @@ namespace Common
                             dtTemp = runData.Any() ? runData.CopyToDataTable() : null;
                         }
                     }
-
-                    dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");
+                    //
+                    //dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");<remark Edit Logic for ordercode 2021/04/05 />
+                    dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
                     if (dr.Count() > 0)
                     {
                         if (!shopID.Equals("036"))
@@ -274,7 +275,8 @@ namespace Common
                             /// <remark>
                             /// Save Data into Qbei_ErrorLog
                             /// </remark>
-                            DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード='-' OR 発注コード= '--'").CopyToDataTable();
+                            //DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード='-' OR 発注コード= '--'").CopyToDataTable();<remark Edit Logic for ordercode 2021/04/05 />
+                            DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード='-' OR 発注コード= '--'OR 発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
                             dtBlankOrder.Columns.Add(dc);
                             int col = dtBlankOrder.Rows.Count;
                             xml = DataTableToXml(dtBlankOrder);
@@ -390,7 +392,7 @@ namespace Common
                             cmd.CommandType = CommandType.StoredProcedure;
                             cmd.Parameters.AddWithValue("@xml", xml);
                             cmd.Parameters.AddWithValue("@sitename", GetSiteName(shopID));
-                            cmd.Parameters.AddWithValue("@Description", "Item doesn't Run!");
+                            cmd.Parameters.AddWithValue("@Description", "Item doesn't Run!(18M)");
                             cmd.Parameters.AddWithValue("@ErrorType", 6);
                             cmd.Parameters.AddWithValue("@SiteCode", shopID);
                             cmd.CommandTimeout = 600;
@@ -406,12 +408,18 @@ namespace Common
                         //dtOrder = runData.Any() ? runData.CopyToDataTable() : null;
                         //</remark 2021/04/23 End>
 
+                        //<remark 18ヶ月前の　データーについて、更新ロジック　2021-06-03 Start> 
                         //<remark ９ヶ月前の　データーについて、更新ロジック　2020-01-30 Start>                         
-                        dtOrder.AsEnumerable().Where(r => (DateTime.Parse(r.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date))
+                        // dtOrder.AsEnumerable().Where(r => (DateTime.Parse(r.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date))
+                        //.Select(r => r["入荷予定"] = "2100-02-01").ToList();
+                        // dtOrder.AsEnumerable().Where(r => (DateTime.Parse(r.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date))
+                        //.Select(r => r["在庫情報"] = "empty").ToList();
+                        dtOrder.AsEnumerable().Where(r => (DateTime.Parse(r.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-18).Date))
                        .Select(r => r["入荷予定"] = "2100-02-01").ToList();
-                        dtOrder.AsEnumerable().Where(r => (DateTime.Parse(r.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-9).Date))
+                        dtOrder.AsEnumerable().Where(r => (DateTime.Parse(r.Field<string>("ステータス変更日").ToString()) <= DateTime.Now.AddMonths(-18).Date))
                        .Select(r => r["在庫情報"] = "empty").ToList();
                         //</remark 2020-01-30 End>
+                        //</remark 2021-06-03 End>
 
                         //<remark Add Logic for Siteid-110 2021/04/09 Start>
                         if (shopID.Equals("110"))
