@@ -186,7 +186,7 @@ namespace _110_Chrome
                         {
                             if (i < Lastrow)
                             {
-                                ordercode = dt110.Rows[i]["JANコード"].ToString();                               
+                                ordercode = dt110.Rows[i]["JANコード"].ToString();
                                 chrome.FindElement(By.ClassName("search_input")).SendKeys(ordercode);
                                 //if(chrome.FindElement(By.ClassName("search_input")).)
                                 try
@@ -213,7 +213,7 @@ namespace _110_Chrome
                                 //</remark>
                                 if (!string.IsNullOrWhiteSpace(entity.orderCode))
                                 {
-                                    if (!chrome.FindElement(By.Id("r_resultInfo")).GetAttribute("innerHTML").Contains("全1件"))
+                                    if (chrome.FindElement(By.Id("r_resultInfo")).GetAttribute("innerHTML").Contains("全0件"))
                                     {
                                         entity.qtyStatus = "empty";
                                         entity.stockDate = "2100-02-01";
@@ -232,25 +232,29 @@ namespace _110_Chrome
                                         {
                                             string stock = chrome.FindElement(By.ClassName("M_item-stock-instock")).Text.Trim();
                                             entity.qtyStatus = stock.Equals("○在庫あり") ? "good" : stock.Equals("△残りわずか") ? "small" : "unknown status";
+                                            entity.True_StockDate = "項目無し";
                                             entity.True_Quantity = stock;
                                         }
                                         catch
                                         {
                                             try
                                             {
+                                                Thread.Sleep(4000);
                                                 string stock = chrome.FindElement(By.ClassName("M_item-stock-smallstock")).Text.Trim();
                                                 entity.qtyStatus = stock.Equals("○在庫あり") ? "good" : stock.Equals("△残りわずか") ? "small" : "unknown status";
+                                                entity.True_StockDate = "項目無し";
                                                 entity.True_Quantity = stock;
                                             }
                                             catch
                                             {
+                                                string stock = chrome.FindElement(By.ClassName("M_item-stock-smallstock")).Text.Trim();
                                                 entity.qtyStatus = "empty";
-                                                entity.True_Quantity = "Not Found";
+                                                entity.True_StockDate = "項目無し";
+                                                entity.True_Quantity = stock;
                                             }
                                         }
-
+                                        entity.stockDate = entity.qtyStatus.Equals("good") || entity.qtyStatus.Equals("small") || entity.qtyStatus.Equals("inquiry") ? "2100-01-01" : entity.qtyStatus.Equals("empty") ? "2100-02-01" : "unknown status";
                                         string check = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/h1")).Text;
-                                        //string check = "【メーカー直送納期3 - 7日】peopleケッターサイクル14インチ　ブルーミングターコイズ";
                                         if (check.Contains("【") & check.Contains("】"))
                                         {
                                             var sp_first = check.Split('】').ToArray();
@@ -278,12 +282,12 @@ namespace _110_Chrome
                                             }
 
                                         }
-                                        else
-                                        {
-                                            entity.stockDate = "2100-01-01";
-                                            entity.True_StockDate = "Not Found";
-                                        }
-                                        
+                                        //else
+                                        //{
+                                        //    entity.stockDate = "2100-01-01";
+                                        //    entity.True_StockDate = "Not Found";
+                                        //}
+
                                         if (entity.price == null || entity.qtyStatus == null || entity.stockDate == null)
                                         {
                                             entity.qtyStatus = "empty";
@@ -300,22 +304,35 @@ namespace _110_Chrome
                                             d = d.AddYears(1);
                                         }
                                         entity.stockDate = d.ToString("yyyy-MM-dd");
-                                        if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                                        if (entity.qtyStatus != "unknown status")
                                         {
-                                            fun.RerunOrder(entity);
+                                            if (entity.qtyStatus != null)
+                                            {
+                                                if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
+                                                {
+                                                    fun.RerunOrder(entity);
+                                                }
+                                                else
+                                                {
+                                                    fun.Qbei_Inserts(entity);
+                                                }
+                                            }
+                                            else
+                                            {
+                                                fun.Qbei_ErrorInsert(110, fun.GetSiteName("110"), "entity.qtyStatus is null!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "110");
+                                            }
                                         }
                                         else
                                         {
-                                            fun.Qbei_Inserts(entity);
+                                            fun.Qbei_ErrorInsert(110, fun.GetSiteName("110"), "entity.qtyStatus is unknown status!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "110");
                                         }
                                     }
                                 }
+                                else
+                                {
+                                    fun.Qbei_ErrorInsert(110, fun.GetSiteName("110"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "110");
+                                }
                             }
-                            else
-                            {
-                                fun.Qbei_ErrorInsert(110, fun.GetSiteName("110"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "110");
-                            }
-
                         }
                         qe.site = 110;
                         qe.flag = 2;
