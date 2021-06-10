@@ -141,7 +141,7 @@ namespace _110_Chrome
             try
             {
                 var chromeOptions = new ChromeOptions();
-                chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";//<Add Logic for Chrome Path 2021/05/24 />
+                chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
                 using (IWebDriver chrome = new ChromeDriver(chromeOptions))
                 {
                     DataTable dt = new DataTable();
@@ -157,6 +157,7 @@ namespace _110_Chrome
                     fun.url = dt.Rows[0]["Url"].ToString();
 
                     chrome.Url = fun.url;
+                    Thread.Sleep(4000);
                     chrome.FindElement(By.XPath("/html/body/center/div/div[1]/div/div/div[2]/ul/li/a")).Click();
                     string username = dt.Rows[0]["UserName"].ToString();
                     chrome.FindElement(By.Name("id")).SendKeys(username);
