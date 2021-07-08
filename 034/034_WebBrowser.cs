@@ -125,7 +125,7 @@ namespace _34シマノ
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt034 = fun.GetDatatable("034");
-                    dt034 = fun.GetOrderData(dt034, "https://sips.shimano.co.jp/front/g/g", "034", string.Empty);
+                    //dt034 = fun.GetOrderData(dt034, "https://sips.shimano.co.jp/front/g/g", "034", string.Empty);//<remark Close Logic of OnceAweek 2021/07/08 />
                 }
                 else
                     dt034 = fun.GetRerunData("034");
