@@ -484,7 +484,8 @@ namespace _13ミズタニ
                         //entity.stockDate = color.Contains("red") ? "2100-02-01" : (stockDate == "-" || string.IsNullOrWhiteSpace(stockDate) || stockDate.Equals("&nbsp;")) ? "2100-01-01" : stockDate;
                         //<remark 12/13/2019更新　start>
                         //if (entity.stockDate.Contains("月中旬") || entity.stockDate.Contains("月上旬"))
-                        if (entity.stockDate.Contains("月上旬") || entity.stockDate.Contains("月中旬") || entity.stockDate.Contains("月下旬") || entity.stockDate.Contains("月予定"))
+                        //if (entity.stockDate.Contains("月上旬") || entity.stockDate.Contains("月中旬") || entity.stockDate.Contains("月下旬") || entity.stockDate.Contains("月予定"))//<remark Edit Logic for Stockdate 2021/07/22 />
+                        if (entity.stockDate.Contains("月上旬") || entity.stockDate.Contains("月中旬") || entity.stockDate.Contains("月下旬") || entity.stockDate.Contains("月予定") || entity.stockDate.Contains("月初旬"))
                         //</remark 12/13/2019　end>
                         {
                             entity.stockDate = entity.stockDate.Replace("次回", "").Replace("入荷", "");
@@ -493,7 +494,8 @@ namespace _13ミズタニ
                                 day = "20";
                             //<remark 12/13/2019更新　start>
                             //else if (entity.stockDate.Contains("上旬") || entity.stockDate.Contains("月予定"))
-                            else if (entity.stockDate.Contains("上旬"))
+                            //else if (entity.stockDate.Contains("上旬"))//<remark Edit Logic for Stockdate 2021/07/22 />
+                            else if (entity.stockDate.Contains("上旬") || entity.stockDate.Contains("初旬"))
                                 //</remark 12/13/2019　end>
                                 day = "10";
                             else if (entity.stockDate.Contains("下旬"))
