@@ -211,8 +211,15 @@ namespace _051スタイルバイク
                                 //    Thread.Sleep(2000);
                                 //    chrome.FindElement(By.Id("modaal-close")).Click();
                                 //}
-                                var page_no = chrome.FindElement(By.ClassName("__count")).GetAttribute("innerHTML");
-                                for (int i = 1; i <= Convert.ToInt32(page_no); ++i)
+                                //<remark Edit&Add Logic for Close Advertisments 2021/08/26 Start>
+                                //var page_no = chrome.FindElement(By.ClassName("__count")).GetAttribute("innerHTML");
+                                string page = chrome.FindElement(By.ClassName("__page-info")).GetAttribute("innerHTML").ToString();
+                                string[] page_no = page.Split('>');
+                                page = page_no[3];
+                                string[] page_last = page.Split('<');
+                                for (int i = 1; i <= Convert.ToInt32(page_last[0]); ++i)
+                                // for (int i = 1; i <= Convert.ToInt32(page_no); ++i)
+                                //</remark 2021/08/26 End>
                                 {
                                     Thread.Sleep(2000);
                                     chrome.FindElement(By.Id("modaal-close")).Click();
