@@ -1377,6 +1377,7 @@ namespace Common
                 case "015": path = @"C:\Qbei_Log\015_Download\"; break;
                 case "035": path = @"C:\Qbei_Log\035_Download\"; break;
                 case "916": path = @"C:\Qbei_Log\916_Download"; break;
+                case "037": path = @"C:\Qbei_Log\037_Download"; break;
             }
 
             string[] filelist = Directory.GetFiles(path);
