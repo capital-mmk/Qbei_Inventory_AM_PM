@@ -43,7 +43,7 @@ namespace _014_chrome
                  ///Check of args of count.
                  ///</remark>
             if (args.Count() > 0)
-            {               
+            {
                 strParam = args[0].ToString();
                 //StartRun();
                 //2019-08-14(記入)
@@ -139,6 +139,7 @@ namespace _014_chrome
                 chromeOptions.AddUserProfilePreference("download.default_directory", @"C:\Qbei_Log\014_Download\");
                 chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
                 chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
+                chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
 
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
                 //Install-Package Selenium.WebDriver.ChromeDriver -Version 74.0.3729.6
