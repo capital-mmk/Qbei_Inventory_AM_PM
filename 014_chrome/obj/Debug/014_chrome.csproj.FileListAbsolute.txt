@@ -52,14 +52,12 @@ D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_B
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_Common.dll
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_DL.dll
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.dll
-D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.Support.dll
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\LumenWorks.Framework.IO.dll
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\Common.pdb
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_BL.pdb
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_Common.pdb
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\QbeiAgencies_DL.pdb
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.xml
-D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\bin\Debug\WebDriver.Support.xml
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csprojAssemblyReference.cache
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\_014_chrome.Properties.Resources.resources
 D:\修正Qbei(20210111)\Qbei_Inventory_AM_PM\014_chrome\obj\Debug\014_chrome.csproj.GenerateResource.cache
