@@ -233,7 +233,11 @@ namespace _36PRインターナショナル
                 else
                 {
                     fun.WriteLog("Login success             ------", "036-");
-                    string purchaserURL = dt036.Rows[0]["purchaserURL"].ToString().Trim();
+                    //<remark Add Logic for Item search 2021/10/08 Start>
+                    //string purchaserURL = dt036.Rows[0]["purchaserURL"].ToString().Trim();
+                    string janCode = dt036.Rows[0]["JANコード"].ToString();
+                    string purchaserURL = "https://order.g-style.ne.jp/products/list.php?mode=search_navi_plus_linking&name=" + janCode + "&search_brand=&category_id=&pricefrom=&priceto=";
+                    //</remark 2021/10/08 End>
                     webBrowser1.Navigate(purchaserURL);
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
                 }
@@ -272,11 +276,14 @@ namespace _36PRインターナショナル
                 entity.makerDate = fun.getCurrentDate();
                 entity.reflectDate = dt036.Rows[i]["最終反映日"].ToString();
                 entity.orderCode = dt036.Rows[i]["発注コード"].ToString();
-                entity.purchaseURL = dt036.Rows[i]["purchaserURL"].ToString().Trim();
+                //entity.purchaseURL = dt036.Rows[i]["purchaserURL"].ToString().Trim();//<remark Edit Logic for Item search 2021/10/08 />
+                entity.purchaseURL = "https://order.g-style.ne.jp/products/list.php?mode=search_navi_plus_linking&name=" + entity.janCode + "&search_brand=&category_id=&pricefrom=&priceto=";
+
                 if (!string.IsNullOrWhiteSpace(entity.purchaseURL))
                 {
                     string body = webBrowser1.Document.GetElementsByTagName("html")[0].InnerText;
-                    if (body.Contains("ご指定のページはございません。"))
+                    //if (body.Contains("ご指定のページはございません。"))//<remark Edit Logic for Item Check 2021/10/08 />
+                    if (body.Contains("ご指定のページはございません。") || body.Contains("現在、商品はございません。"))
                     {
                         if (dt036.Rows[i]["入荷予定"].ToString().Contains("2100-01-10") && dt036.Rows[i]["在庫情報"].ToString().Contains("empty"))
                         {
@@ -303,136 +310,167 @@ namespace _36PRインターナショナル
                             string html = webBrowser1.Document.Body.InnerHtml;
                             HtmlAgilityPack.HtmlDocument hdoc = new HtmlAgilityPack.HtmlDocument();
                             hdoc.LoadHtml(html);
-                            if ((hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]") == null))
-                            {
-                                fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Access Denied!", entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
-                                fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "036-");
+                            //<remark Close Logic for Item search 2021/10/08 Start>
+                            //if ((hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]") == null))
+                            //{
+                            //    //fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Access Denied!", entity.janCode, entity.purchaseURL, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");
+                            //    fun.Qbei_ErrorInsert(36, fun.GetSiteName("036"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "036");//<remark Edit Logic for Log 2021/10/07 />
+                            //    fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "036-");
 
-                                Application.Exit();
-                                Environment.Exit(0);
+                            //    Application.Exit();//<remark Close Logic 2021/10/07 />
+                            //    Environment.Exit(0);//<remark Close Logic 2021/10/07 />
+                            //}
+                            //else
+                            //{
+                            //2018-04-23 Start
+                            //</remark  2021/10/08 End>
+
+                            if (!webBrowser1.Url.ToString().Equals(entity.purchaseURL))
+                            {
+                                webBrowser1.Navigate(entity.purchaseURL);
+                                webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
+                                return;
                             }
-                            else
+                            //2018-04-23 End
+
+                            //<remark 2020/1/21 　StockDateのRowチャック　Start>
+                            //strStockDate = string.Empty;
+                            //entity.price = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
+                            //entity.price = entity.price.Replace("円", string.Empty).Replace(",", string.Empty);
+                            //string qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[1]").InnerText;
+                            //entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") ? "small" : qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";
+                            //entity.price = string.Empty ;
+                            //string stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[2]";
+
+                            strStockDate = string.Empty;
+                            string qtypath;
+                            string stockpath;
+
+                            //<remark Add&Edit Logic for Item search 2021/10/08 Start>
+                            string html_price;
+                            string html_quantity;
+                            var Tables = webBrowser1.Document.GetElementsByTagName("table");
+                            foreach (HtmlElement Table in Tables)
                             {
-                                //2018-04-23 Start
-                                if (!webBrowser1.Url.ToString().Equals(entity.purchaseURL))
+                                if (Table.InnerText.Contains("在庫状況"))
                                 {
-                                    webBrowser1.Navigate(entity.purchaseURL);
-                                    webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
-                                    return;
-                                }
-                                //2018-04-23 End
+                                    var a = Table.GetElementsByTagName("TD");
+                                    html_price = a[0].InnerText;
+                                    html_quantity = a[1].InnerText;
 
-                                //<remark 2020/1/21 　StockDateのRowチャック　Start>
-                                //strStockDate = string.Empty;
-                                //entity.price = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
-                                //entity.price = entity.price.Replace("円", string.Empty).Replace(",", string.Empty);
-                                //string qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[1]").InnerText;
-                                //entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") ? "small" : qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";
-                                //entity.price = string.Empty ;
-                                //string stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[2]";
 
-                                strStockDate = string.Empty;
-                                string qtypath;
-                                string stockpath;
-                                entity.price = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
-                                if (entity.price.Contains("円"))
-                                {
-                                    entity.price = entity.price.Replace("円", string.Empty).Replace(",", string.Empty);
-                                    qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[1]").InnerText;
-                                    stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[2]";
-                                }
-                                else
-                                {
-                                    entity.price = dt036.Rows[i]["下代"].ToString();
-                                    qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
-                                    stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr/td[2]";
-                                }
-                                //entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") ? "small" : qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";
-                                entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") || qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";//<remark Change Logic of quantity 2020/07/24 />
-                                //</remark 2020/1/21 　End>
+                                    //entity.price = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
+                                    entity.price = html_price;
+                                    if (entity.price.Contains("円"))
+                                    {
+                                        entity.price = entity.price.Replace("円", string.Empty).Replace(",", string.Empty).Replace(" ", string.Empty);
+                                        //qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[1]").InnerText;
+                                        //stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[2]/td[2]";
+                                        qtypath = html_quantity;
+                                    }
+                                    else
+                                    {
+                                        entity.price = dt036.Rows[i]["下代"].ToString();
+                                        //qtypath = hdoc.DocumentNode.SelectSingleNode("div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr[1]/td[1]").InnerText;
+                                        //stockpath = "div[3]/div/div/div[2]/div/div[2]/div/div/div[2]/table/tbody/tr/td[2]";
+                                        qtypath = html_quantity;
+                                    }
+                                    //entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") ? "small" : qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";
+                                    entity.qtyStatus = qtypath.Equals("○") ? "good" : qtypath.Equals("△") || qtypath.Equals("×") || qtypath.Equals("完売") ? "empty" : "unknown status";//<remark Change Logic of quantity 2020/07/24 />
+                                                                                                                                                                                      //</remark 2020/1/21 　End>
 
-                                HtmlNodeCollection nc = hdoc.DocumentNode.SelectNodes(stockpath);
+                                    //HtmlNodeCollection nc = hdoc.DocumentNode.SelectNodes(stockpath);
 
-                                if (nc == null)
-                                {
-                                    //entity.stockDate = qtypath.Equals("○") || qtypath.Equals("△") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("限定") ? "2100/02/01" : "unknown date";
-                                    entity.stockDate = qtypath.Equals("○") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("△") || qtypath.Equals("限定") ? "2100/02/01" : "unknown date";//<remark Change Logic of stockdate 2020/07/24 />
-                                                                                                                                                                                               //<remark 2021/01/06>
-                                    entity.True_StockDate = "項目無し";
-                                    entity.True_Quantity = qtypath;
-                                    //</remark 2021/01/06>
-                                }
-                                else
-                                {
-                                    entity.stockDate = hdoc.DocumentNode.SelectSingleNode(stockpath).InnerText;
-                                    strStockDate = entity.stockDate;
-                                    //<remark 2021/01/06>
-                                    entity.True_StockDate = entity.stockDate;
-                                    entity.True_Quantity = qtypath;
-                                    //</remark 2021/01/06>
+                                    //if (nc == null)
+                                    if (!Table.InnerText.Contains("入荷時期"))
+                                    {
+                                        //entity.stockDate = qtypath.Equals("○") || qtypath.Equals("△") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("限定") ? "2100/02/01" : "unknown date";
+                                        entity.stockDate = qtypath.Equals("○") || qtypath.Equals("×") ? "2100-01-01" : qtypath.Equals("△") || qtypath.Equals("限定") ? "2100/02/01" : "unknown date";//<remark Change Logic of stockdate 2020/07/24 />
+                                                                                                                                                                                                   //<remark 2021/01/06>
+                                        entity.True_StockDate = "項目無し";
+                                        entity.True_Quantity = qtypath;
+                                        //</remark 2021/01/06>
+                                    }
+                                    else
+                                    {
+                                        //entity.stockDate = hdoc.DocumentNode.SelectSingleNode(stockpath).InnerText;
+                                        if (a.Count == 3)
+                                        {
+                                            entity.stockDate = a[2].InnerText;
+                                        }
+                                        else
+                                        {
+                                            entity.stockDate = a[3].InnerText;
+                                        }
+                                        strStockDate = entity.stockDate;
+                                        //<remark 2021/01/06>
+                                        entity.True_StockDate = entity.stockDate;
+                                        entity.True_Quantity = qtypath;
+                                        //</remark 2021/01/06>
+                                        //</remark 2021/10/08 End>
 
-                                    //<remark 2020/1/17 年月日のチャック　Start>
-                                    //if (entity.stockDate.Contains("未定") || entity.stockDate.Contains("時期未定") || entity.stockDate.Contains("18年春予定") || entity.stockDate.Contains("今季終了品") || entity.stockDate.Contains("2018年以降予定") || entity.stockDate.Contains("今季販売終了品"))
-                                    //{
-                                    //    entity.stockDate = "2100-01-01";
-                                    //}
-                                    //else if (entity.stockDate.Contains("取り寄せ商品") || entity.stockDate.Contains("取り寄せ品"))
-                                    //{
-                                    //    entity.stockDate = "2100-01-01";
-                                    //    entity.qtyStatus = "inquiry";
-                                    //}
-                                    //else if (entity.stockDate.Contains("販売終了品"))
-                                    //{
-                                    //    entity.stockDate = "2100-02-01";
-                                    //}
-                                    //else if (entity.stockDate.Contains("月頃") || entity.stockDate.Contains("頃"))
-                                    //{
-                                    //    string year = DateTime.Now.ToString("yyyy");
-                                    //    if (entity.stockDate.Contains("/"))
-                                    //    {
-                                    //        string[] m = entity.stockDate.Split('/');
-                                    //        string month = m[0].ToString();
-                                    //        string day = "30";
-                                    //        DateTime dt = Convert.ToDateTime(year + "-" + month + "-" + day);
-                                    //        entity.stockDate = dt.ToString("yyyy-MM-dd");
-                                    //    }
-                                    //    else
-                                    //    {
-                                    //        if (entity.stockDate.Contains("初旬") || entity.stockDate.Contains("上旬"))
-                                    //        {
-                                    //            entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("初旬頃入荷予定", "10").Replace("初旬頃予定", "10").Replace("上旬頃入荷予定", "10").Replace("上旬頃予定", "10");
-                                    //        }
-                                    //        else if (entity.stockDate.Contains("中旬"))
-                                    //        {
-                                    //            entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("中旬頃入荷予定", "20").Replace("中旬頃予定", "20");
-                                    //        }
-                                    //        else
-                                    //        {
-                                    //            entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("頃入荷予定", "30").Replace("頃入金予定", "30").Replace("末", "");
-                                    //            if (entity.stockDate.Contains('～') || entity.stockDate.Contains('~'))
-                                    //            {
-                                    //                if (entity.stockDate.Contains('～'))
-                                    //                {
-                                    //                    string[] arr = entity.stockDate.Split('～');
-                                    //                    entity.stockDate = year + "-" + arr[1].Replace("月", "-").Replace("頃入荷予定", "30");
-                                    //                }
-                                    //                else if (entity.stockDate.Contains('~'))
-                                    //                {
-                                    //                    string[] arr = entity.stockDate.Split('~');
-                                    //                    entity.stockDate = year + "-" + arr[1].Replace("月", "-").Replace("頃入金予定", "30");
-                                    //                }
-                                    //            }
-                                    //        }
-                                    //    }
-                                    //}
-                                    //else if (entity.stockDate.Contains("年"))
-                                    //{
-                                    //    entity.stockDate = entity.stockDate.Replace("年", "-") + entity.stockDate.Replace("月", "-").Replace("頃入荷予定", "30");
-                                    //}
+                                        //<remark 2020/1/17 年月日のチャック　Start>
+                                        //if (entity.stockDate.Contains("未定") || entity.stockDate.Contains("時期未定") || entity.stockDate.Contains("18年春予定") || entity.stockDate.Contains("今季終了品") || entity.stockDate.Contains("2018年以降予定") || entity.stockDate.Contains("今季販売終了品"))
+                                        //{
+                                        //    entity.stockDate = "2100-01-01";
+                                        //}
+                                        //else if (entity.stockDate.Contains("取り寄せ商品") || entity.stockDate.Contains("取り寄せ品"))
+                                        //{
+                                        //    entity.stockDate = "2100-01-01";
+                                        //    entity.qtyStatus = "inquiry";
+                                        //}
+                                        //else if (entity.stockDate.Contains("販売終了品"))
+                                        //{
+                                        //    entity.stockDate = "2100-02-01";
+                                        //}
+                                        //else if (entity.stockDate.Contains("月頃") || entity.stockDate.Contains("頃"))
+                                        //{
+                                        //    string year = DateTime.Now.ToString("yyyy");
+                                        //    if (entity.stockDate.Contains("/"))
+                                        //    {
+                                        //        string[] m = entity.stockDate.Split('/');
+                                        //        string month = m[0].ToString();
+                                        //        string day = "30";
+                                        //        DateTime dt = Convert.ToDateTime(year + "-" + month + "-" + day);
+                                        //        entity.stockDate = dt.ToString("yyyy-MM-dd");
+                                        //    }
+                                        //    else
+                                        //    {
+                                        //        if (entity.stockDate.Contains("初旬") || entity.stockDate.Contains("上旬"))
+                                        //        {
+                                        //            entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("初旬頃入荷予定", "10").Replace("初旬頃予定", "10").Replace("上旬頃入荷予定", "10").Replace("上旬頃予定", "10");
+                                        //        }
+                                        //        else if (entity.stockDate.Contains("中旬"))
+                                        //        {
+                                        //            entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("中旬頃入荷予定", "20").Replace("中旬頃予定", "20");
+                                        //        }
+                                        //        else
+                                        //        {
+                                        //            entity.stockDate = year + "-" + entity.stockDate.Replace("月", "-").Replace("頃入荷予定", "30").Replace("頃入金予定", "30").Replace("末", "");
+                                        //            if (entity.stockDate.Contains('～') || entity.stockDate.Contains('~'))
+                                        //            {
+                                        //                if (entity.stockDate.Contains('～'))
+                                        //                {
+                                        //                    string[] arr = entity.stockDate.Split('～');
+                                        //                    entity.stockDate = year + "-" + arr[1].Replace("月", "-").Replace("頃入荷予定", "30");
+                                        //                }
+                                        //                else if (entity.stockDate.Contains('~'))
+                                        //                {
+                                        //                    string[] arr = entity.stockDate.Split('~');
+                                        //                    entity.stockDate = year + "-" + arr[1].Replace("月", "-").Replace("頃入金予定", "30");
+                                        //                }
+                                        //            }
+                                        //        }
+                                        //    }
+                                        //}
+                                        //else if (entity.stockDate.Contains("年"))
+                                        //{
+                                        //    entity.stockDate = entity.stockDate.Replace("年", "-") + entity.stockDate.Replace("月", "-").Replace("頃入荷予定", "30");
+                                        //}
 
-                                    //<remark Add Logic for 未定 Stockedate 2021/02/18 Start>
-                                    //if (strStockDate.Contains("未定") || strStockDate.Contains("お問合せください") || strStockDate.Contains("今季") && strStockDate.Contains("終了品") || strStockDate.Contains("お問い合わせください"))//<remark Edit Logic for Stockdate 2021/03/01 />
-                                    if (strStockDate.Contains("未定") || strStockDate.Contains("お問合せください") || strStockDate.Contains("今季") && strStockDate.Contains("終了品") || strStockDate.Contains("お問い合わせください") || strStockDate.Contains("以降"))
+                                        //<remark Add Logic for 未定 Stockedate 2021/02/18 Start>
+                                        //if (strStockDate.Contains("未定") || strStockDate.Contains("お問合せください") || strStockDate.Contains("今季") && strStockDate.Contains("終了品") || strStockDate.Contains("お問い合わせください"))//<remark Edit Logic for Stockdate 2021/03/01 />
+                                        if (strStockDate.Contains("未定") || strStockDate.Contains("お問合せください") || strStockDate.Contains("今季") && strStockDate.Contains("終了品") || strStockDate.Contains("お問い合わせください") || strStockDate.Contains("以降"))
                                     {
                                         entity.stockDate = "2100-01-01";
                                         entity.qtyStatus = "empty";
@@ -677,9 +715,11 @@ namespace _36PRインターナショナル
                                     fun.RerunOrder(entity);
                                 }
                                 else
-                                    fun.Qbei_Inserts(entity);
-                                //2018-04-20 End
+                                        fun.Qbei_Inserts(entity);
+                                    //2018-04-20 End
+                                }
                             }
+                            //}
                         }
                         catch (Exception ex)
                         {
@@ -694,7 +734,11 @@ namespace _36PRインターナショナル
                 }
                 if (i < dt036.Rows.Count - 1)
                 {
-                    string purchaseURL = dt036.Rows[++i]["purchaserURL"].ToString().Trim();
+                    //<remark Add Logic for Item search 2021/10/08 Start>
+                    //string purchaseURL = dt036.Rows[++i]["purchaserURL"].ToString().Trim();
+                    string janCode = dt036.Rows[++i]["JANコード"].ToString();
+                    string purchaseURL = "https://order.g-style.ne.jp/products/list.php?mode=search_navi_plus_linking&name=" + janCode + "&search_brand=&category_id=&pricefrom=&priceto=";
+                    //</remark 2021/10/08 End>
                     webBrowser1.Navigate(purchaseURL);
                     webBrowser1.ScriptErrorsSuppressed = true;
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
@@ -736,7 +780,8 @@ namespace _36PRインターナショナル
                 entity.makerDate = fun.getCurrentDate();
                 entity.reflectDate = dt036.Rows[i]["最終反映日"].ToString();
                 entity.orderCode = dt036.Rows[i]["発注コード"].ToString();
-                entity.purchaseURL = dt036.Rows[i]["purchaserURL"].ToString().Trim();
+                //entity.purchaseURL = dt036.Rows[i]["purchaserURL"].ToString().Trim();//<remark Edit Logic for Item search 2021/10/08 />
+                entity.purchaseURL = "https://order.g-style.ne.jp/products/list.php?mode=search_navi_plus_linking&name=" + entity.janCode + "&search_brand=&category_id=&pricefrom=&priceto=";
                 if (dt036.Rows[i]["入荷予定"].ToString().Contains("2100-01-10") && dt036.Rows[i]["在庫情報"].ToString().Contains("empty"))
                 {
                     entity.qtyStatus = "empty";
@@ -749,10 +794,18 @@ namespace _36PRインターナショナル
                     entity.stockDate = "2100-02-01";
                     entity.price = dt036.Rows[i]["下代"].ToString();
                 }
+                //<remark 2021/01/06>
+                entity.True_StockDate = "Not Found";
+                entity.True_Quantity = "Not Found";
+                //</remark 2021/01/06>
                 fun.Qbei_Inserts(entity);
                 if (i < dt036.Rows.Count - 1)
                 {
-                    string purchaseURL = dt036.Rows[++i]["purchaserURL"].ToString().Trim();
+                    //<remark Add Logic for Item search 2021/10/08 Start>
+                    //string purchaseURL = dt036.Rows[++i]["purchaserURL"].ToString().Trim();
+                    string janCode = dt036.Rows[++i]["JANコード"].ToString();
+                    string purchaseURL = "https://order.g-style.ne.jp/products/list.php?mode=search_navi_plus_linking&name=" + janCode + "&search_brand=&category_id=&pricefrom=&priceto=";
+                    //</remark 2021/10/08 End>
                     webBrowser1.Navigate(purchaseURL);
                     webBrowser1.ScriptErrorsSuppressed = true;
                     webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_ItemSearch);
