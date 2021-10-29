@@ -237,41 +237,43 @@ namespace Common
                         ddr = dtTemp.Rows.Count;
                     }
                     //
-                    if (shopID.Equals("036"))
-                    {
-                        DataTable dtpblank = dtTemp.Select("purchaserURL =' ' OR purchaserURL = '' OR purchaserURL is NULL").CopyToDataTable();
-                        int dtcount = dtpblank.Rows.Count;
-                        if (dtpblank != null)
-                        {
-                            //Save Data into Qbei_ErrorLog
-                            xml = DataTableToXml(dtpblank);
-                            con = new Connection();
-                            sqlcon = con.GetConnection();
-                            config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
-                            constr = config.ConnectionStrings.ConnectionStrings["Qbei_DB"].ConnectionString;
-                            //  SqlConnection con = new SqlConnection(constr);
-                            cmd = new SqlCommand("Qbei_ErrorLog_3_InsertXml", sqlcon);
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.AddWithValue("@xml", xml);
-                            cmd.Parameters.AddWithValue("@sitename", GetSiteName(shopID));
-                            cmd.Parameters.AddWithValue("@Description", "Item doesn't Run!");
-                            cmd.Parameters.AddWithValue("@ErrorType", 6);
-                            cmd.Parameters.AddWithValue("@SiteCode", shopID);
-                            cmd.CommandTimeout = 600;
-                            cmd.Connection.Open();
-                            cmd.ExecuteNonQuery();
-                            cmd.Connection.Close();
-                            var runData = dtTemp.AsEnumerable().Where(x => !dtpblank.AsEnumerable().Any(y => y.Field<string>("JANコード") == x.Field<string>("JANコード") && y.Field<string>("発注コード") == x.Field<string>("発注コード")));
-                            dtTemp = runData.Any() ? runData.CopyToDataTable() : null;
-                        }
-                    }
+                    //<remark Close Logic 2021/10/29 Start>
+                    //if (shopID.Equals("036"))
+                    //{
+                    //    DataTable dtpblank = dtTemp.Select("purchaserURL =' ' OR purchaserURL = '' OR purchaserURL is NULL").CopyToDataTable();
+                    //    int dtcount = dtpblank.Rows.Count;
+                    //    if (dtpblank != null)
+                    //    {
+                    //        //Save Data into Qbei_ErrorLog
+                    //        xml = DataTableToXml(dtpblank);
+                    //        con = new Connection();
+                    //        sqlcon = con.GetConnection();
+                    //        config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
+                    //        constr = config.ConnectionStrings.ConnectionStrings["Qbei_DB"].ConnectionString;
+                    //        //  SqlConnection con = new SqlConnection(constr);
+                    //        cmd = new SqlCommand("Qbei_ErrorLog_3_InsertXml", sqlcon);
+                    //        cmd.CommandType = CommandType.StoredProcedure;
+                    //        cmd.Parameters.AddWithValue("@xml", xml);
+                    //        cmd.Parameters.AddWithValue("@sitename", GetSiteName(shopID));
+                    //        cmd.Parameters.AddWithValue("@Description", "Item doesn't Run!");
+                    //        cmd.Parameters.AddWithValue("@ErrorType", 6);
+                    //        cmd.Parameters.AddWithValue("@SiteCode", shopID);
+                    //        cmd.CommandTimeout = 600;
+                    //        cmd.Connection.Open();
+                    //        cmd.ExecuteNonQuery();
+                    //        cmd.Connection.Close();
+                    //        var runData = dtTemp.AsEnumerable().Where(x => !dtpblank.AsEnumerable().Any(y => y.Field<string>("JANコード") == x.Field<string>("JANコード") && y.Field<string>("発注コード") == x.Field<string>("発注コード")));
+                    //        dtTemp = runData.Any() ? runData.CopyToDataTable() : null;
+                    //    }
+                    //}
+                    //</remark 2021/10/29 End>
                     //
                     //dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");<remark Edit Logic for ordercode 2021/04/05 />
                     dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
                     if (dr.Count() > 0)
                     {
-                        if (!shopID.Equals("036"))
-                        {
+                        //if (!shopID.Equals("036"))
+                        //{
                             /// <remark>
                             /// Save Data into Qbei_ErrorLog
                             /// </remark>
@@ -293,14 +295,14 @@ namespace Common
                             cmd.Connection.Open();
                             cmd.ExecuteNonQuery();
                             cmd.Connection.Close();
-                        }
+                        //}
                     }
 
                     dr = dtTemp.Select("発注コード<>' ' AND 発注コード <> '' AND 発注コード is not NULL AND 発注コード<> '-' AND 発注コード<> '--' ");
                     if (dr.Count() > 0)
                     {
-                        if (!shopID.Equals("036"))
-                        {
+                        //if (!shopID.Equals("036"))
+                        //{
                             dtNotNull = dtTemp.Select("発注コード<>' ' AND 発注コード <> '' AND 発注コード is not NULL AND 発注コード<> '-' AND 発注コード<> '--' ").CopyToDataTable();
                             //Trim 
                             dtNotNull.AsEnumerable().ToList().ForEach(r => r["発注コード"] = r.Field<string>("発注コード").Trim());
@@ -361,13 +363,13 @@ namespace Common
                             }
                             else
                                 dtOrder = dtNotNull.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
-                        }
+                        //}
 
 
-                        if (shopID.Equals("036"))
-                        {
-                            dtOrder = dtTemp.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
-                        }
+                        //if (shopID.Equals("036"))
+                        //{
+                        //    dtOrder = dtTemp.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
+                        //}
                         //Check (ステータス変更日+6) <= today   
 
                         //<remark ９ヶ月前の　データーについて、更新ロジック　2020-01-30 Start>
@@ -1653,37 +1655,39 @@ namespace Common
                         dtCsv = dtCsv.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).ThenBy(x => x.Field<string>("JANコード")).CopyToDataTable();
 
                         //Remove Blank Url from Site 36
-                        if (strShopId.Equals("036"))
-                        {
-                            var blankUrl = dtCsv.Select("purchaserURL =' ' OR purchaserURL = '' OR purchaserURL is NULL");
-                            if (blankUrl.Any())
-                            {
-                                dtBlankUrl = blankUrl.CopyToDataTable();
-                                var NonBlankUrl = dtCsv.AsEnumerable().Where(x => !dtBlankUrl.AsEnumerable().Any(y => x.Field<string>("JANコード") == y.Field<string>("JANコード") && x.Field<string>("発注コード") == y.Field<string>("発注コード")));
-                                dtCsv = NonBlankUrl.Any() ? NonBlankUrl.CopyToDataTable() : null;
-                                strDescription = "Item doesn't Run!";
-                                dtBlankUrl.Columns.Add(dc);
-                                xml = DataTableToXml(dtBlankUrl);
-                                con = new Connection();
-                                sqlcon = con.GetConnection();
-                                cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
-                                cmd.CommandType = CommandType.StoredProcedure;
-                                cmd.Parameters.AddWithValue("@condition", xml);
-                                cmd.Parameters.AddWithValue("@siteCd", strShopId);
-                                cmd.Parameters.AddWithValue("@description", strDescription);
-                                cmd.Parameters.AddWithValue("@ErrorType", 6);
-                                cmd.CommandTimeout = 600;
-                                cmd.Connection.Open();
-                                cmd.ExecuteNonQuery();
-                                cmd.Connection.Close();
-                            }
-                            //return dtCsv;
-                        }
+                        //<remark Close Logic 2021/10/29 Start>
+                        //if (strShopId.Equals("036"))
+                        //{
+                        //    var blankUrl = dtCsv.Select("purchaserURL =' ' OR purchaserURL = '' OR purchaserURL is NULL");
+                        //    if (blankUrl.Any())
+                        //    {
+                        //        dtBlankUrl = blankUrl.CopyToDataTable();
+                        //        var NonBlankUrl = dtCsv.AsEnumerable().Where(x => !dtBlankUrl.AsEnumerable().Any(y => x.Field<string>("JANコード") == y.Field<string>("JANコード") && x.Field<string>("発注コード") == y.Field<string>("発注コード")));
+                        //        dtCsv = NonBlankUrl.Any() ? NonBlankUrl.CopyToDataTable() : null;
+                        //        strDescription = "Item doesn't Run!";
+                        //        dtBlankUrl.Columns.Add(dc);
+                        //        xml = DataTableToXml(dtBlankUrl);
+                        //        con = new Connection();
+                        //        sqlcon = con.GetConnection();
+                        //        cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
+                        //        cmd.CommandType = CommandType.StoredProcedure;
+                        //        cmd.Parameters.AddWithValue("@condition", xml);
+                        //        cmd.Parameters.AddWithValue("@siteCd", strShopId);
+                        //        cmd.Parameters.AddWithValue("@description", strDescription);
+                        //        cmd.Parameters.AddWithValue("@ErrorType", 6);
+                        //        cmd.CommandTimeout = 600;
+                        //        cmd.Connection.Open();
+                        //        cmd.ExecuteNonQuery();
+                        //        cmd.Connection.Close();
+                        //    }
+                        //    //return dtCsv;
+                        //}
 
-                        if (!strShopId.Equals("036"))
-                        {
-                            //var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");//<remark Edit Logic for Ordercode 2021/05/07 />
-                            var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
+                        //if (!strShopId.Equals("036"))
+                        //{
+                        //</remark  2021/10/29 End>
+                        //var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");//<remark Edit Logic for Ordercode 2021/05/07 />
+                        var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
                             //Insert Null Order Code
                             if (temp.Any())
                             {
@@ -1714,7 +1718,7 @@ namespace Common
                                 cmd.ExecuteNonQuery();
                                 cmd.Connection.Close();
                             }
-                        }
+                        //}
 
                         //<remark Add Logic for Siteid-110 2021/04/09 Start>
                         if (strShopId.Equals("110"))
@@ -1745,8 +1749,8 @@ namespace Common
                         {
                             //Order Code Trim
                             dtCsv.AsEnumerable().ToList().ForEach(y => y["発注コード"] = y.Field<string>("発注コード").Trim());
-                            if (!strShopId.Equals("036"))
-                            {
+                            //if (!strShopId.Equals("036"))
+                            //{
                                 //Insert Japananese Text Order Code
                                 //var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
                                 //2018-08-29 Start
@@ -1776,7 +1780,7 @@ namespace Common
                                     cmd.ExecuteNonQuery();
                                     cmd.Connection.Close();
                                 }
-                            }
+                            //}
                         }
                     }
                     //return dtCsv;
