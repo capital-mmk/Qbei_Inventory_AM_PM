@@ -270,9 +270,16 @@ namespace _17インターマックス
                 if (!string.IsNullOrWhiteSpace(entity.orderCode))
                 {
                     string body = webBrowser1.Document.GetElementsByTagName("html")[0].InnerText;
-                    if (body.Contains("申し訳ございません。"))
+                    //if (body.Contains("申し訳ございません。"))//<remark Edit Logic for Check to Ordercode 2021/15/11 />
+                    if (body.Contains("申し訳ございません。") || entity.orderCode.Contains(@"\"))
                     {
-                        if (dt017.Rows[i]["入荷予定"].ToString().Contains("2100-01-10") && dt017.Rows[i]["在庫情報"].ToString().Contains("empty"))
+                        //<remark Add Logic for Check to Ordercode 2021/15/11 Start>
+                        if (entity.orderCode.Contains(@"\"))
+                        {
+                            fun.Qbei_ErrorInsert(17, fun.GetSiteName("017"), "Check Skipped by ”/”", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "017");
+                        }
+                        //</remark 2021/15/11 End>
+                        else if (dt017.Rows[i]["入荷予定"].ToString().Contains("2100-01-10") && dt017.Rows[i]["在庫情報"].ToString().Contains("empty"))
                         {
                             entity.qtyStatus = "empty";
                             entity.stockDate = "2100-01-10";
@@ -281,6 +288,7 @@ namespace _17インターマックス
                             entity.True_StockDate = "Not Found";
                             entity.True_Quantity = "Not Found";
                             //</remark 2021/01/06>
+                            fun.Qbei_Inserts(entity);
                         }
                         else
                         {
@@ -291,8 +299,9 @@ namespace _17インターマックス
                             entity.True_StockDate = "Not Found";
                             entity.True_Quantity = "Not Found";
                             //</remark 2021/01/06>
+                            fun.Qbei_Inserts(entity);
                         }
-                        fun.Qbei_Inserts(entity);
+                        //fun.Qbei_Inserts(entity);
                     }
                     else
                     {
