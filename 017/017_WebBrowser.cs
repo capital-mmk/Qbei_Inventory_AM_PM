@@ -162,6 +162,7 @@ namespace _17インターマックス
             Thread.Sleep(1000);
             webBrowser1.AllowNavigation = true;
             webBrowser1.Navigate(fun.url);
+            webBrowser1.ScriptErrorsSuppressed = true;
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
