@@ -230,7 +230,18 @@ namespace _916_Chrome
                                     }
                                     else
                                     {
-                                        chrome.FindElement(By.ClassName("products-img")).Click();
+                                        //<remark Add Logic for wait page & check page 2022/01/14 Start>
+                                        //chrome.FindElement(By.ClassName("products-img")).Click();
+                                        try
+                                        {
+                                            chrome.FindElement(By.ClassName("products-img")).Click();
+                                        }
+                                        catch
+                                        {
+                                            Thread.Sleep(20000);
+                                            chrome.FindElement(By.ClassName("products-img")).Click();
+                                        }
+                                        //</remark 2022/01/14 End>
                                         //string m = chrome.FindElement(By.ClassName("product-sku")).GetAttribute("innerHTML");
                                         //var v = chrome.FindElement(By.ClassName("product-sku")).GetAttribute("innerHTML");
                                         int n = chrome.FindElements(By.XPath("/html/body/div[2]/main/ul/li")).Count();
@@ -248,6 +259,7 @@ namespace _916_Chrome
                                         }
                                         else
                                         {
+                                            Thread.Sleep(2000);//<remark Add Logic for wait time 2022/01/14 />
                                             for (int i = 1; i <= n; i++)
                                             {
                                                 //i =i+ 1;
