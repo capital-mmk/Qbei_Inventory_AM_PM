@@ -339,8 +339,8 @@ namespace _011マルイ
                                 entity.price = ((int)(Convert.ToDouble(entity.price) * 0.98)).ToString();
 
                                 string stockDate = hdoc.DocumentNode.SelectSingleNode("div[6]/div[2]/div/table/tbody/tr[4]/td/table/tbody/tr/td[2]/table/tbody/tr[1]/td/table/tbody/tr[8]/td[2]").InnerText;
-                                //entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") ? "small" : alt.Equals("×") || alt.Equals("完売") ? "empty" : "unknown status";
-                                entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") || alt.Equals("×") || alt.Equals("完売") ? "empty" : "unknown status";//<remark ロジックの変更　2020/05/20>
+                                entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") ? "small" : alt.Equals("×") || alt.Equals("完売") ? "empty" : "unknown status";//<remark ロジックの変更　2022/01/19 />
+                                //entity.qtyStatus = alt.Equals("○") ? "good" : alt.Equals("△") || alt.Equals("×") || alt.Equals("完売") ? "empty" : "unknown status";//<remark ロジックの変更　2020/05/20 />
 
                                 //<remark 2021/01/06>
                                 entity.True_StockDate = stockDate;
@@ -350,15 +350,16 @@ namespace _011マルイ
                                 if (stockDate.Equals("-") || stockDate.Equals("未定"))
                                 {
                                     //entity.stockDate = alt.Equals("○") || alt.Equals("△") || alt.Equals("×") ? "2100-01-01" : alt.Equals("完売") ? "2100-02-01" : "unknown status";
-                                    //entity.stockDate = alt.Equals("○") || alt.Equals("△") ? "2100-01-01" : alt.Equals("完売") || alt.Equals("×") ? "2100-02-01" : "unknown status";//<remark ロジックの変更　2020/03/17>
-                                    entity.stockDate = alt.Equals("○") ? "2100-01-01" : alt.Equals("完売") || alt.Equals("△") || alt.Equals("×") ? "2100-02-01" : "unknown status";//<remark ロジックの変更　2020/05/20>
+                                    entity.stockDate = alt.Equals("○") || alt.Equals("△") ? "2100-01-01" : alt.Equals("完売") || alt.Equals("×") ? "2100-02-01" : "unknown status";//<remark ロジックの変更　2022/01/19 />
+                                   //entity.stockDate = alt.Equals("○") ? "2100-01-01" : alt.Equals("完売") || alt.Equals("△") || alt.Equals("×") ? "2100-02-01" : "unknown status";//<remark ロジックの変更　2020/05/20 />
                                 }
                                 else
                                 {
                                     string date = DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss");
                                     //entity.stockDate = alt.Equals("○") || alt.Equals("△") || alt.Equals("×") ? stockDate : alt.Equals("完売") ? "2100-02-01" : "unknown date";
-                                    //entity.stockDate = alt.Equals("○") || alt.Equals("△") ? stockDate : alt.Equals("×") ||alt.Equals("完売") ? "2100-02-01" : "unknown date";//<remark ロジックの変更　2020/04/22>
-                                    entity.stockDate = alt.Equals("○") ? stockDate : alt.Equals("×") || alt.Equals("△") || alt.Equals("完売") ? "2100-02-01" : "unknown date";//<remark ロジックの変更　2020/05/20>
+                                    //entity.stockDate = alt.Equals("○") || alt.Equals("△") ? stockDate : alt.Equals("×") ||alt.Equals("完売") ? "2100-02-01" : "unknown date";//<remark ロジックの変更　2020/04/22 />
+                                    //entity.stockDate = alt.Equals("○") ? stockDate : alt.Equals("×") || alt.Equals("△") || alt.Equals("完売") ? "2100-02-01" : "unknown date";//<remark ロジックの変更　2020/05/20 />
+                                    entity.stockDate = alt.Equals("○") ? stockDate : alt.Equals("△") ? "2100-01-01" : alt.Equals("×") || alt.Equals("完売") ? "2100-02-01" : "unknown date";//<remark ロジックの変更　2022/01/19 />
                                 }
 
                                 //<remark Close Logic 2020/05/25 Start>
@@ -396,7 +397,6 @@ namespace _011マルイ
                 }
                 if (i < dt011.Rows.Count - 1)
                 {
-                    // string ordercode = "TIR16800";
                     string ordercode = fun.ReplaceOrderCode(dt011.Rows[++i]["発注コード"].ToString(), new string[] { "在庫処分/inquiry/", "在庫処分/empry/", "-", "在庫処分/good/", "在庫処分/small/", "在庫処分/empty/", "バラ注文できない為発注禁止/" });
                     webBrowser1.Navigate(fun.url + "/index.php?action_goods=true&id=" + ordercode + "00000");
                     webBrowser1.ScriptErrorsSuppressed = true;
