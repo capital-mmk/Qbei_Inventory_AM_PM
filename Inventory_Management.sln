@@ -110,6 +110,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "058_Chrome", "058_Chrome\05
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "145_Chrome", "145_Chrome\145_Chrome.csproj", "{B4CEA30F-890F-4B0B-8B7E-878A03756170}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "028", "028\028.csproj", "{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -626,6 +628,18 @@ Global
 		{B4CEA30F-890F-4B0B-8B7E-878A03756170}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{B4CEA30F-890F-4B0B-8B7E-878A03756170}.Release|x86.ActiveCfg = Release|Any CPU
 		{B4CEA30F-890F-4B0B-8B7E-878A03756170}.Release|x86.Build.0 = Release|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Debug|x86.Build.0 = Debug|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Release|x86.ActiveCfg = Release|Any CPU
+		{FEBC4D22-E5AB-4FD5-8771-9AF80C1BA8BA}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
