@@ -254,6 +254,23 @@ namespace _051スタイルバイク
                                     chrome.FindElement(By.XPath("/html/body/div[1]/div/aside/section[3]/form/div/input")).SendKeys(ordercode);
                                     chrome.FindElement(By.XPath("/html/body/div[1]/div/aside/section[3]/form/div/button")).Click();
 
+                                    //<remark Add Logic for Check to Advertisemnts 2022/12/02 Start>
+                                    try
+                                    {
+                                        if (chrome.FindElement(By.ClassName("modaal-close")) != null)
+                                        {
+                                            if(chrome.FindElement(By.ClassName("modaal-container")) != null)
+                                            { 
+                                                Thread.Sleep(2000);
+                                                chrome.FindElement(By.Id("modaal-close")).Click();
+                                            }
+                                            fun.WriteLog("Finished Advertisemnts             ------", "051-");
+                                        }
+                                    }
+                                    catch
+                                    {
+                                        //</remark Add Logic for Check to Advertisemnts 2022/12/02 End>
+
                                     entity = new Qbei_Entity();
                                     entity.siteID = 51;
                                     entity.sitecode = "051";
@@ -263,6 +280,17 @@ namespace _051スタイルバイク
                                     entity.reflectDate = dt051.Rows[i]["最終反映日"].ToString();
                                     entity.orderCode = dt051.Rows[i]["発注コード"].ToString().Trim();
                                     entity.purchaseURL = "https://sb2b.jp/list.php?keyword=" + entity.orderCode;
+
+                                    //<remark Add Logic for Check to URL 2022/12/02 Start>
+                                    string URL = chrome.Url;
+                                    if (!URL.Equals(entity.purchaseURL))
+                                        {
+                                            Thread.Sleep(4000);
+                                            chrome.FindElement(By.XPath("/html/body/div[1]/div/aside/section[3]/form/div/input")).Clear();
+                                            chrome.FindElement(By.XPath("/html/body/div[1]/div/aside/section[3]/form/div/input")).SendKeys(ordercode);
+                                            chrome.FindElement(By.XPath("/html/body/div[1]/div/aside/section[3]/form/div/button")).Click();
+                                        }
+                                        //</remark Add Logic for Check to URL 2022/12/02 End>
 
                                     if (!string.IsNullOrWhiteSpace(entity.orderCode))
                                     {
@@ -303,47 +331,131 @@ namespace _051スタイルバイク
                                                 else
                                                 {
                                                     for (int i = 1; i <= n; i++)
-                                                    {
-                                                        if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[1]/span[2]")).Text.Equals("[" + entity.orderCode + "]"))
                                                         {
-                                                            entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[1]/div/span[1]/span")).Text.Replace("円", "").Replace(",", "").Trim();
-                                                            string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]")).GetAttribute("innerHTML").ToString().Trim();
-                                                            if (stock.Contains("__input"))
+                                                            //<remark Add & Edit Logic for Item of List 2022/12/01 Start>
+                                                            //if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[1]/span[2]")).Text.Equals("[" + entity.orderCode + "]"))
+                                                            //{
+                                                            //    entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[1]/div/span[1]/span")).Text.Replace("円", "").Replace(",", "").Trim();
+                                                            //    string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]")).GetAttribute("innerHTML").ToString().Trim();
+                                                            //    if (stock.Contains("__input"))
+                                                            //    {
+                                                            //        //if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")) == null)//<remark Edit Logic for Check to Quantity 2021/11/05 />
+                                                            //        if (!stock.Contains("在庫"))
+                                                            //        {
+                                                            //            //<remark Edit Logic for Stockdate 2022/07/21 Start>
+                                                            //            //entity.qtyStatus = "empty";
+                                                            //            //entity.stockDate = "2100-02-01";
+                                                            //            entity.qtyStatus = "good";
+                                                            //            entity.stockDate = "2100-01-01";
+                                                            //            //</remark 2022/07/21 End>
+                                                            //            entity.True_StockDate = "Not Found";
+                                                            //            entity.True_Quantity = "Not Found";
+                                                            //        }
+                                                            //        else
+                                                            //        {
+                                                            //            qty = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")).Text;
+                                                            //            //entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "empty" : qty.Equals("×") ? "empty" : "unknown status";
+                                                            //            entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "small" : qty.Equals("×") ? "empty" : "unknown status";//<remark ロジックの変更　2022/01/21 />
+                                                            //            //entity.stockDate = qty.Equals("○") || qty.Contains("最少") ? "2100-01-01" : qty.Equals("△") ? "2100-02-01" : "unknown status";
+                                                            //            entity.stockDate = qty.Equals("○") || qty.Equals("△") || qty.Contains("最少") ? "2100-01-01" : "unknown status";//<remark ロジックの変更　2022/01/21 />
+                                                            //            entity.True_StockDate = "Not Found";
+                                                            //            entity.True_Quantity = qty;
+                                                            //        }
+                                                            //    }
+                                                            //    else
+                                                            //    {
+                                                            //        entity.qtyStatus = "empty";
+                                                            //        entity.stockDate = "2100-02-01";
+                                                            //        entity.True_StockDate = "Not Found";
+                                                            //        entity.True_Quantity = "Not Found";
+                                                            //    }
+                                                            //    break;
+                                                            //}
+                                                            try
                                                             {
-                                                                //if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")) == null)//<remark Edit Logic for Check to Quantity 2021/11/05 />
-                                                                if (!stock.Contains("在庫"))
+                                                                if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[1]/span[2]")).Text.Equals("[" + entity.orderCode + "]"))
                                                                 {
-                                                                    //<remark Edit Logic for Stockdate 2022/07/21 Start>
-                                                                    //entity.qtyStatus = "empty";
-                                                                    //entity.stockDate = "2100-02-01";
-                                                                    entity.qtyStatus = "good";
-                                                                    entity.stockDate = "2100-01-01";
-                                                                    //</remark 2022/07/21 End>
-                                                                    entity.True_StockDate = "Not Found";
-                                                                    entity.True_Quantity = "Not Found";
-                                                                }
-                                                                else
-                                                                {
-                                                                    qty = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")).Text;
-                                                                    //entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "empty" : qty.Equals("×") ? "empty" : "unknown status";
-                                                                    entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "small" : qty.Equals("×") ? "empty" : "unknown status";//<remark ロジックの変更　2022/01/21 />
-                                                                    //entity.stockDate = qty.Equals("○") || qty.Contains("最少") ? "2100-01-01" : qty.Equals("△") ? "2100-02-01" : "unknown status";
-                                                                    entity.stockDate = qty.Equals("○") || qty.Equals("△") || qty.Contains("最少") ? "2100-01-01" : "unknown status";//<remark ロジックの変更　2022/01/21 />
-                                                                    entity.True_StockDate = "Not Found";
-                                                                    entity.True_Quantity = qty;
+                                                                    entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[1]/div/span[1]/span")).Text.Replace("円", "").Replace(",", "").Trim();
+                                                                    string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]")).GetAttribute("innerHTML").ToString().Trim();
+                                                                    if (stock.Contains("__input"))
+                                                                    {
+                                                                        //if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")) == null)//<remark Edit Logic for Check to Quantity 2021/11/05 />
+                                                                        if (!stock.Contains("在庫"))
+                                                                        {
+                                                                            //<remark Edit Logic for Stockdate 2022/07/21 Start>
+                                                                            //entity.qtyStatus = "empty";
+                                                                            //entity.stockDate = "2100-02-01";
+                                                                            entity.qtyStatus = "good";
+                                                                            entity.stockDate = "2100-01-01";
+                                                                            //</remark 2022/07/21 End>
+                                                                            entity.True_StockDate = "Not Found";
+                                                                            entity.True_Quantity = "Not Found";
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            qty = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")).Text;
+                                                                            //entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "empty" : qty.Equals("×") ? "empty" : "unknown status";
+                                                                            entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "small" : qty.Equals("×") ? "empty" : "unknown status";//<remark ロジックの変更　2022/01/21 />
+                                                                                                                                                                                                                         //entity.stockDate = qty.Equals("○") || qty.Contains("最少") ? "2100-01-01" : qty.Equals("△") ? "2100-02-01" : "unknown status";
+                                                                            entity.stockDate = qty.Equals("○") || qty.Equals("△") || qty.Contains("最少") ? "2100-01-01" : "unknown status";//<remark ロジックの変更　2022/01/21 />
+                                                                            entity.True_StockDate = "Not Found";
+                                                                            entity.True_Quantity = qty;
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        entity.qtyStatus = "empty";
+                                                                        entity.stockDate = "2100-02-01";
+                                                                        entity.True_StockDate = "Not Found";
+                                                                        entity.True_Quantity = "Not Found";
+                                                                    }
+                                                                    break;
                                                                 }
                                                             }
-                                                            else
+                                                            catch
                                                             {
-                                                                entity.qtyStatus = "empty";
-                                                                entity.stockDate = "2100-02-01";
-                                                                entity.True_StockDate = "Not Found";
-                                                                entity.True_Quantity = "Not Found";
+                                                                if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li[" + (i) + "]/div/form/table/tbody/tr/td[1]/span")).Text.Contains(entity.orderCode))
+                                                                {
+                                                                    entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li[" + (i) + "]/div/form/table/tbody/tr/td[1]/div/span[1]/span")).Text.Replace("円", "").Replace(",", "").Trim();
+                                                                    string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li[" + (i) + "]/div/form/table/tbody/tr")).GetAttribute("innerHTML").ToString().Trim();
+                                                                    if (stock.Contains("__input"))
+                                                                    {
+                                                                        //if (chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li/div/form/table/tbody/tr[" + (i) + "]/td[2]/div[3]/dl/dd")) == null)//<remark Edit Logic for Check to Quantity 2021/11/05 />
+                                                                        if (!stock.Contains("在庫"))
+                                                                        {
+                                                                            //<remark Edit Logic for Stockdate 2022/07/21 Start>
+                                                                            //entity.qtyStatus = "empty";
+                                                                            //entity.stockDate = "2100-02-01";
+                                                                            entity.qtyStatus = "good";
+                                                                            entity.stockDate = "2100-01-01";
+                                                                            //</remark 2022/07/21 End>
+                                                                            entity.True_StockDate = "Not Found";
+                                                                            entity.True_Quantity = "Not Found";
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            qty = chrome.FindElement(By.XPath("/html/body/div[1]/div/div/section[3]/ul/li[" + (i) + "]/div/form/table/tbody/tr/td[2]/div[3]/dl/dd")).Text;
+                                                                            //entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "empty" : qty.Equals("×") ? "empty" : "unknown status";
+                                                                            entity.qtyStatus = qty.Equals("○") || qty.Contains("最少") ? "good" : qty.Equals("△") ? "small" : qty.Equals("×") ? "empty" : "unknown status";//<remark ロジックの変更　2022/01/21 />
+                                                                                                                                                                                                                         //entity.stockDate = qty.Equals("○") || qty.Contains("最少") ? "2100-01-01" : qty.Equals("△") ? "2100-02-01" : "unknown status";
+                                                                            entity.stockDate = qty.Equals("○") || qty.Equals("△") || qty.Contains("最少") ? "2100-01-01" : "unknown status";//<remark ロジックの変更　2022/01/21 />
+                                                                            entity.True_StockDate = "Not Found";
+                                                                            entity.True_Quantity = qty;
+                                                                        }
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        entity.qtyStatus = "empty";
+                                                                        entity.stockDate = "2100-02-01";
+                                                                        entity.True_StockDate = "Not Found";
+                                                                        entity.True_Quantity = "Not Found";
+                                                                    }
+                                                                    break;
+                                                                }
                                                             }
-                                                            break;
+                                                            //</remark Add & Edit Logic for Item of List 2022/12/01 End>
                                                         }
-                                                    }
-                                                    if (entity.price == null || entity.qtyStatus == null || entity.stockDate == null)
+                                                        if (entity.price == null || entity.qtyStatus == null || entity.stockDate == null)
                                                     {
                                                         entity.qtyStatus = "empty";
                                                         entity.stockDate = "2100-02-01";
@@ -388,6 +500,7 @@ namespace _051スタイルバイク
                                         fun.Qbei_ErrorInsert(51, fun.GetSiteName("051"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "051");
                                     }
                                 }
+                            }
                             }
                             qe.site = 51;
                             qe.flag = 2;
