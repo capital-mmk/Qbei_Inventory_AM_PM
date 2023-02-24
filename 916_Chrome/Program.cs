@@ -206,6 +206,7 @@ namespace _916_Chrome
                                 //chrome.FindElement(By.XPath("/html/body/header/div/nav/ul/li[2]/form/li[3]/button")).Click();
                                 try
                                 {
+                                    //chrome.FindElement(By.XPath("/html/body/header/div/nav/ul/li[2]/form/li[3]/button")).Click();
                                     chrome.FindElement(By.XPath("/html/body/header/div/nav/ul/li[2]/form/li[3]/button")).Click();
                                 }
                                 catch
