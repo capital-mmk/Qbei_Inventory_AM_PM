@@ -193,8 +193,17 @@ namespace _110_Chrome
                             if (i < Lastrow)
                             {
                                 ordercode = dt110.Rows[i]["JANコード"].ToString();
-                                chrome.FindElement(By.ClassName("search_input")).SendKeys(ordercode);
-                                //if(chrome.FindElement(By.ClassName("search_input")).)
+                                //<remark Add Logic for check to text input box 2023/03/07 Start>
+                                try
+                                {
+                                    chrome.FindElement(By.ClassName("search_input")).SendKeys(ordercode);
+                                }
+                                catch
+                                {
+                                    Thread.Sleep(4000);
+                                    chrome.FindElement(By.ClassName("search_input")).SendKeys(ordercode);
+                                }
+                                //</remark 2023/03/07 End>
                                 try
                                 {
                                     chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[1]/div/div[1]/div[1]/div/a/img")).Click();
@@ -235,13 +244,24 @@ namespace _110_Chrome
                                         string current_url = chrome.Url;//<remark Add Logic for Really URL 2021/06/14 />
                                         entity.purchaseURL = current_url;//<remark Add Logic for Really URL 2021/06/14 />
                                         //entity.price = chrome.FindElement(By.Id("M_member_notaxprice")).GetAttribute("value").ToString().Replace("¥", "").Replace(",", "").Trim();//<remark Edit & Adit Logic for Html Element of price 2023/03/03 />
-                                        entity.price = chrome.FindElement(By.Id("M_consumer_notaxprice")).GetAttribute("value").ToString().Replace("¥", "").Replace(",", "").Replace("円", "").Trim();
+                                        //<remark Add & Edit Logic for entity.price 2023/03/07 Start>
+                                        try
+                                        {
+                                            entity.price = chrome.FindElement(By.Id("M_consumer_notaxprice")).GetAttribute("value").ToString().Replace("¥", "").Replace(",", "").Replace("円", "").Trim();
+                                        }
+                                        catch
+                                        {
+                                            Thread.Sleep(4000);
+                                            entity.price = chrome.FindElement(By.Id("M_consumer_notaxprice")).GetAttribute("value").ToString().Replace("¥", "").Replace(",", "").Replace("円", "").Trim();
+                                        }
+                                        //</remark 2023/03/07 End>
                                         try
                                         {
                                             //string stock = chrome.FindElement(By.ClassName("M_item-stock-instock")).Text.Trim();//<remark Edit & Adit Logic for Html Element of stock 2023/03/03 />
                                             string stock = chrome.FindElement(By.Id("stockMsg")).Text.Trim();
                                             //entity.qtyStatus = stock.Equals("○在庫あり") ? "good" : stock.Equals("△残りわずか") ? "small" : "unknown status";//<remark Edit & Adit Logic for entity_stock 2023/03/03 />
-                                            entity.qtyStatus = stock.Contains("○在庫あり") ? "good" : stock.Contains("△残りわずか") ? "small" : stock.Contains("☓在庫なし") ? "empty" : "unknown status";
+                                            //entity.qtyStatus = stock.Contains("○在庫あり") ? "good" : stock.Contains("△残りわずか") ? "small" : stock.Contains("☓在庫なし") ? "empty" : "unknown status";//<remark Adit Logic for entity_stock 2023/03/07 />
+                                            entity.qtyStatus = stock.Contains("○在庫あり") ? "good" : stock.Contains("△残りわずか") ? "small" : stock.Contains("☓在庫なし") ? "empty" : stock.Equals("") ? "empty" : "unknown status";
                                             entity.True_StockDate = "項目無し";
                                             entity.True_Quantity = stock;
                                         }
