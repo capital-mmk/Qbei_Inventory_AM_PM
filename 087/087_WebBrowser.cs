@@ -128,7 +128,7 @@ namespace _87ダートフリーク
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt087 = fun.GetDatatable("087");
-                    dt087 = fun.GetOrderData(dt087, "http://www.dirtfreak.co.jp/cycledealer/search_form.php?dfhinbanA=&dfhinbanB=&textsearch=&cataloghinban=", "087", "&submitall=submit");
+                    //dt087 = fun.GetOrderData(dt087, "http://www.dirtfreak.co.jp/cycledealer/search_form.php?dfhinbanA=&dfhinbanB=&textsearch=&cataloghinban=", "087", "&submitall=submit"); // 2023/04/24 updated by ct
                 }
                 else
                     dt087 = fun.GetRerunData("087");
