@@ -136,12 +136,12 @@ namespace _023パナソニック
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt023 = fun.GetDatatable("023");
-                    dt023 = fun.GetOrderData(dt023, "https://www.ordermz.jp/weborder/SyohinSearch.aspx", "023", string.Empty);
+                    //dt023 = fun.GetOrderData(dt023, "https://www.ordermz.jp/weborder/SyohinSearch.aspx", "023", string.Empty);
                 }
                 else
                 {
-                    dt023 = fun.GetRerunData("013");
-                    fun.GetTotalCount("013");
+                    dt023 = fun.GetRerunData("023");
+                    fun.GetTotalCount("023");
                 }
                 if (dt023 != null)
                 {
