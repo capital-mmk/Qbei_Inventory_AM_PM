@@ -152,8 +152,9 @@ namespace _019深谷_フカヤ_
             chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");//<remark Add Logic for ChormeDriver 2021/09/02 />
             chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
             var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);//<remark Add Logic for ChormeDriver 2021/09/02 />                                                                                                                       
-            //using (IWebDriver chrome = new ChromeDriver(chromeOptions))
-            using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))//<remark Edit Logic for ChormeDriver 2021/09/02 />
+             //using (IWebDriver chrome = new ChromeDriver(chromeOptions))
+            //using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))//<remark Edit Logic for ChormeDriver 2021/09/02 />
+            using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromSeconds(30)))//<remark Edit Logic for ChormeDriver 2023/04/21 />
             {
                 DataTable dt = new DataTable();
                 Qbeisetting_BL qubl = new Qbeisetting_BL();
@@ -173,7 +174,7 @@ namespace _019深谷_フカヤ_
                 chrome.FindElement(By.Name("loginId")).SendKeys(username);
                 string password = dt.Rows[0]["Password"].ToString();
                 chrome.FindElement(By.Name("password")).SendKeys(password);
-                fun.WriteLog("Navigation to Site Url success------", "037-");
+                fun.WriteLog("Navigation to Site Url success------", "019-");
                 chrome.FindElement(By.Id("login")).Click();
                 Thread.Sleep(8000);
 
@@ -226,7 +227,7 @@ namespace _019深谷_フカヤ_
                                     {
                                         chrome.FindElement(By.Name("loginId")).SendKeys(username);
                                         chrome.FindElement(By.Name("password")).SendKeys(password);
-                                        fun.WriteLog("Navigation to Site Url success------", "037-");
+                                        fun.WriteLog("Navigation to Site Url success------", "019-");
                                         chrome.FindElement(By.Id("login")).Click();
                                         Thread.Sleep(8000);
                                         chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
@@ -242,7 +243,7 @@ namespace _019深谷_フカヤ_
                                         {
                                             chrome.FindElement(By.Name("loginId")).SendKeys(username);
                                             chrome.FindElement(By.Name("password")).SendKeys(password);
-                                            fun.WriteLog("Navigation to Site Url success------", "037-");
+                                            fun.WriteLog("Navigation to Site Url success------", "019-");
                                             chrome.FindElement(By.Id("login")).Click();
                                             Thread.Sleep(8000);
                                             chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
