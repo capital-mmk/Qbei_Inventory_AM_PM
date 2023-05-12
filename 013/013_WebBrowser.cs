@@ -162,6 +162,7 @@ namespace _13ミズタニ
 
             webBrowser1.AllowNavigation = true;
             webBrowser1.Navigate("https://www.ordermz.jp/weborder");
+            Thread.Sleep(4000); // add time sleep 2023/05/12 BY CT 
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Start);
         }
 
