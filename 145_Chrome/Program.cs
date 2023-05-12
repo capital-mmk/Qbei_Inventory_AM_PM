@@ -174,6 +174,7 @@ namespace _145_Chrome
                 dt = qubl.Qbei_Setting_Select(qe);
                 string url = dt.Rows[0]["Url"].ToString();
                 chrome.Url = url;
+                Thread.Sleep(4000);  // add time sleep 2023/05/12 BY CT 
                 //<remark Add Logic for Site Page at Maintain 2021/11/30 Start> >
                 string check_page = chrome.FindElement(By.TagName("body")).Text;
                 if (check_page.Contains("棚卸中") || chrome.Url.Contains("stop.php"))
