@@ -158,6 +158,7 @@ namespace _916_Chrome
                     fun.url = dt.Rows[0]["Url"].ToString();
 
                     chrome.Url = fun.url;
+                    Thread.Sleep(4000);  // add time sleep 2023/05/12 BY CT 
                     string username = dt.Rows[0]["UserName"].ToString();
                     chrome.FindElement(By.Name("customer_login_id")).SendKeys(username);
                     string password = dt.Rows[0]["Password"].ToString();
