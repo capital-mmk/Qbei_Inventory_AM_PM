@@ -155,8 +155,9 @@ namespace _037_Chrome
                 dt = qubl.Qbei_Setting_Select(qe);
                 string url = dt.Rows[0]["Url"].ToString();
                 chrome.Url = url;
+                Thread.Sleep(4000); // add time sleep 2023/05/12 BY CT 
                 string title = chrome.Title;
-
+               
                 string username = dt.Rows[0]["UserName"].ToString();
                 chrome.FindElement(By.Name("id")).SendKeys(username);
                 string password = dt.Rows[0]["Password"].ToString();
