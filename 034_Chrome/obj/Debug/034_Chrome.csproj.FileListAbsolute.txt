@@ -12,7 +12,6 @@ D:\Qbei_Inventory_AM_PM\034_Chrome\bin\Debug\QbeiAgencies_BL.pdb
 D:\Qbei_Inventory_AM_PM\034_Chrome\bin\Debug\QbeiAgencies_Common.pdb
 D:\Qbei_Inventory_AM_PM\034_Chrome\bin\Debug\QbeiAgencies_DL.pdb
 D:\Qbei_Inventory_AM_PM\034_Chrome\bin\Debug\WebDriver.xml
-D:\Qbei_Inventory_AM_PM\034_Chrome\obj\Debug\034_Chrome.csprojAssemblyReference.cache
 D:\Qbei_Inventory_AM_PM\034_Chrome\obj\Debug\034_Chrome.csproj.CoreCompileInputs.cache
 D:\Qbei_Inventory_AM_PM\034_Chrome\obj\Debug\034_Chrome.csproj.CopyComplete
 D:\Qbei_Inventory_AM_PM\034_Chrome\obj\Debug\034_Chrome.exe
