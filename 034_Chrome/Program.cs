@@ -24,6 +24,8 @@ namespace _034_Chrome
         public static Qbei_Entity entity = new Qbei_Entity();
         public static int i = 0;
         public static ChromeOptions option = new ChromeOptions();
+        static string strParam = string.Empty;
+        public static string st = string.Empty;
 
         /// <summary>
         /// System(Start).
@@ -35,7 +37,21 @@ namespace _034_Chrome
 
         static void Main(string[] args)
         {
-            testflag();
+            
+            ///<remark>
+            ///Check of args of count.
+            ///</remark>
+            if (args.Count() > 0)
+            {
+                strParam = args[0].ToString();
+                
+                testflag();
+            }
+            else
+            {
+                testflag();
+            }
+
         }
 
         public static void testflag()
@@ -97,10 +113,28 @@ namespace _034_Chrome
                 fun.CreateFileAndFolder();
                 fun.Qbei_Delete(34);
                 fun.Qbei_ErrorDelete(34);
-                dt034 = fun.GetDatatable("034");
-                //dt034 = fun.GetOrderData(dt034, "https://sips.shimano.co.jp/front/g/g", "034", string.Empty);
+                if (String.IsNullOrEmpty(strParam))
+                {
+                    dt034 = fun.GetDatatable("034");
+                    //dt034 = fun.GetOrderData(dt034, "https://sips.shimano.co.jp/front/g/g", "034", string.Empty);//<remark Close Logic of OnceAweek 2021/07/08 />
+                }
+                else
+                    dt034 = fun.GetRerunData("034");
                 fun.GetTotalCount("034");
-                ReadData();
+
+                if (dt034 != null)
+                {
+                    ReadData();
+                }
+                else
+                {
+                    qe.site = 34;
+                    qe.flag = 2;
+                    qe.starttime = string.Empty;
+                    qe.endtime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+                    fun.ChangeFlag(qe);
+                    Environment.Exit(0);
+                }
             }
             catch (Exception ex)
             {
@@ -108,6 +142,9 @@ namespace _034_Chrome
                 Environment.Exit(0);
             }
         }
+
+
+
         /// <summary>
         /// Site of Data.
         /// </summary>
@@ -218,7 +255,7 @@ namespace _034_Chrome
                                                         Thread.Sleep(1000);
                                                         entity.price = entity.price.Replace("¥", string.Empty).Replace(",", string.Empty);
 
-
+                                                    
                                                         string StockTxtbody = chrome.FindElement(By.TagName("body")).Text;
                                                         if (StockTxtbody.Contains("入荷予定: "))
                                                         {
@@ -264,6 +301,7 @@ namespace _034_Chrome
                                                 }
                                             }
                                         }
+                                        
                                         else
                                         {
                                             fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
