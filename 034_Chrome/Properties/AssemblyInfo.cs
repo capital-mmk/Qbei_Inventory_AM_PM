@@ -5,11 +5,11 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("034_Chrome")]
+[assembly: AssemblyTitle("034-chrome")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("034_Chrome")]
+[assembly: AssemblyProduct("034-chrome")]
 [assembly: AssemblyCopyright("Copyright ©  2023")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
@@ -20,7 +20,7 @@ using System.Runtime.InteropServices;
 [assembly: ComVisible(false)]
 
 // The following GUID is for the ID of the typelib if this project is exposed to COM
-[assembly: Guid("c2782c07-f9c1-4332-9ed5-99ff2a1c4ea1")]
+[assembly: Guid("9c853f8a-ae53-4c8e-9191-8c40e7c646ec")]
 
 // Version information for an assembly consists of the following four values:
 //

@@ -186,9 +186,10 @@ namespace _034_Chrome
                         Thread.Sleep(2000);
                         string password = dt.Rows[0]["Password"].ToString();
                         chrome.FindElement(By.Id("login-form-password")).SendKeys(password);
+                        Thread.Sleep(2000);
                         fun.WriteLog("Navigation to Site Url success------", "034-");
                         chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[2]/app-login/div/div/form/div[7]/button")).Click();
-
+                        Thread.Sleep(2000);
                         string body = chrome.FindElement(By.TagName("body")).Text;
                         if (body.Contains("メールアドレスまたはパスワードが正しくありません"))
                         {
@@ -238,24 +239,35 @@ namespace _034_Chrome
                                             {
                                                 try
                                                 {
-                                                    Thread.Sleep(5000);
-                                                    if (chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text == null)
+                                                    Thread.Sleep(2000);
+                                                    int counter = 0;
+                                                label1:
+                                                    if (counter < 10)
                                                     {
-                                                        fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Access Denied!", entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
-                                                        fun.WriteLog("Access Denied! " + entity.janCode + " " + entity.orderCode, "034-");
-                                                    }
-                                                    else
-                                                    {
-                                                        Thread.Sleep(5000);
+                                                        chrome.Url = entity.purchaseURL;
+                                                        Thread.Sleep(8000);
+
                                                         string date = string.Empty;
-                                                        string alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
-                                                        Thread.Sleep(1000);
-                                                        entity.qtyStatus = alt.Contains("在庫なし") ? "empty" : alt.Contains("在庫あり") ? "good" : "empty";
+                                                        string alt = string.Empty;
+                                                        string Stockbody = chrome.FindElement(By.TagName("body")).Text;
+                                                        if (Stockbody.Contains("在庫なし") || Stockbody.Contains("在庫あり"))
+                                                        {
+                                                            alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
+                                                            Thread.Sleep(2000);
+                                                            entity.qtyStatus = alt.Contains("在庫なし") ? "empty" : alt.Contains("在庫あり") ? "good" : "empty";
+                                                        }
+                                                        else
+                                                        {
+                                                            Thread.Sleep(3000);
+                                                            counter++;
+                                                            goto label1;
+                                                        }
+
                                                         entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div/span")).Text;
-                                                        Thread.Sleep(1000);
+                                                        Thread.Sleep(2000);
                                                         entity.price = entity.price.Replace("¥", string.Empty).Replace(",", string.Empty);
 
-                                                    
+
                                                         string StockTxtbody = chrome.FindElement(By.TagName("body")).Text;
                                                         if (StockTxtbody.Contains("入荷予定: "))
                                                         {
@@ -288,8 +300,8 @@ namespace _034_Chrome
                                                             }
 
                                                         }
-                                                        fun.Qbei_Inserts(entity);
                                                     }
+                                                        fun.Qbei_Inserts(entity);
                                                 }
                                                 catch (Exception ex)
                                                 {
