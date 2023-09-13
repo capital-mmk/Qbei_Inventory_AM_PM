@@ -26,34 +26,22 @@ namespace _034_Chrome
         public static ChromeOptions option = new ChromeOptions();
         static string strParam = string.Empty;
         public static string st = string.Empty;
-
-        /// <summary>
-        /// System(Start).
-        /// </summary>
-        /// <remark>
-        /// Continue to testflag process.
-        /// </remark>
-        [STAThread]
-
         static void Main(string[] args)
         {
-            
             ///<remark>
             ///Check of args of count.
             ///</remark>
             if (args.Count() > 0)
             {
                 strParam = args[0].ToString();
-                
+
                 testflag();
             }
             else
             {
                 testflag();
             }
-
         }
-
         public static void testflag()
         {
             try
@@ -62,8 +50,9 @@ namespace _034_Chrome
                 qe.site = 34;
                 qe.flag = 1;
                 DataTable dtflag = fun.SelectFlag(34);
-                int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
-               
+                int flag = 0;
+                //int flag = Convert.ToInt32(dtflag.Rows[0]["FlagIsFinished"].ToString());
+
                 /// <summary>
                 /// Flag Number of Check.
                 /// </summary>
@@ -71,6 +60,7 @@ namespace _034_Chrome
                 /// Check to flag is "0" or "1" or "2".
                 /// when flag is 0,Change to flag is 1 and Continue to StartRun Process.
                 /// </remark>
+
                 if (flag == 0)
                 {
                     fun.ChangeFlag(qe);
@@ -98,13 +88,6 @@ namespace _034_Chrome
             }
         }
 
-        /// <summary>
-        /// Site and Data Table.
-        /// </summary>
-        /// <remark>
-        /// Inspection and processing to Data and Data Table.
-        /// </remark>
-        /// 
         public static void StartRun()
         {
             try
@@ -142,25 +125,30 @@ namespace _034_Chrome
                 Environment.Exit(0);
             }
         }
-
-
-
-        /// <summary>
-        /// Site of Data.
-        /// </summary>
-        /// <remark>
-        /// Read to Data and Url.
-        /// </remark>
-        /// 
         public static void ReadData()
         {
             try
             {
                 var chromeOptions = new ChromeOptions();
+
                 chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
+                chromeOptions.AddExtension(@"C:\TempCRX\extension_3_3_1_0.crx");
                 chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
                 chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
                 chromeOptions.AddArguments("-no-sandbox");
+                chromeOptions.AddArgument("--start-maximized");
+                chromeOptions.AddArgument(@"--headless");
+                chromeOptions.AddArguments(@"--log-level=3");
+                //chromeOptions.AddAdditionalCapability(CapabilityType.EnableProfiling, true, true);
+                //chromeOptions.SetLoggingPreference("performance", LogLevel.All);
+                //chromeOptions.AddArgument("--disable-gpu");
+                //chromeOptions.AddArgument("--no-sandbox");
+                //chromeOptions.AddArguments("--disable-storage-reset");
+                // options.addArguments("--start-maximized");
+                //DesiredCapabilities capabilities = new DesiredCapabilities();
+                //capabilities.SetCapability(ChromeOptions.Capability, chromeOptions);
+                //capabilities.SetCapability("pageLoadStrategy", "none");
+                //webDriver driver = new ChromeDriver(capabilities);
 
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
                 using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))
@@ -172,9 +160,11 @@ namespace _034_Chrome
                     qe.SiteID = 34;
                     dt = qubl.Qbei_Setting_Select(qe);
                     fun.url = dt.Rows[0]["Url"].ToString();
-                    chrome.Url = fun.url;
+                    //chrome.Url = fun.url;
+                    chrome.Navigate().GoToUrl(fun.url);
+
                     string title = chrome.Title;
-                    Thread.Sleep(8000);
+                    Thread.Sleep(5000);
                     ///<remark>
                     ///Login to mall.
                     ///</remark>
@@ -182,13 +172,14 @@ namespace _034_Chrome
                     try
                     {
                         string username = dt.Rows[0]["UserName"].ToString();
+                        Thread.Sleep(1000);
                         chrome.FindElement(By.Id("login-form-email")).SendKeys(username);
-                        Thread.Sleep(2000);
                         string password = dt.Rows[0]["Password"].ToString();
+                        Thread.Sleep(1000);
                         chrome.FindElement(By.Id("login-form-password")).SendKeys(password);
-                        Thread.Sleep(2000);
                         fun.WriteLog("Navigation to Site Url success------", "034-");
-                        chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[2]/app-login/div/div/form/div[7]/button")).Click();
+                        Thread.Sleep(1000);
+                        chrome.FindElement(By.ClassName("btn-primary")).Click();
                         Thread.Sleep(2000);
                         string body = chrome.FindElement(By.TagName("body")).Text;
                         if (body.Contains("メールアドレスまたはパスワードが正しくありません"))
@@ -203,12 +194,14 @@ namespace _034_Chrome
                             fun.WriteLog("Login success             ------", "034-");
                             try
                             {
+                                //chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/");
+                                //Thread.Sleep(8000);
                                 int Lastrow = dt034.Rows.Count;
                                 for (i = 0; i < Lastrow; i++)
                                 {
                                     if (i < Lastrow)
                                     {
-                                        Thread.Sleep(2000);
+                                        //Thread.Sleep(1000);
                                         entity = new Qbei_Entity();
                                         entity.siteID = 34;
                                         entity.sitecode = "034";
@@ -222,98 +215,133 @@ namespace _034_Chrome
 
                                         if (!string.IsNullOrWhiteSpace(entity.orderCode))
                                         {
-                                            chrome.Url = entity.purchaseURL;
-                                            Thread.Sleep(8000);
-                                            string NGbody = chrome.FindElement(By.TagName("body")).Text;
-                                            if (NGbody.Contains("販売終了") || chrome.Url.Contains("product-not-found"))
+                                            //chrome.Url = entity.purchaseURL;
+                                            chrome.Navigate().GoToUrl(entity.purchaseURL);
+                                            int t_counter = 0;
+                                        label2:
+                                            if (t_counter < 10)
                                             {
-
-                                                entity.qtyStatus = "empty";
-                                                entity.stockDate = "2100-02-01";
-                                                entity.price = dt034.Rows[i]["下代"].ToString();
-                                                entity.True_StockDate = "項目なし";
-                                                entity.True_Quantity = "項目なし";
-                                                fun.Qbei_Inserts(entity);
-                                            }
-                                            else
-                                            {
-                                                try
+                                                Thread.Sleep(2000);
+                                                string Allbody = chrome.FindElement(By.TagName("body")).Text;
+                                                if (Allbody.Contains("販売終了") || chrome.Url.Contains("product-not-found") || Allbody.Contains("在庫なし") || Allbody.Contains("在庫あり"))
                                                 {
-                                                    Thread.Sleep(2000);
-                                                    int counter = 0;
-                                                label1:
-                                                    if (counter < 10)
+                                                    string current_url = chrome.Url;
+                                                    string NGbody = chrome.FindElement(By.TagName("body")).Text;
+                                                    if (NGbody.Contains("販売終了") || current_url.Contains("product-not-found"))
                                                     {
-                                                        chrome.Url = entity.purchaseURL;
-                                                        Thread.Sleep(8000);
 
-                                                        string date = string.Empty;
-                                                        string alt = string.Empty;
-                                                        string Stockbody = chrome.FindElement(By.TagName("body")).Text;
-                                                        if (Stockbody.Contains("在庫なし") || Stockbody.Contains("在庫あり"))
+                                                        entity.qtyStatus = "empty";
+                                                        entity.stockDate = "2100-02-01";
+                                                        entity.price = dt034.Rows[i]["下代"].ToString();
+                                                        entity.True_StockDate = "項目なし";
+                                                        entity.True_Quantity = "項目なし";
+                                                        fun.Qbei_Inserts(entity);
+                                                    }
+                                                    else
+                                                    {
+                                                        try
                                                         {
-                                                            alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
-                                                            Thread.Sleep(2000);
-                                                            entity.qtyStatus = alt.Contains("在庫なし") ? "empty" : alt.Contains("在庫あり") ? "good" : "empty";
-                                                        }
-                                                        else
-                                                        {
-                                                            Thread.Sleep(3000);
-                                                            counter++;
-                                                            goto label1;
-                                                        }
-
-                                                        entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div/span")).Text;
-                                                        Thread.Sleep(2000);
-                                                        entity.price = entity.price.Replace("¥", string.Empty).Replace(",", string.Empty);
-
-
-                                                        string StockTxtbody = chrome.FindElement(By.TagName("body")).Text;
-                                                        if (StockTxtbody.Contains("入荷予定: "))
-                                                        {
-                                                            date = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span[2]")).Text;
-                                                        }
-                                                        // 入荷予定日がNULLの時
-                                                        if (string.IsNullOrWhiteSpace(date))
-                                                        {
-
-                                                            entity.stockDate = "2100-02-01";
-                                                            entity.True_StockDate = "項目なし";
-                                                            entity.True_Quantity = alt;
-                                                        }
-                                                        else
-                                                        {
-                                                            if ((!string.IsNullOrWhiteSpace(date)) && alt.Contains("在庫なし"))
+                                                            int counter = 0;
+                                                        //chrome.Url = entity.purchaseURL;
+                                                        //Thread.Sleep(6000);
+                                                        label1:
+                                                            if (counter < 3)
                                                             {
-                                                                string Day = date.Replace("入荷予定:", "").Replace("日後", "").Replace("\r\n", "").Trim();//"入荷予定: 34 日後";
-                                                                string CalDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day).AddDays(int.Parse(Day)).ToString("yyyy-MM-dd");
-                                                                entity.stockDate = CalDate;
-                                                                entity.True_StockDate = date;
-                                                                entity.True_Quantity = alt;
+                                                                Thread.Sleep(1000);
+                                                                string date = string.Empty;
+                                                                string alt = string.Empty;
+                                                                string Stockbody = chrome.FindElement(By.TagName("body")).Text;
+
+                                                                if (Stockbody.Contains("在庫なし") || Stockbody.Contains("在庫あり"))
+                                                                {
+                                                                    alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
+                                                                    entity.qtyStatus = alt.Contains("在庫なし") ? "empty" : alt.Contains("在庫あり") ? "good" : "empty";
+                                                                    Thread.Sleep(2000);
+                                                                    entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                    entity.price = entity.price.Replace("¥", string.Empty).Replace(",", string.Empty);
+
+                                                                    string StockTxtbody = chrome.FindElement(By.TagName("body")).Text;
+                                                                    if (StockTxtbody.Contains("入荷予定: "))
+                                                                    {
+                                                                        date = chrome.FindElement(By.ClassName("leadtime-text")).Text;
+                                                                    }
+                                                                    // 入荷予定日がNULLの時
+                                                                    if (string.IsNullOrWhiteSpace(date))
+                                                                    {
+
+                                                                        entity.stockDate = "2100-02-01";
+                                                                        entity.True_StockDate = "項目なし";
+                                                                        entity.True_Quantity = alt;
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        if ((!string.IsNullOrWhiteSpace(date)) && alt.Contains("在庫なし"))
+                                                                        {
+                                                                            string Day = date.Replace("入荷予定:", "").Replace("日後", "").Replace("\r\n", "").Trim();//"入荷予定: 34 日後";
+                                                                            string CalDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day).AddDays(int.Parse(Day)).ToString("yyyy-MM-dd");
+                                                                            entity.stockDate = CalDate;
+                                                                            entity.True_StockDate = date;
+                                                                            entity.True_Quantity = alt;
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            entity.stockDate = "2100-02-01";
+                                                                            entity.True_StockDate = "項目なし";
+                                                                            entity.True_Quantity = alt;
+
+                                                                        }
+
+                                                                    }
+                                                                }
+                                                                else
+                                                                {
+                                                                    Thread.Sleep(1000);
+                                                                    Stockbody = chrome.FindElement(By.TagName("body")).Text;
+                                                                    if (Stockbody.Contains("在庫なし") || Stockbody.Contains("在庫あり"))
+                                                                    {
+                                                                        counter++;
+                                                                        goto label1;
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        entity.qtyStatus = "empty";
+                                                                        entity.stockDate = "2100-02-01";
+                                                                        entity.price = dt034.Rows[i]["下代"].ToString();
+                                                                        entity.True_StockDate = "項目なし";
+                                                                        entity.True_Quantity = "項目なし";
+                                                                        //fun.Qbei_Inserts(entity);
+                                                                        counter++;
+                                                                        goto label1;
+                                                                    }
+                                                                }
+                                                            }
+                                                            if (entity.qtyStatus != null)
+                                                            {
+                                                                fun.Qbei_Inserts(entity);
                                                             }
                                                             else
                                                             {
-                                                                entity.stockDate = "2100-02-01";
-                                                                entity.True_StockDate = "項目なし";
-                                                                entity.True_Quantity = alt;
-
+                                                                fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "entity.qtyStatus is null!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
                                                             }
+                                                            //fun.Qbei_Inserts(entity);
+                                                        }
+                                                        catch (Exception ex)
+                                                        {
+                                                            fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
+                                                            fun.WriteLog(ex, "034-", entity.janCode, entity.orderCode);
 
+                                                            chrome.Quit();
+                                                            Environment.Exit(0);
                                                         }
                                                     }
-                                                        fun.Qbei_Inserts(entity);
                                                 }
-                                                catch (Exception ex)
+                                                else
                                                 {
-                                                    fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), ex.Message, entity.janCode, entity.orderCode, 4, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
-                                                    fun.WriteLog(ex, "034-", entity.janCode, entity.orderCode);
-
-                                                    chrome.Quit();
-                                                    Environment.Exit(0);
+                                                    t_counter++;
+                                                    goto label2;
                                                 }
                                             }
                                         }
-                                        
                                         else
                                         {
                                             fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
@@ -358,8 +386,5 @@ namespace _034_Chrome
                 Environment.Exit(0);
             }
         }
-        /// <summary>
-        /// Login of Mall.
-        /// </summary>
     }
 }
