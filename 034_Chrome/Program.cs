@@ -99,7 +99,6 @@ namespace _034_Chrome
                 if (String.IsNullOrEmpty(strParam))
                 {
                     dt034 = fun.GetDatatable("034");
-                    //dt034 = fun.GetOrderData(dt034, "https://sips.shimano.co.jp/front/g/g", "034", string.Empty);//<remark Close Logic of OnceAweek 2021/07/08 />
                 }
                 else
                     dt034 = fun.GetRerunData("034");
@@ -139,16 +138,6 @@ namespace _034_Chrome
                 chromeOptions.AddArgument("--start-maximized");
                 chromeOptions.AddArgument(@"--headless");
                 chromeOptions.AddArguments(@"--log-level=3");
-                //chromeOptions.AddAdditionalCapability(CapabilityType.EnableProfiling, true, true);
-                //chromeOptions.SetLoggingPreference("performance", LogLevel.All);
-                //chromeOptions.AddArgument("--disable-gpu");
-                //chromeOptions.AddArgument("--no-sandbox");
-                //chromeOptions.AddArguments("--disable-storage-reset");
-                // options.addArguments("--start-maximized");
-                //DesiredCapabilities capabilities = new DesiredCapabilities();
-                //capabilities.SetCapability(ChromeOptions.Capability, chromeOptions);
-                //capabilities.SetCapability("pageLoadStrategy", "none");
-                //webDriver driver = new ChromeDriver(capabilities);
 
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
                 using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))
@@ -215,7 +204,6 @@ namespace _034_Chrome
 
                                         if (!string.IsNullOrWhiteSpace(entity.orderCode))
                                         {
-                                            //chrome.Url = entity.purchaseURL;
                                             chrome.Navigate().GoToUrl(entity.purchaseURL);
                                             int t_counter = 0;
                                         label2:
@@ -242,8 +230,6 @@ namespace _034_Chrome
                                                         try
                                                         {
                                                             int counter = 0;
-                                                        //chrome.Url = entity.purchaseURL;
-                                                        //Thread.Sleep(6000);
                                                         label1:
                                                             if (counter < 3)
                                                             {
@@ -309,7 +295,6 @@ namespace _034_Chrome
                                                                         entity.price = dt034.Rows[i]["下代"].ToString();
                                                                         entity.True_StockDate = "項目なし";
                                                                         entity.True_Quantity = "項目なし";
-                                                                        //fun.Qbei_Inserts(entity);
                                                                         counter++;
                                                                         goto label1;
                                                                     }
@@ -323,7 +308,7 @@ namespace _034_Chrome
                                                             {
                                                                 fun.Qbei_ErrorInsert(34, fun.GetSiteName("034"), "entity.qtyStatus is null!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "034");
                                                             }
-                                                            //fun.Qbei_Inserts(entity);
+                                                            
                                                         }
                                                         catch (Exception ex)
                                                         {
