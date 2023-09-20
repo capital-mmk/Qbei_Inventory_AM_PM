@@ -387,14 +387,16 @@ namespace _034_Chrome
                                                                         Thread.Sleep(1000);
                                                                         try
                                                                         {
-                                                                            entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                            //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                            entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                         }
                                                                         catch
                                                                         {
                                                                             try
                                                                             {
                                                                                 Thread.Sleep(2000);
-                                                                                entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                             }
                                                                             catch
                                                                             {
@@ -402,19 +404,22 @@ namespace _034_Chrome
                                                                                 {
                                                                                     chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
                                                                                     Thread.Sleep(2000);
-                                                                                    entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                    //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                    entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                                 }
                                                                                 catch
                                                                                 {
                                                                                     try
                                                                                     {
                                                                                         Thread.Sleep(2000);
-                                                                                        entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                        //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                        entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                                     }
                                                                                     catch
                                                                                     {
                                                                                         Thread.Sleep(2000);
-                                                                                        entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                        //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
+                                                                                        entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                                     }
                                                                                 }
                                                                             }
