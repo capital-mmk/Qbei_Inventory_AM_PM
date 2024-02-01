@@ -695,7 +695,8 @@ namespace _139
             //}
             //</remark 2020/10/21 End>
             //webBrowser1.DocumentCompleted -= new WebBrowserDocumentCompletedEventHandler(webBrowser1_Item);
-            webBrowser1.Navigate(strUrl);
+            //webBrowser1.Navigate(strUrl);
+            webBrowser1.Navigate(objCom.url + "login");
             webBrowser1.DocumentCompleted += new WebBrowserDocumentCompletedEventHandler(webBrowser1_Search);
         }
 
