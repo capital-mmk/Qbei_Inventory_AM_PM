@@ -186,7 +186,7 @@ namespace _017_Chrome
                                     else
                                     {
                                         chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/main/section/ul/li/p[2]/a")).Click();
-                                        Thread.Sleep(2000);
+                                        Thread.Sleep(3000);
 
                                         try
                                         {
