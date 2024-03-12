@@ -143,23 +143,12 @@ namespace _13ミズタニ
             try
             {
                 if (!String.IsNullOrEmpty(strParam))
-                    st = DateTime.Now.ToString();
+                st = DateTime.Now.ToString();
                 fun.setURL("013");
                 fun.Qbei_Delete(13);
                 fun.Qbei_ErrorDelete(13);
-                if (string.IsNullOrEmpty(strParam))
-                {
-                    dt013 = fun.GetDatatable("013");
-                }
-                else
-                {
-                    dt013 = fun.GetRerunData("013");
-                }
+                dt013 = fun.GetDatatable("013");
                 fun.GetTotalCount("013");
-                if (dt013 == null)
-                {
-                    Environment.Exit(0);
-                }
             }
             catch (Exception ex)
             {
@@ -223,8 +212,10 @@ namespace _13ミズタニ
                                 try
                                 {
                                     chrome.FindElement(By.Id("btnClear")).Click();
+                                    Thread.Sleep(1000);
                                     ordercode = dt013.Rows[i]["発注コード"].ToString();
                                     chrome.FindElement(By.Id("keyword")).SendKeys(ordercode);
+                                    Thread.Sleep(1000);
                                     chrome.FindElement(By.Id("btnSearch")).Click();
                                 }
                                 catch
@@ -233,6 +224,7 @@ namespace _13ミズタニ
                                     chrome.FindElement(By.Id("btnClear")).Click();
                                     ordercode = dt013.Rows[i]["発注コード"].ToString();
                                     chrome.FindElement(By.Id("keyword")).SendKeys(ordercode);
+                                    Thread.Sleep(1000);
                                     chrome.FindElement(By.Id("btnSearch")).Click();
                                 }
 
@@ -271,7 +263,7 @@ namespace _13ミズタニ
                                     }
                                     catch
                                     {
-                                        Thread.Sleep(2000);
+                                        Thread.Sleep(1000);
                                         chrome.FindElement(By.Id("btnClear")).Click();
                                         ordercode = dt013.Rows[i]["発注コード"].ToString();
                                         chrome.FindElement(By.Id("keyword")).SendKeys(ordercode);
@@ -290,6 +282,7 @@ namespace _13ミズタニ
                                 entity.reflectDate = dt013.Rows[i]["最終反映日"].ToString();
                                 entity.orderCode = dt013.Rows[i]["発注コード"].ToString();
 
+
                                 //<remark>
                                 //Check to Ordercode
                                 //</remark>
@@ -297,6 +290,16 @@ namespace _13ミズタニ
                                 {
                                     string Check_Message = chrome.FindElement(By.TagName("body")).Text;
                                     if (Check_Message.Contains("検索条件に該当する商品は、見つかりませんでした"))
+                                    {
+                                        entity.qtyStatus = "empty";
+                                        entity.stockDate = "2100-02-01";
+                                        entity.purchaseURL = chrome.Url;
+                                        entity.price = dt013.Rows[i]["下代"].ToString();
+                                        entity.True_StockDate = "Not Found";
+                                        entity.True_Quantity = "Not Found";
+                                        fun.Qbei_Inserts(entity);
+                                    }
+                                    else if (chrome.FindElement(By.XPath("/html/body/form/div[3]/div[4]/table/tbody/tr[2]/td[3]/table/tbody/tr[1]/td/span")).Text != entity.orderCode)
                                     {
                                         entity.qtyStatus = "empty";
                                         entity.stockDate = "2100-02-01";
@@ -419,18 +422,12 @@ namespace _13ミズタニ
                                             d = d.AddYears(1);
                                         }
                                         entity.stockDate = d.ToString("yyyy-MM-dd");
+
                                         if (entity.qtyStatus != "unknown status")
                                         {
                                             if (entity.qtyStatus != null)
                                             {
-                                                if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
-                                                {
-                                                    fun.RerunOrder(entity);
-                                                }
-                                                else
-                                                {
-                                                    fun.Qbei_Inserts(entity);
-                                                }
+                                                fun.Qbei_Inserts(entity);
                                             }
                                             else
                                             {
