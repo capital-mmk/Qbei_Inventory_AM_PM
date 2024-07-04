@@ -78,7 +78,7 @@ namespace _017_Chrome
             try
             {
                 if (!String.IsNullOrEmpty(strParam))
-                st = DateTime.Now.ToString();
+                    st = DateTime.Now.ToString();
                 fun.setURL("017");
                 fun.Qbei_Delete(17);
                 fun.Qbei_ErrorDelete(17);
@@ -183,14 +183,24 @@ namespace _017_Chrome
                                         entity.True_Quantity = "Not Found";
                                         fun.Qbei_Inserts(entity);
                                     }
+                                    else if (Message.Contains("SOLD OUT"))
+                                    {
+                                        entity.qtyStatus = "empty";
+                                        entity.stockDate = "2100-02-01";
+                                        entity.purchaseURL = chrome.Url;
+                                        entity.price = dt017.Rows[i]["下代"].ToString();
+                                        entity.True_StockDate = "Not Found";
+                                        entity.True_Quantity = "Not Found";
+                                        fun.Qbei_Inserts(entity);
+                                    }
                                     else
                                     {
-                                        chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/main/section/ul/li/p[2]/a")).Click();
-                                        Thread.Sleep(2000);
-
+                                        chrome.FindElement(By.CssSelector(".item-name > a:nth-child(1)")).Click();
+                                        Thread.Sleep(3000);
                                         try
                                         {
                                             entity.price = chrome.FindElement(By.CssSelector(".item-tax > span:nth-child(1)")).Text;
+                                            Thread.Sleep(2000);
                                             string stock = chrome.FindElement(By.CssSelector(".item-stock")).Text;
                                             entity.qtyStatus = stock.Equals("〇在庫あり") ? "good" : stock.Equals("△残りわずか") ? "small" : "unknown status";
                                             entity.True_Quantity = stock;
@@ -200,11 +210,13 @@ namespace _017_Chrome
                                             fun.Qbei_Inserts(entity);
                                             chrome.FindElement(By.XPath("/html/body/div[1]/div[1]/span[1]/a")).Click();
                                         }
-                                        
+
                                         catch
                                         {
                                             entity.price = chrome.FindElement(By.CssSelector(".item-tax > span:nth-child(1)")).Text;
-                                            string stock = chrome.FindElement(By.CssSelector(".restock-btn")).Text;
+                                            Thread.Sleep(2000);
+                                            string stock = chrome.FindElement(By.CssSelector(".add-cart-btn")).Text;
+                                            Thread.Sleep(2000);
                                             entity.qtyStatus = "empty";
                                             entity.stockDate = "2100-02-01";
                                             entity.purchaseURL = chrome.Url;
@@ -224,7 +236,7 @@ namespace _017_Chrome
                                             entity.True_Quantity = "Not Found";
                                         }
                                     }
-                                 
+
                                 }
                                 else
                                 {
