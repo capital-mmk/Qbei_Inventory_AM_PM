@@ -269,7 +269,7 @@ namespace Common
                     //</remark 2021/10/29 End>
                     //
                     //dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");<remark Edit Logic for ordercode 2021/04/05 />
-                    dr = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード = 'NULL' OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
+                    dr = dtTemp.Select("発注コード=' ' OR 発注コード = '‐' OR 発注コード like '|%' OR 発注コード = '' OR 発注コード is NULL OR 発注コード = 'NULL' OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
                     if (dr.Count() > 0)
                     {
                         //if (!shopID.Equals("036"))
@@ -278,7 +278,7 @@ namespace Common
                         /// Save Data into Qbei_ErrorLog
                         /// </remark>
                         //DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード='-' OR 発注コード= '--'").CopyToDataTable();<remark Edit Logic for ordercode 2021/04/05 />
-                        DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード = 'NULL' OR 発注コード='-' OR 発注コード= '--'OR 発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
+                        DataTable dtBlankOrder = dtTemp.Select("発注コード=' 'OR 発注コード = '‐' OR 発注コード like '|%' OR 発注コード = '' OR 発注コード is NULL OR 発注コード = 'NULL' OR 発注コード='-' OR 発注コード= '--'OR 発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
                         dtBlankOrder.Columns.Add(dc);
                             int col = dtBlankOrder.Rows.Count;
                             xml = DataTableToXml(dtBlankOrder);
@@ -298,7 +298,7 @@ namespace Common
                         //}
                     }
 
-                    dr = dtTemp.Select("発注コード<>' ' AND 発注コード <> '' AND 発注コード is not NULL AND  発注コード <> 'NULL' AND 発注コード<> '-' AND 発注コード<> '--' ");
+                    dr = dtTemp.Select("発注コード<>' ' AND 発注コード <> '‐' AND 発注コード <> '' AND 発注コード is not NULL AND  発注コード <> 'NULL' AND 発注コード<> '-' AND 発注コード<> '--' ");
                     if (dr.Count() > 0)
                     {
                         //if (!shopID.Equals("036"))
@@ -306,38 +306,42 @@ namespace Common
                         dtNotNull = dtTemp.Select("発注コード<>' ' AND 発注コード <> '' AND 発注コード is not NULL AND 発注コード <> 'NULL' AND 発注コード<> '-' AND 発注コード<> '--'").CopyToDataTable();
                         //Trim 
                         dtNotNull.AsEnumerable().ToList().ForEach(r => r["発注コード"] = r.Field<string>("発注コード").Trim());
-                            //<remark Add Logic 2021/05/04 Start>
-                            //<remark Add Logic 2021/09/10 Start>
-                            DataRow[] dr_percent = dtTemp.Select("発注コード like '/%' OR 発注コード like '-%'");
-                            if (dr_percent.Count() > 0)
+                        //<remark Add Logic 2021/05/04 Start>
+                        //<remark Add Logic 2021/09/10 Start>
+                        DataRow[] dr_percent = dtTemp.Select("発注コード like '/%' OR 発注コード like '|%' OR 発注コード like '-%'");
+                        if (dr_percent.Count() > 0)
                             {
                                 DataTable dtselect = dtTemp.Select("発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
                                 var select = dtNotNull.AsEnumerable().Where(r => !dtselect.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード")));
                                 dtNotNull = select.OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
                             }
-                            //</remark Add Logic 2021/09/10 End>
-                            //</remark Add Logic 2021/05/04 End>
+                        //</remark Add Logic 2021/09/10 End>
+                        //</remark Add Logic 2021/05/04 End>
+                        //2018-05-07 Start
+                        //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
+                        //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
+                        //2018-05-07 End
+                        //2018-08-29 Start
+                        //var notInteger2 = dtNotNull.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
+                        //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
+                        //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A")));//<remark Add Logic for Ordercode 2020/07/30 />
+                        var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A") || r.Field<string>("発注コード").Contains("|") || r.Field<string>("発注コード").Contains(".")));//<remark Add Logic for Ordercode 2022/05/24 />
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-05-07 End
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-08-29 Start
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //var notInteger2 = notInteger.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-08-29 End
+                        if (notInteger.Any())
+                        {
+                            /// <remark>
+                            /// Save Data into Qbei_ErrorLog
+                            /// </remark>
+
                             //2018-05-07 Start
-                            //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
-                            //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
-                            //2018-05-07 End
-                            //2018-08-29 Start
-                            //var notInteger2 = dtNotNull.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
-                            //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
-                            //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A")));//<remark Add Logic for Ordercode 2020/07/30 />
-                            var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A")));//<remark Add Logic for Ordercode 2022/05/24 />
-                            //2018-08-29 End
-                            if (notInteger.Any())
-                            {
-                                /// <remark>
-                                /// Save Data into Qbei_ErrorLog
-                                /// </remark>
-                                //2018-05-07 Start
-                                //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
-                                //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
-                                //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A"))).CopyToDataTable();//<remark Add Logic for Ordercode 2020/07/30 />
-                                dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A"))).CopyToDataTable();//<remark Add Logic for Ordercode 2022/05/24 />
-                                //2018-05-07 End
+                            //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
+                            //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
+                            //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A"))).CopyToDataTable();//<remark Add Logic for Ordercode 2020/07/30 />
+                            dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A") || r.Field<string>("発注コード").Contains("|") || r.Field<string>("発注コード").Contains("."))).CopyToDataTable();//<remark Add Logic for Ordercode 2022/05/24 />
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          //2018-05-07 End
                                 dc = new DataColumn("SiteName");
                                 dc.DefaultValue = GetSiteName(shopID);
                                 dtNotInteger.Columns.Add(dc);
@@ -362,8 +366,8 @@ namespace Common
                                     dtOrder = data.OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
                                 else
                                     dtOrder = null;
-                            }
-                            else
+                        }
+                         else
                                 dtOrder = dtNotNull.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
                         //}
 
