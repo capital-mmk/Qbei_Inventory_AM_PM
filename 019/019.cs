@@ -216,12 +216,14 @@ namespace _019深谷_フカヤ_
                             try
                             {
                                 chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
+                                Thread.Sleep(2000);
                             }
                             catch
                             {
                                 try
                                 {
                                     chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
+                                    Thread.Sleep(2000);
                                     Check_URL = chrome.Url;
                                     if (Check_URL.Equals("https://webcart.fukaya-nagoya.co.jp/consumer/"))
                                     {
@@ -231,6 +233,7 @@ namespace _019深谷_フカヤ_
                                         chrome.FindElement(By.Id("login")).Click();
                                         Thread.Sleep(8000);
                                         chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
+                                        Thread.Sleep(2000);
                                     }
                                 }
                                 catch
@@ -238,6 +241,7 @@ namespace _019深谷_フカヤ_
                                     try
                                     {
                                         chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
+                                        Thread.Sleep(2000);
                                         Check_URL = chrome.Url;
                                         if (Check_URL.Equals("https://webcart.fukaya-nagoya.co.jp/consumer/"))
                                         {
@@ -247,6 +251,7 @@ namespace _019深谷_フカヤ_
                                             chrome.FindElement(By.Id("login")).Click();
                                             Thread.Sleep(8000);
                                             chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
+                                            Thread.Sleep(2000);
                                         }
                                     }
                                     catch
@@ -278,7 +283,7 @@ namespace _019深谷_フカヤ_
                             if (!chrome.Url.ToString().Contains("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1="))
 
                             {
-                                Thread.Sleep(50000);
+                                Thread.Sleep(20000);
                                 //od = dt019.Rows[i]["JANコード"].ToString();
                                 od = dt019.Rows[i]["発注コード"].ToString();
                                 //chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&content1=" + od);//<Edit Logic for Search 2021/03/24 />
@@ -299,7 +304,7 @@ namespace _019深谷_フカヤ_
                                 od = dt019.Rows[i]["発注コード"].ToString();
                                 //chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&content1=" + od);//<Edit Logic for Search 2021/03/24 />
                                 chrome.Navigate().GoToUrl("https://weborder.fukaya-nagoya.co.jp/shop/shopbrand.html?search=&page=&sort=order&originalcode1=" + od);
-                                Thread.Sleep(20000);
+                                Thread.Sleep(15000);
                                 ItemCheck = chrome.FindElement(By.Id("M_total")).Text;
                             }
 
@@ -334,7 +339,7 @@ namespace _019深谷_フカヤ_
                                 }
                                 else
                                 {
-                                    //<remark Add Logic for Item Search 2021/05/11 Start>
+                                    //<remark Add Logic for Item Search 2021/05/11 Start>      
                                     int n = Convert.ToInt32(chrome.FindElements(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr")).Count()) - 1;
                                     if (n == 0)
                                     {
@@ -383,13 +388,13 @@ namespace _019深谷_フカヤ_
                                                             //<remark Add Logic for Stockdate 2021/04/08 Start>
                                                             try
                                                             {
-                                                                Thread.Sleep(20000);
+                                                                Thread.Sleep(4000);
                                                                 //qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[2]/td[5]/span[2]")).Text;//<remark Edit Logic for Quantity 2021/05/12 />
                                                                 qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[5]/span[2]")).Text;
                                                             }
                                                             catch
                                                             {
-                                                                Thread.Sleep(2000);
+                                                                Thread.Sleep(4000);
                                                                 //qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[2]/td[5]/span")).Text;//<remark Edit Logic for Quantity 2021/05/12 />
                                                                 qty = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[5]/span")).Text;
                                                             }
@@ -401,7 +406,7 @@ namespace _019深谷_フカヤ_
 
                                                 //<remark>
                                                 //Check to have Digits at Quantity and take Quantity of Status
-                                                //</remark>   
+                                                //</remark>
                                                 bool isDigitPresent = qty.Any(c => char.IsDigit(c));
                                                 if (isDigitPresent == true)
                                                 {
@@ -428,7 +433,7 @@ namespace _019深谷_フカヤ_
                                                 string stockdate = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[2]")).Text;
                                                 //if (stockdate.Contains("入荷予定日"))<//remark Edit Logic for check to 廃番× 2022/10/19 />
                                                 //if ((stockdate.Contains("入荷予定日"))&&(!qty.Equals("廃番×")))<//remark Edit Logic for check to 欠品× 2022/10/20 />
-                                                if ((stockdate.Contains("入荷予定日")) && (!qty.Equals("廃番×")) && (!qty.Equals("欠品×")))
+                                                if ((stockdate.Contains("入荷予定日")) && (!qty.Equals("廃番×")))  //&& (!qty.Equals("欠品×"))   <remark Edit Logic for remove check to 欠品× 2024/07/25 >
                                                 {
                                                     //entity.stockDate = chrome.FindElement(By.ClassName("availabilityDate")).Text;//<remark Edit Logic for stockdate 2021/05/12 />
                                                     entity.stockDate = chrome.FindElement(By.XPath("/html/body/center/center/div[2]/div[7]/form[3]/div/div[3]/div/table/tbody/tr[" + (i + 1) + "]/td[2]/p[5]")).Text;
@@ -436,6 +441,11 @@ namespace _019深谷_フカヤ_
                                                     //entity.stockDate = entity.stockDate.Replace("/", "-");
                                                     DateTime da = Convert.ToDateTime(entity.stockDate);
                                                     entity.stockDate = da.ToString("yyyy-MM-dd");
+
+                                                    if (entity.stockDate.Contains("2999-12-31") || entity.stockDate.Contains("2999-12-30"))     // <remark stock date change for 欠品× 2024/07/25>
+                                                    {
+                                                        entity.stockDate = "2100-02-01";
+                                                    }
                                                     //<remark 2021/01/06>
                                                     entity.True_StockDate = chrome.FindElement(By.ClassName("availabilityDate")).Text.Replace("入荷予定日:", " ");
                                                     entity.True_Quantity = qty;
@@ -465,20 +475,12 @@ namespace _019深谷_フカヤ_
                                         }
                                         //</remark 2021/05/11 End>
 
-                                        //<remark Add Logic for Check to jancode 2021/05/27 Start>
-                                        //<remark Add Logic 2020/05/30 />
-                                        if (entity.qtyStatus != "unknown status")
+                                        //<remark Add Logic 2021/05/27 />
+                                        if ((entity.qtyStatus != "unknown status"))
                                         {
                                             if (entity.qtyStatus != null)
                                             {
-                                                if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
-                                                {
-                                                    fun.RerunOrder(entity);
-                                                }
-                                                else
-                                                {
-                                                    fun.Qbei_Inserts(entity);
-                                                }
+                                                fun.Qbei_Inserts(entity);
                                             }
                                             else
                                             {
@@ -489,28 +491,18 @@ namespace _019深谷_フカヤ_
                                         {
                                             fun.Qbei_ErrorInsert(19, fun.GetSiteName("019"), "Item doesn't Check!", entity.janCode, entity.orderCode, 5, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "019");
                                         }
-                                        //<remark Add Logic 2020/05/30 />
-                                        //</remark 2021/05/27 End>
+                                        //<remark Add Logic 2021/05/27 />
                                     }
                                     //<remark>
                                     //Insert to QbeiTable of Statuss
                                     //</remark>
-                                    //if ((!String.IsNullOrEmpty(strParam)) && ((entity.qtyStatus.Contains("empty") && (String.IsNullOrEmpty(entity.stockDate) || entity.stockDate.Contains("2100-01-01") || entity.stockDate.Contains("2100-02-01"))) || entity.qtyStatus.Contains("inquiry")))
-                                    //{
-                                    //    fun.RerunOrder(entity);
-                                    //}
-                                    //else
-                                    //{
-                                    //    fun.Qbei_Inserts(entity);
-                                    //}
-                                    //<remark Close Logic 2020/05/30 />
+                                    //fun.Qbei_Inserts(entity);//<remark Close Logic 2020/05/30 />
                                 }
                             }
                             else
                             {
                                 fun.Qbei_ErrorInsert(19, fun.GetSiteName("019"), "Order Code Not Found!", entity.janCode, entity.orderCode, 3, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "019");
                             }
-
                         }
                     }
                     qe.site = 19;
