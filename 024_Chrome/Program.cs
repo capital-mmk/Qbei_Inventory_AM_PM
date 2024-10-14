@@ -204,118 +204,38 @@ namespace _024_Chrome
 
                                     else if (Message.Contains(entity.janCode))
                                     {
+                                        string n = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[3]/div[1]/span")).Text;
+                                        int c = Convert.ToInt32(n);
 
-                                        if (chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[1]/div[3]/div[4]")).Text.Contains(entity.janCode)
-                                            && chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[1]/div[3]/div[2]")).Text.Contains(entity.orderCode))
+                                        for (int j = 1; j <= c; j++)
                                         {
 
-                                            entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[1]/div[4]/div[2]/span[1]")).Text;
-                                            entity.price = entity.price.Replace("円", string.Empty).Replace("お渡し価格：", string.Empty).Replace("(税抜)", string.Empty).Replace(",", string.Empty);
+                                            if (chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[" + (j) + "]/div[3]/div[4]")).Text.Contains(entity.janCode))
+                                            {
 
-                                            string stock = chrome.FindElement(By.CssSelector(".stock_value")).Text;
-                                            entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                            entity.True_Quantity = stock;
-                                            entity.stockDate = "2100-02-01";
-                                            entity.purchaseURL = dt024.Rows[i]["purchaserURL"].ToString();
-                                            entity.True_StockDate = "Not Found";
-                                            fun.Qbei_Inserts(entity);
+                                                entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[" + (j) + "]/div[4]/div[2]/span[1]")).Text;
+                                                entity.price = entity.price.Replace("円", string.Empty).Replace("お渡し価格：", string.Empty).Replace("(税抜)", string.Empty).Replace(",", string.Empty);
 
+                                                try
+                                                {
+                                                    string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[" + (j) + "]/div[4]/div[4]/div[1]/span[2]")).Text;
+                                                    entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
+                                                    entity.True_Quantity = stock;
+                                                }
+                                                catch
+                                                {
+                                                    string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[" + (j) + "]/div[4]/div[5]/div[1]/span[2]")).Text;
+                                                    entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
+                                                    entity.True_Quantity = stock;
+                                                }
+                                                entity.stockDate = "2100-02-01";
+                                                entity.purchaseURL = dt024.Rows[i]["purchaserURL"].ToString();
+                                                entity.True_StockDate = "Not Found";
+                                                fun.Qbei_Inserts(entity);
+
+                                                break;
+                                            }
                                         }
-
-                                        else if (chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[2]/div[3]/div[4]")).Text.Contains(entity.janCode))
-                                        {
-                                            entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[2]/div[4]/div[2]/span[1]")).Text;
-                                            entity.price = entity.price.Replace("円", string.Empty).Replace("お渡し価格：", string.Empty).Replace("(税抜)", string.Empty).Replace(",", string.Empty);
-
-                                            try
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[2]/div[4]/div[4]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            catch
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[2]/div[4]/div[5]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            entity.stockDate = "2100-02-01";
-                                            entity.purchaseURL = dt024.Rows[i]["purchaserURL"].ToString();
-                                            entity.True_StockDate = "Not Found";
-                                            fun.Qbei_Inserts(entity);
-
-                                        }
-
-                                        else if (chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[3]/div[3]/div[4]")).Text.Contains(entity.janCode))
-                                        {
-                                            entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[3]/div[4]/div[2]/span[1]")).Text;
-                                            entity.price = entity.price.Replace("円", string.Empty).Replace("お渡し価格：", string.Empty).Replace("(税抜)", string.Empty).Replace(",", string.Empty);
-                                            try
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[3]/div[4]/div[4]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            catch
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[3]/div[4]/div[5]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            entity.stockDate = "2100-02-01";
-                                            entity.purchaseURL = dt024.Rows[i]["purchaserURL"].ToString();
-                                            entity.True_StockDate = "Not Found";
-                                            fun.Qbei_Inserts(entity);
-
-                                        }
-
-                                        else if (chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[4]/div[3]/div[4]")).Text.Contains(entity.janCode))
-                                        {
-                                            entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[4]/div[4]/div[2]/span[1]")).Text;
-                                            entity.price = entity.price.Replace("円", string.Empty).Replace("お渡し価格：", string.Empty).Replace("(税抜)", string.Empty).Replace(",", string.Empty);
-                                            try
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[4]/div[4]/div[4]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            catch
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[4]/div[4]/div[5]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            entity.stockDate = "2100-02-01";
-                                            entity.purchaseURL = dt024.Rows[i]["purchaserURL"].ToString();
-                                            entity.True_StockDate = "Not Found";
-                                            fun.Qbei_Inserts(entity);
-
-                                        }
-
-                                        else
-                                        {
-                                            entity.price = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[5]/div[4]/div[2]/span[1]")).Text;
-                                            entity.price = entity.price.Replace("円", string.Empty).Replace("お渡し価格：", string.Empty).Replace("(税抜)", string.Empty).Replace(",", string.Empty);
-                                            try
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[5]/div[4]/div[4]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            catch
-                                            {
-                                                string stock = chrome.FindElement(By.XPath("/html/body/div[1]/div[2]/div[2]/div[5]/div[5]/div[4]/div[5]/div[1]/span[2]")).Text;
-                                                entity.qtyStatus = stock.Equals("◎") ? "good" : stock.Equals("○") ? "good" : stock.Equals("△") ? "small" : stock.Equals("×") ? "empty" : stock.Equals("お取寄品") ? "inquiry" : "unknown status";
-                                                entity.True_Quantity = stock;
-                                            }
-                                            entity.stockDate = "2100-02-01";
-                                            entity.purchaseURL = dt024.Rows[i]["purchaserURL"].ToString();
-                                            entity.True_StockDate = "Not Found";
-                                            fun.Qbei_Inserts(entity);
-
-                                        }
-
-
                                     }
 
 
