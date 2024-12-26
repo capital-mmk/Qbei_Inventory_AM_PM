@@ -1410,6 +1410,7 @@ namespace Common
             string path = string.Empty;
             switch (shopID)
             {
+                case "013": path = @"C:\Qbei_Log\013_Download\"; break;
                 case "014": path = @"C:\Qbei_Log\014_Download\"; break;
                 case "015": path = @"C:\Qbei_Log\015_Download\"; break;
                 case "035": path = @"C:\Qbei_Log\035_Download\"; break;
