@@ -157,6 +157,7 @@ namespace _145_Chrome
             chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";//<Add Logic for Chrome Path 2021/05/24 />
             chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");//<remark Add Logic for ChormeDriver 2021/09/02 />
             chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");//<remark Add Logic for ChormeDriver 2021/09/02 />
+            chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
             chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
             var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);//<remark Add Logic for ChormeDriver 2021/09/02 />                                                                                                                       
             //using (IWebDriver chrome = new ChromeDriver(chromeOptions))
@@ -237,7 +238,7 @@ namespace _145_Chrome
                 chrome.FindElement(By.Name("loginEmail")).SendKeys(username);
                 string password = dt.Rows[0]["Password"].ToString();
                 chrome.FindElement(By.Name("loginPassword")).SendKeys(password);
-                fun.WriteLog("Navigation to Site Url success------", "037-");
+                fun.WriteLog("Navigation to Site Url success------", "145-");
                 chrome.FindElement(By.Name("login")).Click();
                 Thread.Sleep(8000);
 
@@ -258,7 +259,7 @@ namespace _145_Chrome
                 {
                     fun.WriteLog("Login success             ------", "145-");
                     chrome.Navigate().GoToUrl("https://manys.i10.bcart.jp/list.php?keyword=");
-                    chrome.FindElement(By.CssSelector("body > div.wrapper.wrapper--column-2.wrapper--product-list.wrapper--bg > div > div > section.__control > div.__view-control > div.__select > form > button")).Click();  
+                    chrome.FindElement(By.CssSelector("body > div.wrapper.wrapper--column-2.wrapper--product-list.wrapper--bg > div > div > section.__control > div.__view-control > div.__select > form > button")).Click();
                 }
 
                 /// <summary>
@@ -307,7 +308,7 @@ namespace _145_Chrome
                             //Check to  Item is Correct Data 
                             //</remark>
                             string ItemCheck;
-                            ItemCheck= chrome.FindElement(By.TagName("body")).Text;
+                            ItemCheck = chrome.FindElement(By.TagName("body")).Text;
                             //try
                             //{
                             //    ItemCheck = chrome.FindElement(By.CssSelector("body > div.wrapper.wrapper--column-2.wrapper--product-list.wrapper--bg > div > div > section.__pagination.p-pagination > div > span")).Text;
@@ -328,7 +329,7 @@ namespace _145_Chrome
                             if (!string.IsNullOrWhiteSpace(entity.orderCode))
                             {
                                 if (ItemCheck.Contains("お探しの検索条件に合致する商品は見つかりませんでした。"))
-                                {                                   
+                                {
                                     entity.qtyStatus = "empty";
                                     entity.stockDate = "2100-02-01";
                                     entity.price = dt145.Rows[i]["下代"].ToString();
