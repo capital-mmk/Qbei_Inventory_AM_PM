@@ -139,6 +139,7 @@ namespace _014_chrome
                 chromeOptions.AddUserProfilePreference("download.default_directory", @"C:\Qbei_Log\014_Download\");
                 chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
                 chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
+                chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
                 chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
 
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
@@ -156,7 +157,7 @@ namespace _014_chrome
                     chrome.Url = url;
                     Thread.Sleep(4000);  // add time sleep 2023/05/12 BY CT 
                     string title = chrome.Title;
-                    
+
                     ///<remark>
                     ///Login to mall.
                     ///</remark>
@@ -170,6 +171,7 @@ namespace _014_chrome
                     fun.WriteLog("Navigation to Site Url success------", "014-");
                     //chrome.FindElement(By.Name("c_PASSWD")).Submit();
                     chrome.FindElement(By.Id("btnLogin")).Click();
+                    Thread.Sleep(2000);
                     //2019-08-09 End
 
                     //Thread.Sleep(2000);
