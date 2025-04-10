@@ -45,7 +45,7 @@ namespace _013_Chrome
                 qe.flag = 1;
                 dtSetting = fun.SelectFlag(013);
                 intFlag = int.Parse(dtSetting.Rows[0]["FlagIsFinished"].ToString());
-                
+
                 if (intFlag == 0)
                 {
                     fun.ChangeFlag(qe);
@@ -95,6 +95,7 @@ namespace _013_Chrome
             chromeOptions.AddUserProfilePreference("download.default_directory", @"C:\Qbei_Log\013_Download\");
             chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
             chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
+            chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
             chromeOptions.AddArguments("-no-sandbox");
             var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
 
@@ -158,9 +159,9 @@ namespace _013_Chrome
 
                 String filename = flist[0].ToString();
                 string csvPath = filename;
-                
+
                 DataTable dataTable = ConvertCSVToDataTableWithoutHeaders(csvPath);
-                
+
                 AddCustomHeaders(dataTable, new string[] { "商品コード", "JANコード", "在庫数量", "StockDate" });
 
                 DataTable dtItem = new DataTable();
@@ -188,7 +189,7 @@ namespace _013_Chrome
             }
 
         }
-        
+
         static DataTable ConvertCSVToDataTableWithoutHeaders(string filePath)
         {
             DataTable dataTable = new DataTable();
@@ -197,14 +198,14 @@ namespace _013_Chrome
             {
                 string firstLine = reader.ReadLine().Replace("'", String.Empty);
                 string[] values = firstLine.Split(',');
-                
+
                 for (int i = 0; i < values.Length; i++)
                 {
                     dataTable.Columns.Add($"Column{i + 1}");
                 }
-                
+
                 dataTable.Rows.Add(values);
-                
+
                 while (!reader.EndOfStream)
                 {
                     string line = reader.ReadLine().Replace("'", String.Empty);
