@@ -127,21 +127,11 @@ namespace _034_Chrome
         {
             try
             {
-                //var chromeOptions = new ChromeOptions();
-                //chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
-                //chromeOptions.AddExtension(@"C:\TempCRX\extension_3_3_1_0.crx");
-                //chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
-                //chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
-                //chromeOptions.AddArguments("-no-sandbox");
-                //chromeOptions.AddArgument("--start-maximized");
-                //chromeOptions.AddArgument(@"--headless");
-                //chromeOptions.AddArguments(@"--log-level=3");
-
-
                 var chromeOptions = new ChromeOptions();
                 chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
                 chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
                 chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
+                chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
                 chromeOptions.AddArguments("-no-sandbox");
 
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
@@ -208,7 +198,7 @@ namespace _034_Chrome
                                                 Thread.Sleep(1000);
                                                 fun.WriteLog("Navigation to Site Url success------", "034-");
                                                 chrome.FindElement(By.ClassName("btn-primary")).Click();
-                                                Thread.Sleep(2000);
+                                                Thread.Sleep(1000);
                                                 chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
                                                 Thread.Sleep(2000);
                                             }
@@ -228,7 +218,7 @@ namespace _034_Chrome
                                                     Thread.Sleep(1000);
                                                     fun.WriteLog("Navigation to Site Url success------", "034-");
                                                     chrome.FindElement(By.ClassName("btn-primary")).Click();
-                                                    Thread.Sleep(2000);
+                                                    Thread.Sleep(1000);
                                                     chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
                                                     Thread.Sleep(2000);
                                                 }
@@ -248,7 +238,7 @@ namespace _034_Chrome
                                                         Thread.Sleep(1000);
                                                         fun.WriteLog("Navigation to Site Url success------", "034-");
                                                         chrome.FindElement(By.ClassName("btn-primary")).Click();
-                                                        Thread.Sleep(2000);
+                                                        Thread.Sleep(1000);
                                                         chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
                                                         Thread.Sleep(2000);
                                                     }
@@ -279,7 +269,7 @@ namespace _034_Chrome
 
                                         if (!chrome.Url.ToString().Contains("https://b2b.shimano.com/bike/jp/ja/product/"))
                                         {
-                                            Thread.Sleep(4000);
+                                            Thread.Sleep(3000);
                                         }
 
                                         if (!string.IsNullOrWhiteSpace(entity.orderCode))
@@ -295,13 +285,13 @@ namespace _034_Chrome
                                                 Thread.Sleep(1000);
                                                 fun.WriteLog("Navigation to Site Url success------", "034-");
                                                 chrome.FindElement(By.ClassName("btn-primary")).Click();
-                                                Thread.Sleep(2000);
+                                                Thread.Sleep(1000);
                                                 chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
-                                                Thread.Sleep(3000);
+                                                Thread.Sleep(2000);
                                             }
                                             if (t_counter < 3)
                                             {
-                                                Thread.Sleep(2000);
+                                                Thread.Sleep(1000);
                                                 Allbody = chrome.FindElement(By.TagName("body")).Text;
                                                 if (!string.IsNullOrWhiteSpace(Allbody))
                                                 {
@@ -334,9 +324,9 @@ namespace _034_Chrome
                                                                     Thread.Sleep(1000);
                                                                     fun.WriteLog("Navigation to Site Url success------", "034-");
                                                                     chrome.FindElement(By.ClassName("btn-primary")).Click();
-                                                                    Thread.Sleep(2000);
+                                                                    Thread.Sleep(1000);
                                                                     chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
-                                                                    Thread.Sleep(3000);
+                                                                    Thread.Sleep(2000);
                                                                 }
                                                                 if (counter < 3)
                                                                 {
@@ -356,7 +346,7 @@ namespace _034_Chrome
                                                                         {
                                                                             try
                                                                             {
-                                                                                Thread.Sleep(2000);
+                                                                                Thread.Sleep(1000);
                                                                                 alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
                                                                             }
                                                                             catch
@@ -364,19 +354,19 @@ namespace _034_Chrome
                                                                                 try
                                                                                 {
                                                                                     chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
-                                                                                    Thread.Sleep(3000);
+                                                                                    Thread.Sleep(2000);
                                                                                     alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
                                                                                 }
                                                                                 catch
                                                                                 {
                                                                                     try
                                                                                     {
-                                                                                        Thread.Sleep(2000);
+                                                                                        Thread.Sleep(1000);
                                                                                         alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
                                                                                     }
                                                                                     catch
                                                                                     {
-                                                                                        Thread.Sleep(2000);
+                                                                                        Thread.Sleep(1000);
                                                                                         alt = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-stock-info/div/span")).Text;
                                                                                     }
                                                                                 }
@@ -394,7 +384,7 @@ namespace _034_Chrome
                                                                         {
                                                                             try
                                                                             {
-                                                                                Thread.Sleep(2000);
+                                                                                Thread.Sleep(1000);
                                                                                 //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
                                                                                 entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                             }
@@ -411,13 +401,13 @@ namespace _034_Chrome
                                                                                 {
                                                                                     try
                                                                                     {
-                                                                                        Thread.Sleep(2000);
+                                                                                        Thread.Sleep(1000);
                                                                                         //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
                                                                                         entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                                     }
                                                                                     catch
                                                                                     {
-                                                                                        Thread.Sleep(2000);
+                                                                                        Thread.Sleep(1000);
                                                                                         //entity.price = chrome.FindElement(By.ClassName("pdp-price-value")).Text;
                                                                                         entity.price = chrome.FindElement(By.XPath("/html/body/app-root/cx-storefront/main/cx-page-layout/cx-page-slot[1]/app-product-pricing/div/div[3]/span")).Text;
                                                                                     }
@@ -437,7 +427,7 @@ namespace _034_Chrome
                                                                             {
                                                                                 try
                                                                                 {
-                                                                                    Thread.Sleep(2000);
+                                                                                    Thread.Sleep(1000);
                                                                                     date = chrome.FindElement(By.ClassName("leadtime-text")).Text;
                                                                                 }
                                                                                 catch
@@ -445,19 +435,19 @@ namespace _034_Chrome
                                                                                     try
                                                                                     {
                                                                                         chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
-                                                                                        Thread.Sleep(2000);
+                                                                                        Thread.Sleep(1000);
                                                                                         date = chrome.FindElement(By.ClassName("leadtime-text")).Text;
                                                                                     }
                                                                                     catch
                                                                                     {
                                                                                         try
                                                                                         {
-                                                                                            Thread.Sleep(2000);
+                                                                                            Thread.Sleep(1000);
                                                                                             date = chrome.FindElement(By.ClassName("leadtime-text")).Text;
                                                                                         }
                                                                                         catch
                                                                                         {
-                                                                                            Thread.Sleep(2000);
+                                                                                            Thread.Sleep(1000);
                                                                                             date = chrome.FindElement(By.ClassName("leadtime-text")).Text;
                                                                                         }
                                                                                     }
@@ -493,7 +483,7 @@ namespace _034_Chrome
                                                                     }
                                                                     else
                                                                     {
-                                                                        Thread.Sleep(2000);
+                                                                        Thread.Sleep(1000);
                                                                         Stockbody = chrome.FindElement(By.TagName("body")).Text;
                                                                         if (Stockbody.Contains("在庫なし") || Stockbody.Contains("在庫あり"))
                                                                         {
@@ -536,11 +526,11 @@ namespace _034_Chrome
                                                     }
                                                     else
                                                     {
-                                                        Thread.Sleep(2000);
+                                                        Thread.Sleep(1000);
                                                         if (Allbody.Contains("Out of stock") || Allbody.Contains("in stock"))
                                                         {
                                                             chrome.Navigate().GoToUrl("https://b2b.shimano.com/bike/jp/ja/product/" + od);
-                                                            Thread.Sleep(2000);
+                                                            Thread.Sleep(1000);
                                                         }
                                                         t_counter++;
                                                         goto label2;
