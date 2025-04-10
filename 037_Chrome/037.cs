@@ -143,9 +143,10 @@ namespace _037_Chrome
             chromeOptions.AddUserProfilePreference("download.default_directory", @"C:\Qbei_Log\037_Download\");
             chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
             chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
+            chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
             chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
             var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);//<remark Add Logic for ChormeDriver 2021/09/02 />
-            //using (IWebDriver chrome = new ChromeDriver(chromeOptions))
+
             using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))//<remark Edit Logic for ChormeDriver 2021/09/02 />
             {
                 DataTable dt = new DataTable();
@@ -157,7 +158,7 @@ namespace _037_Chrome
                 chrome.Url = url;
                 Thread.Sleep(4000); // add time sleep 2023/05/12 BY CT 
                 string title = chrome.Title;
-               
+
                 string username = dt.Rows[0]["UserName"].ToString();
                 chrome.FindElement(By.Name("id")).SendKeys(username);
                 string password = dt.Rows[0]["Password"].ToString();
@@ -202,7 +203,7 @@ namespace _037_Chrome
                             Thread.Sleep(3000);
                             counter++;
                             goto label;
-                            
+
                         }
                     }
                 }
