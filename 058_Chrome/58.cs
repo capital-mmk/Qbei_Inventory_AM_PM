@@ -155,6 +155,7 @@ namespace _058リンエイ
                 chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
                 chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");//<remark Add Logic for ChormeDriver 2021/09/02 />
                 chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");//<remark Add Logic for ChormeDriver 2021/09/02 />
+                chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
                 chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
                 chromeOptions.AddArgument("--start-maximized");
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);//<remark Add Logic for ChormeDriver 2021/09/02 />                                                                                                                       
@@ -242,7 +243,7 @@ namespace _058リンエイ
                                     entity.makerDate = fun.getCurrentDate();
                                     entity.reflectDate = dt058.Rows[i]["最終反映日"].ToString();
                                     entity.orderCode = dt058.Rows[i]["発注コード"].ToString().Trim();
-                                    entity.purchaseURL = "https://www.rinei-web.jp/products?keyword="+entity.orderCode;
+                                    entity.purchaseURL = "https://www.rinei-web.jp/products?keyword=" + entity.orderCode;
 
                                     if (!string.IsNullOrWhiteSpace(entity.orderCode))
                                     {
