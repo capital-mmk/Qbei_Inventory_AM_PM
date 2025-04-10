@@ -156,6 +156,7 @@ namespace _028
             chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";//<Add Logic for Chrome Path 2021/05/24 />
             chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");//<remark Add Logic for ChormeDriver 2021/09/02 />
             chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");//<remark Add Logic for ChormeDriver 2021/09/02 />
+            chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
             chromeOptions.AddArguments("-no-sandbox");//<remark Add Logic for ChormeDriver 2021/09/02 />
             var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);//<remark Add Logic for ChormeDriver 2021/09/02 />                                                                                                                       
             //using (IWebDriver chrome = new ChromeDriver(chromeOptions))
@@ -178,7 +179,7 @@ namespace _028
                 chrome.FindElement(By.Id("UserName")).SendKeys(username);
                 string password = dt.Rows[0]["Password"].ToString();
                 chrome.FindElement(By.Id("UserPW")).SendKeys(password);
-                fun.WriteLog("Navigation to Site Url success------", "037-");
+                fun.WriteLog("Navigation to Site Url success------", "028-");
                 chrome.FindElement(By.Id("Button1")).Click();
                 Thread.Sleep(8000);
 
