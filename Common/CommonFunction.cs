@@ -280,21 +280,21 @@ namespace Common
                         //DataTable dtBlankOrder = dtTemp.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード='-' OR 発注コード= '--'").CopyToDataTable();<remark Edit Logic for ordercode 2021/04/05 />
                         DataTable dtBlankOrder = dtTemp.Select("発注コード=' 'OR 発注コード = '‐' OR 発注コード like '|%' OR 発注コード = '' OR 発注コード is NULL OR 発注コード = 'NULL' OR 発注コード='-' OR 発注コード= '--'OR 発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
                         dtBlankOrder.Columns.Add(dc);
-                            int col = dtBlankOrder.Rows.Count;
-                            xml = DataTableToXml(dtBlankOrder);
-                            con = new Connection();
-                            sqlcon = con.GetConnection();
-                            config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
-                            constr = config.ConnectionStrings.ConnectionStrings["Qbei_DB"].ConnectionString;
-                            //  SqlConnection con = new SqlConnection(constr);
-                            cmd = new SqlCommand("Qbei_ErrorLog_InsertXml", sqlcon);
-                            cmd.CommandType = CommandType.StoredProcedure;
-                            cmd.Parameters.AddWithValue("@xml", xml);
-                            cmd.Parameters.AddWithValue("@SiteCode", shopID);
-                            cmd.CommandTimeout = 600;
-                            cmd.Connection.Open();
-                            cmd.ExecuteNonQuery();
-                            cmd.Connection.Close();
+                        int col = dtBlankOrder.Rows.Count;
+                        xml = DataTableToXml(dtBlankOrder);
+                        con = new Connection();
+                        sqlcon = con.GetConnection();
+                        config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
+                        constr = config.ConnectionStrings.ConnectionStrings["Qbei_DB"].ConnectionString;
+                        //  SqlConnection con = new SqlConnection(constr);
+                        cmd = new SqlCommand("Qbei_ErrorLog_InsertXml", sqlcon);
+                        cmd.CommandType = CommandType.StoredProcedure;
+                        cmd.Parameters.AddWithValue("@xml", xml);
+                        cmd.Parameters.AddWithValue("@SiteCode", shopID);
+                        cmd.CommandTimeout = 600;
+                        cmd.Connection.Open();
+                        cmd.ExecuteNonQuery();
+                        cmd.Connection.Close();
                         //}
                     }
 
@@ -310,11 +310,11 @@ namespace Common
                         //<remark Add Logic 2021/09/10 Start>
                         DataRow[] dr_percent = dtTemp.Select("発注コード like '/%' OR 発注コード like '|%' OR 発注コード like '-%'");
                         if (dr_percent.Count() > 0)
-                            {
-                                DataTable dtselect = dtTemp.Select("発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
-                                var select = dtNotNull.AsEnumerable().Where(r => !dtselect.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード")));
-                                dtNotNull = select.OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
-                            }
+                        {
+                            DataTable dtselect = dtTemp.Select("発注コード like '/%' OR 発注コード like '-%'").CopyToDataTable();
+                            var select = dtNotNull.AsEnumerable().Where(r => !dtselect.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード")));
+                            dtNotNull = select.OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
+                        }
                         //</remark Add Logic 2021/09/10 End>
                         //</remark Add Logic 2021/05/04 End>
                         //2018-05-07 Start
@@ -326,10 +326,10 @@ namespace Common
                         //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
                         //var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A")));//<remark Add Logic for Ordercode 2020/07/30 />
                         var notInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A") || r.Field<string>("発注コード").Contains("|") || r.Field<string>("発注コード").Contains(".")));//<remark Add Logic for Ordercode 2022/05/24 />
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-05-07 End
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-08-29 Start
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //var notInteger2 = notInteger.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-08-29 End
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  //2018-05-07 End
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  //2018-08-29 Start
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  //var notInteger2 = notInteger.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  //2018-08-29 End
                         if (notInteger.Any())
                         {
                             /// <remark>
@@ -341,34 +341,34 @@ namespace Common
                             //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録"))).CopyToDataTable();
                             //dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A"))).CopyToDataTable();//<remark Add Logic for Ordercode 2020/07/30 />
                             dtNotInteger = dtNotNull.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A") || r.Field<string>("発注コード").Contains("|") || r.Field<string>("発注コード").Contains("."))).CopyToDataTable();//<remark Add Logic for Ordercode 2022/05/24 />
-                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          //2018-05-07 End
-                                dc = new DataColumn("SiteName");
-                                dc.DefaultValue = GetSiteName(shopID);
-                                dtNotInteger.Columns.Add(dc);
-                                xml = DataTableToXml(dtNotInteger);
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      //2018-05-07 End
+                            dc = new DataColumn("SiteName");
+                            dc.DefaultValue = GetSiteName(shopID);
+                            dtNotInteger.Columns.Add(dc);
+                            xml = DataTableToXml(dtNotInteger);
 
-                                con = new Connection();
-                                sqlcon = con.GetConnection();
-                                config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
-                                constr = config.ConnectionStrings.ConnectionStrings["Qbei_DB"].ConnectionString;
-                                //  SqlConnection con = new SqlConnection(constr);
-                                cmd = new SqlCommand("Qbei_ErrorLog_2_InsertXml", sqlcon);
-                                cmd.CommandType = CommandType.StoredProcedure;
-                                cmd.Parameters.AddWithValue("@xml", xml);
-                                cmd.Parameters.AddWithValue("@SiteCode", shopID);
-                                cmd.CommandTimeout = 600;
-                                cmd.Connection.Open();
-                                cmd.ExecuteNonQuery();
-                                cmd.Connection.Close();
+                            con = new Connection();
+                            sqlcon = con.GetConnection();
+                            config = ConfigurationManager.OpenExeConfiguration(@"C:\Qbei_Log\Config1\App.config");
+                            constr = config.ConnectionStrings.ConnectionStrings["Qbei_DB"].ConnectionString;
+                            //  SqlConnection con = new SqlConnection(constr);
+                            cmd = new SqlCommand("Qbei_ErrorLog_2_InsertXml", sqlcon);
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@xml", xml);
+                            cmd.Parameters.AddWithValue("@SiteCode", shopID);
+                            cmd.CommandTimeout = 600;
+                            cmd.Connection.Open();
+                            cmd.ExecuteNonQuery();
+                            cmd.Connection.Close();
 
-                                var data = dtNotNull.AsEnumerable().Where(r => !dtNotInteger.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード") && y.Field<string>("発注コード") == r.Field<string>("発注コード")));
-                                if (data.Any())
-                                    dtOrder = data.OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
-                                else
-                                    dtOrder = null;
+                            var data = dtNotNull.AsEnumerable().Where(r => !dtNotInteger.AsEnumerable().Any(y => y.Field<string>("JANコード") == r.Field<string>("JANコード") && y.Field<string>("発注コード") == r.Field<string>("発注コード")));
+                            if (data.Any())
+                                dtOrder = data.OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
+                            else
+                                dtOrder = null;
                         }
-                         else
-                                dtOrder = dtNotNull.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
+                        else
+                            dtOrder = dtNotNull.AsEnumerable().OrderBy(x => x.Field<string>("メーカー情報日")).CopyToDataTable();
                         //}
 
 
@@ -469,7 +469,7 @@ namespace Common
                             if (check_count > 0)//<remark Add Logic for Siteid-110 2022/03/07 />
                             {
                                 dtOrder = dtOrder.Select("自社品番 not like 'ci-%'").CopyToDataTable();
-                            }                            
+                            }
                         }
                         //</remark 2021/04/09 End>
                     }
@@ -1413,6 +1413,8 @@ namespace Common
                 case "013": path = @"C:\Qbei_Log\013_Download\"; break;
                 case "014": path = @"C:\Qbei_Log\014_Download\"; break;
                 case "015": path = @"C:\Qbei_Log\015_Download\"; break;
+                case "019": path = @"C:\Qbei_Log\019_Download\"; break;
+                case "024": path = @"C:\Qbei_Log\024_Download\"; break;
                 case "035": path = @"C:\Qbei_Log\035_Download\"; break;
                 case "916": path = @"C:\Qbei_Log\916_Download"; break;
                 case "037": path = @"C:\Qbei_Log\037_Download"; break;
@@ -1716,36 +1718,36 @@ namespace Common
                         //</remark  2021/10/29 End>
                         //var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--'");//<remark Edit Logic for Ordercode 2021/05/07 />
                         var temp = dtCsv.Select("発注コード=' ' OR 発注コード = '' OR 発注コード is NULL OR 発注コード= '-' OR 発注コード= '--' OR 発注コード like '/%' OR 発注コード like '-%'");
-                            //Insert Null Order Code
-                            if (temp.Any())
+                        //Insert Null Order Code
+                        if (temp.Any())
+                        {
+                            dtNull = temp.CopyToDataTable();
+                            var data = dtCsv.AsEnumerable().Where(r => !dtNull.AsEnumerable().Any(y => (r.Field<string>("JANコード") == y.Field<string>("JANコード") && r.Field<string>("発注コード") == y.Field<string>("発注コード"))));
+                            if (data.Any())
                             {
-                                dtNull = temp.CopyToDataTable();
-                                var data = dtCsv.AsEnumerable().Where(r => !dtNull.AsEnumerable().Any(y => (r.Field<string>("JANコード") == y.Field<string>("JANコード") && r.Field<string>("発注コード") == y.Field<string>("発注コード"))));
-                                if (data.Any())
-                                {
-                                    dtCsv = data.CopyToDataTable();
-                                }
-                                else
-                                    dtCsv = null;
-
-                                strDescription = "Order Code Not Found";
-                                dc = new DataColumn("SiteName");
-                                dc.DefaultValue = GetSiteName(strShopId);
-                                dtNull.Columns.Add(dc);
-                                xml = DataTableToXml(dtNull);
-                                con = new Connection();
-                                sqlcon = con.GetConnection();
-                                cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
-                                cmd.CommandType = CommandType.StoredProcedure;
-                                cmd.Parameters.AddWithValue("@siteCd", strShopId);
-                                cmd.Parameters.AddWithValue("@condition", xml);
-                                cmd.Parameters.AddWithValue("@description", strDescription);
-                                cmd.Parameters.AddWithValue("@ErrorType", 3);
-                                cmd.CommandTimeout = 600;
-                                cmd.Connection.Open();
-                                cmd.ExecuteNonQuery();
-                                cmd.Connection.Close();
+                                dtCsv = data.CopyToDataTable();
                             }
+                            else
+                                dtCsv = null;
+
+                            strDescription = "Order Code Not Found";
+                            dc = new DataColumn("SiteName");
+                            dc.DefaultValue = GetSiteName(strShopId);
+                            dtNull.Columns.Add(dc);
+                            xml = DataTableToXml(dtNull);
+                            con = new Connection();
+                            sqlcon = con.GetConnection();
+                            cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
+                            cmd.CommandType = CommandType.StoredProcedure;
+                            cmd.Parameters.AddWithValue("@siteCd", strShopId);
+                            cmd.Parameters.AddWithValue("@condition", xml);
+                            cmd.Parameters.AddWithValue("@description", strDescription);
+                            cmd.Parameters.AddWithValue("@ErrorType", 3);
+                            cmd.CommandTimeout = 600;
+                            cmd.Connection.Open();
+                            cmd.ExecuteNonQuery();
+                            cmd.Connection.Close();
+                        }
                         //}
 
                         //<remark Add Logic for Siteid-110 2021/04/09 Start>
@@ -1786,36 +1788,36 @@ namespace Common
                             dtCsv.AsEnumerable().ToList().ForEach(y => y["発注コード"] = y.Field<string>("発注コード").Trim());
                             //if (!strShopId.Equals("036"))
                             //{
-                                //Insert Japananese Text Order Code
-                                //var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
-                                //2018-08-29 Start
-                                //var notintegerdata2 = notintegerdata.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
-                                //var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
-                                var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A")));//<remark Add Logic for Ordercode 2022/05/24 />
-                                //2018-08-29 End
-                                if (notintegerdata.Any())
-                                {
-                                    dc = new DataColumn("SiteName");
-                                    dc.DefaultValue = GetSiteName(strShopId);
-                                    dtNotInteger = notintegerdata.CopyToDataTable();
-                                    var integerdata = dtCsv.AsEnumerable().Where(r => !dtNotInteger.AsEnumerable().Any(z => (r.Field<string>("JANコード").Equals(z.Field<string>("JANコード")) && r.Field<string>("発注コード").Equals(z.Field<string>("発注コード")))));
-                                    dtCsv = integerdata.Any() ? integerdata.CopyToDataTable() : null;
-                                    strDescription = "Item doesn't Exists!";
-                                    dtNotInteger.Columns.Add(dc);
-                                    xml = DataTableToXml(dtNotInteger);
-                                    con = new Connection();
-                                    sqlcon = con.GetConnection();
-                                    cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
-                                    cmd.CommandType = CommandType.StoredProcedure;
-                                    cmd.Parameters.AddWithValue("@siteCd", strShopId);
-                                    cmd.Parameters.AddWithValue("@condition", xml);
-                                    cmd.Parameters.AddWithValue("@description", strDescription);
-                                    cmd.Parameters.AddWithValue("@ErrorType", 2);
-                                    cmd.CommandTimeout = 600;
-                                    cmd.Connection.Open();
-                                    cmd.ExecuteNonQuery();
-                                    cmd.Connection.Close();
-                                }
+                            //Insert Japananese Text Order Code
+                            //var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Contains("在庫") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("/") || r.Field<string>("発注コード").Contains("データ登録")));
+                            //2018-08-29 Start
+                            //var notintegerdata2 = notintegerdata.AsEnumerable().Where(r => (!r.Field<string>("発注コード").Contains("在庫更新中止")));
+                            //var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録")));
+                            var notintegerdata = dtCsv.AsEnumerable().Where(r => (r.Field<string>("発注コード").Equals("在庫処分/empty/") || r.Field<string>("発注コード").Equals("在庫処分/empty/-") || r.Field<string>("発注コード").Equals("在庫更新中止/-") || r.Field<string>("発注コード").Equals("在庫更新中止") || r.Field<string>("発注コード").Contains("発注禁止") || r.Field<string>("発注コード").Contains("東特価") || r.Field<string>("発注コード").Contains("バラ注文") || r.Field<string>("発注コード").Contains("（カワシマ）") || r.Field<string>("発注コード").Contains("データ登録") || r.Field<string>("発注コード").Contains("#N/A")));//<remark Add Logic for Ordercode 2022/05/24 />
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  //2018-08-29 End
+                            if (notintegerdata.Any())
+                            {
+                                dc = new DataColumn("SiteName");
+                                dc.DefaultValue = GetSiteName(strShopId);
+                                dtNotInteger = notintegerdata.CopyToDataTable();
+                                var integerdata = dtCsv.AsEnumerable().Where(r => !dtNotInteger.AsEnumerable().Any(z => (r.Field<string>("JANコード").Equals(z.Field<string>("JANコード")) && r.Field<string>("発注コード").Equals(z.Field<string>("発注コード")))));
+                                dtCsv = integerdata.Any() ? integerdata.CopyToDataTable() : null;
+                                strDescription = "Item doesn't Exists!";
+                                dtNotInteger.Columns.Add(dc);
+                                xml = DataTableToXml(dtNotInteger);
+                                con = new Connection();
+                                sqlcon = con.GetConnection();
+                                cmd = new SqlCommand("Qbei_Rerun_ErrorInsert", sqlcon);
+                                cmd.CommandType = CommandType.StoredProcedure;
+                                cmd.Parameters.AddWithValue("@siteCd", strShopId);
+                                cmd.Parameters.AddWithValue("@condition", xml);
+                                cmd.Parameters.AddWithValue("@description", strDescription);
+                                cmd.Parameters.AddWithValue("@ErrorType", 2);
+                                cmd.CommandTimeout = 600;
+                                cmd.Connection.Open();
+                                cmd.ExecuteNonQuery();
+                                cmd.Connection.Close();
+                            }
                             //}
                         }
                     }
