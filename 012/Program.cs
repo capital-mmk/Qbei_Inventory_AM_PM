@@ -52,7 +52,7 @@ namespace _12カワシマ
 
         Qbeisetting_BL blQbei = new Qbeisetting_BL();
         Qbei_Entity entity = new Qbei_Entity();
-        DataTable dt087 = new DataTable();
+        DataTable dt012 = new DataTable();
         public static CommonFunction fun = new CommonFunction();
         DataTable dtGroupData = new DataTable();
         static string strParam = string.Empty;
@@ -153,7 +153,7 @@ namespace _12カワシマ
                 chromeOptions.BinaryLocation = @"C:\Program Files\Google\Chrome\Application\chrome.exe";
                 chromeOptions.AddUserProfilePreference("intl.accept_languages", "nl");
                 chromeOptions.AddUserProfilePreference("disable-popup-blocking", "true");
-                chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false);//<remark Add Logic for ChormeDriver 2025/04/08 />
+                chromeOptions.AddUserProfilePreference("profile.password_manager_leak_detection", false); //<remark Add Logic for ChormeDriver 2025/04/08 />
                 chromeOptions.AddArguments("-no-sandbox");
                 var service = ChromeDriverService.CreateDefaultService(AppDomain.CurrentDomain.BaseDirectory);
                 using (IWebDriver chrome = new ChromeDriver(service, chromeOptions, TimeSpan.FromMinutes(3)))
@@ -218,14 +218,14 @@ namespace _12カワシマ
 
                                 if (!string.IsNullOrWhiteSpace(entity.orderCode))
                                 {
-                                    // Thread.Sleep(500);
+
                                     string Check_Message = chrome.FindElement(By.TagName("body")).Text;
 
                                     if (Check_Message.Contains("申し訳ございません。"))
                                     {
                                         entity.qtyStatus = "empty";
                                         entity.stockDate = "2100-02-01";
-                                        entity.purchaseURL = dt012.Rows[i]["purchaserURL"].ToString();
+                                        entity.purchaseURL = chrome.Url;
                                         entity.price = dt012.Rows[i]["下代"].ToString();
                                         entity.True_StockDate = "Not Found";
                                         entity.True_Quantity = "Not Found";
@@ -235,25 +235,38 @@ namespace _12カワシマ
 
                                     else
                                     {
-                                        //if (chrome.FindElement(By.XPath("/html/body/div[3]/div[1]/div[2]/div/div[1]/div[2]/div[2]/table/tbody/tr[1]/td/span")).Text == entity.janCode)
-                                        //{
-                                        entity.price = chrome.FindElement(By.XPath("/html/body/div[3]/div[1]/div[2]/div/div[1]/div[2]/div[2]/table/tbody/tr[7]/td/span")).Text;
-                                        entity.price = entity.price.Replace("￥", string.Empty).Replace(",", string.Empty);
+                                        if (chrome.FindElement(By.CssSelector(".selectText_")).Text == entity.janCode)
+                                        {
+                                            entity.price = chrome.FindElement(By.CssSelector(".price_")).Text;
+                                            entity.price = entity.price.Replace("￥", string.Empty).Replace(",", string.Empty);
 
-                                        qty = chrome.FindElement(By.XPath("/html/body/div[3]/div[1]/div[2]/div/div[1]/div[2]/div[2]/table/tbody/tr[11]/td")).Text;
-                                        //qty = chrome.FindElement(By.Id("spec_stock_msg")).Text;
-                                        entity.qtyStatus = qty.Equals("○") ? "good" : qty.Equals("△") ? "small" : qty.Equals("×") || qty.Equals("終了") || qty.Equals("×(終了)") ? "empty" : "unknown code";
-                                        entity.stockDate = qty.Equals("○") || qty.Equals("△") ? "2100-01-01" : qty.Equals("終了") || qty.Equals("×") || qty.Equals("×(終了)") || qty.Equals("× 残 6") ? "2100-02-01" : "unknown date";
-                                        entity.True_Quantity = qty;
+                                            qty = chrome.FindElement(By.CssSelector("#spec_stock_msg")).Text;
+                                            entity.qtyStatus = qty.Equals("○") ? "good" : qty.Equals("△") ? "small" : qty.Equals("×") || qty.Equals("終了") || qty.Equals("×(終了)") ? "empty" : "unknown code";
+                                            entity.stockDate = qty.Equals("○") || qty.Equals("△") ? "2100-01-01" : qty.Equals("終了") || qty.Equals("×") || qty.Equals("×(終了)") || qty.Equals("× 残 6") ? "2100-02-01" : "unknown date";
+                                            entity.True_Quantity = qty;
 
-                                        entity.purchaseURL = dt012.Rows[i]["purchaserURL"].ToString();
-                                        entity.True_StockDate = "項目無し";
-                                        fun.Qbei_Inserts(entity);
-                                        //}
-                                        //else
-                                        //{
-                                        //    fun.Qbei_ErrorInsert(12, fun.GetSiteName("012"), "Jan Code Not Found!", entity.janCode, entity.orderCode, 2, DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss"), "012");
-                                        //}
+                                            entity.purchaseURL = dt012.Rows[i]["purchaserURL"].ToString();
+                                            if (entity.purchaseURL == "")
+                                            {
+                                                entity.purchaseURL = chrome.Url;
+                                            }
+                                            entity.True_StockDate = "項目無し";
+                                            fun.Qbei_Inserts(entity);
+                                        }
+
+                                        else
+                                        {
+                                            entity.price = chrome.FindElement(By.CssSelector(".price_")).Text;
+                                            entity.price = entity.price.Replace("￥", string.Empty).Replace(",", string.Empty);
+                                            qty = chrome.FindElement(By.CssSelector("#spec_stock_msg")).Text;
+
+                                            entity.qtyStatus = "empty";
+                                            entity.stockDate = "2100-02-01";
+                                            entity.purchaseURL = chrome.Url;
+                                            entity.True_StockDate = "Not Found";
+                                            entity.True_Quantity = qty;
+                                            fun.Qbei_Inserts(entity);
+                                        }
 
                                     }
 
@@ -294,7 +307,7 @@ namespace _12カワシマ
             }
             catch (Exception ex)
             {
-                fun.WriteLog(ex.Message, "12-");
+                fun.WriteLog(ex.Message, "012-");
                 Environment.Exit(0);
             }
         }
