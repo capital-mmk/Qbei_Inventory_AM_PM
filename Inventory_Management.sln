@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.28010.2050
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.36324.18
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Common", "Common\Common.csproj", "{893063B5-5DB0-4838-9C51-4655069B4B4F}"
 EndProject
@@ -119,6 +119,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "024_Chrome", "024_Chrome\024_Chrome.csproj", "{1388B1B3-CFBB-47A7-85D5-F795925E599C}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "013_Chrome", "013_Chrome\013_Chrome.csproj", "{74C4D940-04A1-4E6F-A686-5A79DC2FE45C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "145", "145\145.csproj", "{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -696,6 +698,18 @@ Global
 		{74C4D940-04A1-4E6F-A686-5A79DC2FE45C}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{74C4D940-04A1-4E6F-A686-5A79DC2FE45C}.Release|x86.ActiveCfg = Release|Any CPU
 		{74C4D940-04A1-4E6F-A686-5A79DC2FE45C}.Release|x86.Build.0 = Release|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Debug|x86.Build.0 = Debug|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Release|x86.ActiveCfg = Release|Any CPU
+		{2DCA1F74-5A6D-48EE-82A5-B3DBC87D5033}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
