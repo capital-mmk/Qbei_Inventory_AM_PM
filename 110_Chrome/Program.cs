@@ -237,36 +237,36 @@ namespace _110_Chrome
                                         try
                                         {
                                             Thread.Sleep(1000);
-                                            if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody")).Text.Contains(entity.orderCode))
+                                            if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody")).Text.Contains(entity.orderCode))
                                             {
-                                                int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr")).Count();
+                                                int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr")).Count();
                                                 for (int i = 1; i <= c; i++)
                                                 {
-                                                    if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
+                                                    if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
                                                     {
-                                                        entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
+                                                        entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
                                                         entity.price = entity.price.Replace(",", string.Empty);
 
-                                                        string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
+                                                        string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
                                                         entity.True_Quantity = stock;
                                                         entity.qtyStatus = stock.Contains("○") || stock.Contains("〇") ? "good" : stock.Contains("個") && stock.Contains("残り僅か") ? "small" : stock.Contains("個") && stock.Contains("入荷予定") ? "small" : stock.Contains("在庫在") || stock.Contains("在庫有") ? "small" : stock.Contains("在庫なし") ? "empty" : "unknown status";
 
                                                         if (stock.Contains("個") && entity.qtyStatus == "unknown status")
                                                         {
-                                                            string item = stock.Replace("個", String.Empty).Replace("在庫限り", String.Empty).Replace(" ", String.Empty);
+                                                            string item = stock.Replace("個", String.Empty).Replace("入荷未定", String.Empty).Replace("在庫限り", String.Empty).Replace(" ", String.Empty);
 
                                                             int s = Convert.ToInt32(item);
 
-                                                            if (s > 1)
+                                                            if (s >= 1)
                                                             {
                                                                 entity.qtyStatus = "good";
                                                                 entity.stockDate = "2100-01-01";
                                                             }
                                                         }
-
-                                                        if (stock.Contains("入荷予定"))
+                                                        //28個 2026/1月下旬入荷予定 // 
+                                                        if (stock.Contains("予定")) //入荷予定
                                                         {
-                                                            entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("入荷予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
+                                                            entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("下旬", "30").Replace("入荷予定", String.Empty).Replace("予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
 
                                                             if (entity.stockDate.Contains("個"))
                                                             {
@@ -308,23 +308,36 @@ namespace _110_Chrome
 
                                         catch
                                         {
-                                            int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr")).Count(); ///tr
+                                            int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr")).Count(); ///tr
                                             if (c != 0)
                                             {
                                                 for (int i = 1; i <= c; i++)
                                                 {
-                                                    if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
+                                                    if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
                                                     {
-                                                        entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
+                                                        entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
                                                         entity.price = entity.price.Replace(",", string.Empty);
 
-                                                        string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
+                                                        string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[5]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
                                                         entity.True_Quantity = stock;
                                                         entity.qtyStatus = stock.Contains("○") || stock.Contains("〇") ? "good" : stock.Contains("個") && stock.Contains("残り僅か") ? "small" : stock.Contains("個") && stock.Contains("入荷予定") ? "small" : stock.Contains("在庫在") || stock.Contains("在庫有") ? "small" : stock.Contains("在庫なし") ? "empty" : "unknown status";
 
-                                                        if (stock.Contains("入荷予定"))
+                                                        if (stock.Contains("個") && entity.qtyStatus == "unknown status")
                                                         {
-                                                            entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("入荷予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
+                                                            string item = stock.Replace("個", String.Empty).Replace("入荷未定", String.Empty).Replace("在庫限り", String.Empty).Replace(" ", String.Empty);
+
+                                                            int s = Convert.ToInt32(item);
+
+                                                            if (s >= 1)
+                                                            {
+                                                                entity.qtyStatus = "good";
+                                                                entity.stockDate = "2100-01-01";
+                                                            }
+                                                        }
+
+                                                        if (stock.Contains("予定"))
+                                                        {
+                                                            entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("下旬", "30").Replace("入荷予定", String.Empty).Replace("予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
 
                                                             if (entity.stockDate.Contains("個"))
                                                             {
@@ -358,21 +371,34 @@ namespace _110_Chrome
 
                                             else
                                             {
-                                                int a = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr")).Count();
+                                                int a = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr")).Count();
                                                 for (int i = 1; i <= a; i++)
                                                 {
-                                                    if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
+                                                    if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
                                                     {
-                                                        entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
+                                                        entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
                                                         entity.price = entity.price.Replace(",", string.Empty);
 
-                                                        string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
+                                                        string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
                                                         entity.True_Quantity = stock;
                                                         entity.qtyStatus = stock.Contains("○") || stock.Contains("〇") ? "good" : stock.Contains("個") && stock.Contains("残り僅か") ? "small" : stock.Contains("個") && stock.Contains("入荷予定") ? "small" : stock.Contains("在庫在") || stock.Contains("在庫有") ? "small" : stock.Contains("在庫なし") ? "empty" : "unknown status";
 
-                                                        if (stock.Contains("入荷予定"))
+                                                        if (stock.Contains("個") && entity.qtyStatus == "unknown status")
                                                         {
-                                                            entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("入荷予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
+                                                            string item = stock.Replace("個", String.Empty).Replace("入荷未定", String.Empty).Replace("在庫限り", String.Empty).Replace(" ", String.Empty);
+
+                                                            int s = Convert.ToInt32(item);
+
+                                                            if (s >= 1)
+                                                            {
+                                                                entity.qtyStatus = "good";
+                                                                entity.stockDate = "2100-01-01";
+                                                            }
+                                                        }
+
+                                                        if (stock.Contains("予定")) //28個 2026/1月下旬入荷予定
+                                                        {
+                                                            entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("下旬", "30").Replace("入荷予定", String.Empty).Replace("予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
 
                                                             if (entity.stockDate.Contains("個"))
                                                             {
@@ -430,21 +456,34 @@ namespace _110_Chrome
                                         // <remark try catch logic change 2025-12-22 >
                                         try
                                         {
-                                            int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr")).Count();
+                                            int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr")).Count();
                                             for (int i = 1; i <= c; i++)
                                             {
-                                                if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
+                                                if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
                                                 {
-                                                    entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
+                                                    entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
                                                     entity.price = entity.price.Replace(",", string.Empty);
 
-                                                    string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
+                                                    string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[6]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
                                                     entity.True_Quantity = stock;
                                                     entity.qtyStatus = stock.Contains("○") || stock.Contains("〇") ? "good" : stock.Contains("個") && stock.Contains("残り僅か") ? "small" : stock.Contains("個") && stock.Contains("入荷予定") ? "small" : stock.Contains("在庫在") || stock.Contains("在庫有") ? "small" : stock.Contains("在庫なし") ? "empty" : "unknown status";
 
-                                                    if (stock.Contains("入荷予定"))
+                                                    if (stock.Contains("個") && entity.qtyStatus == "unknown status")
                                                     {
-                                                        entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("入荷予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
+                                                        string item = stock.Replace("個", String.Empty).Replace("入荷未定", String.Empty).Replace("在庫限り", String.Empty).Replace(" ", String.Empty);
+
+                                                        int s = Convert.ToInt32(item);
+
+                                                        if (s >= 1)
+                                                        {
+                                                            entity.qtyStatus = "good";
+                                                            entity.stockDate = "2100-01-01";
+                                                        }
+                                                    }
+
+                                                    if (stock.Contains("予定"))
+                                                    {
+                                                        entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("下旬", "30").Replace("入荷予定", String.Empty).Replace("予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
 
                                                         if (entity.stockDate.Contains("個"))
                                                         {
@@ -477,21 +516,34 @@ namespace _110_Chrome
                                         }
                                         catch
                                         {
-                                            int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr")).Count();
+                                            int c = chrome.FindElements(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr")).Count();
                                             for (int i = 1; i <= c; i++)
                                             {
-                                                if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
+                                                if (chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/th")).Text.Contains(entity.orderCode))
                                                 {
-                                                    entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
+                                                    entity.price = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[1]/span")).Text;
                                                     entity.price = entity.price.Replace(",", string.Empty);
 
-                                                    string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[1]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
+                                                    string stock = chrome.FindElement(By.XPath("/html/body/center/center/div/div[2]/div[2]/table/tbody/tr[1]/td[3]/form[2]/div/div[2]/div[2]/div[1]/table/tbody/tr[7]/td/div/table[2]/tbody/tr[" + (i) + "]/td[2]")).Text;
                                                     entity.True_Quantity = stock;
                                                     entity.qtyStatus = stock.Contains("○") || stock.Contains("〇") ? "good" : stock.Contains("個") && stock.Contains("残り僅か") ? "small" : stock.Contains("個") && stock.Contains("入荷予定") ? "small" : stock.Contains("在庫在") || stock.Contains("在庫有") ? "small" : stock.Contains("在庫なし") ? "empty" : "unknown status";
 
-                                                    if (stock.Contains("入荷予定"))
+                                                    if (stock.Contains("個") && entity.qtyStatus == "unknown status")
                                                     {
-                                                        entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("入荷予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
+                                                        string item = stock.Replace("個", String.Empty).Replace("入荷未定", String.Empty).Replace("在庫限り", String.Empty).Replace(" ", String.Empty);
+
+                                                        int s = Convert.ToInt32(item);
+
+                                                        if (s >= 1)
+                                                        {
+                                                            entity.qtyStatus = "good";
+                                                            entity.stockDate = "2100-01-01";
+                                                        }
+                                                    }
+
+                                                    if (stock.Contains("予定"))
+                                                    {
+                                                        entity.stockDate = stock.Replace("上旬", "10").Replace("中旬", "20").Replace("下旬", "30").Replace("入荷予定", String.Empty).Replace("予定", String.Empty).Replace("/", "-").Replace("年", "-").Replace("月", "-").Replace("日", String.Empty).Replace("在庫なし ", String.Empty); // .Replace("個", String.Empty) .Replace(" ", String.Empty)
 
                                                         if (entity.stockDate.Contains("個"))
                                                         {
